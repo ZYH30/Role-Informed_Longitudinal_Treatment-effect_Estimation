@@ -1,0 +1,49 @@
+{
+  "version": "1.0-frozen-pre-effect",
+  "frozen_at": "2026-09-23",
+  "protocol": "EICU_STRICT_IV_EXTERNAL_ESTIMAND_CONTRACT.md",
+  "parent_outcome_config": "configs/eicu_strict_iv_outcome_transition_v1.json",
+  "billing_project": "mimic-research-504007",
+  "dataset": "physionet-data.eicu_crd",
+  "primary_grid_minutes": 360,
+  "landmark_minutes": 360,
+  "horizon_minutes": 1440,
+  "recent_history_minutes": 360,
+  "laboratory_history_minutes": 1440,
+  "severe_hypoglycemia_threshold_mg_dl": 54,
+  "identifier_hash_namespace": "dynamic-rite-eicu-strict-iv-v1",
+  "private_panel": "data/derived/eicu_strict_iv_external_v1/eicu_strict_iv_panel_6h_24h.parquet",
+  "output_directory": "results/eicu_external_validation/panel_extraction_v1",
+  "maximum_dry_run_bytes": 45000000000,
+  "expected": {
+    "stage_rows": {
+      "0": 45282,
+      "1": 43280,
+      "2": 39680
+    },
+    "stage_action_one": {
+      "0": 7236,
+      "1": 6428,
+      "2": 4965
+    },
+    "stage_prior_off": {
+      "0": 38274,
+      "1": 36683,
+      "2": 33933
+    },
+    "stage_prior_on": {
+      "0": 7008,
+      "1": 6597,
+      "2": 5747
+    },
+    "landmark_recorded_death": 839,
+    "landmark_documented_hypoglycemia": 1034,
+    "landmark_composite": 1827,
+    "hospitals": 122
+  },
+  "persist_raw_patient_identifiers": false,
+  "persist_raw_hospital_identifiers": false,
+  "treatment_outcome_contrasts_computed": false,
+  "clinical_effect_interpretation_gate_open": false,
+  "policy_gate_open": false
+}

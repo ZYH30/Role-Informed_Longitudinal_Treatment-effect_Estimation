@@ -1,0 +1,51 @@
+{
+  "rows": 128242,
+  "landmark_stays": 45282,
+  "hospitals": 122,
+  "stage_rows": {
+    "0": 45282,
+    "1": 43280,
+    "2": 39680
+  },
+  "stage_action_one": {
+    "0": 7236,
+    "1": 6428,
+    "2": 4965
+  },
+  "stage_prior_off": {
+    "0": 38274,
+    "1": 36683,
+    "2": 33933
+  },
+  "stage_prior_on": {
+    "0": 7008,
+    "1": 6597,
+    "2": 5747
+  },
+  "raw_identifier_columns_present": [],
+  "duplicate_stay_stage_rows": 0,
+  "null_hashed_key_rows": 0,
+  "nonconsecutive_trajectories": 0,
+  "outcome_nonconstant_stay_columns": 0,
+  "checks": {
+    "no_raw_identifiers": true,
+    "no_null_hashed_keys": true,
+    "no_duplicate_stay_stage": true,
+    "consecutive_trajectories": true,
+    "outcomes_constant_within_stay": true,
+    "stage_rows_match_frozen_feasibility": true,
+    "stage_actions_match_frozen_feasibility": true,
+    "prior_off_matches_frozen_feasibility": true,
+    "prior_on_matches_frozen_feasibility": true,
+    "landmark_death_matches": true,
+    "landmark_hypoglycemia_matches": true,
+    "landmark_composite_matches": true,
+    "hospital_count_matches": true
+  },
+  "all_integrity_checks_pass": true,
+  "treatment_outcome_contrasts_computed": false,
+  "panel_sha256": "5e5cc1e2a3960486056dd87ac9c44c9ba401075d12ed5dbee5b9150bcdae665c",
+  "panel_bytes": 16677451,
+  "patient_level_panel_location": "data/derived/eicu_strict_iv_external_v1/eicu_strict_iv_panel_6h_24h.parquet",
+  "patient_level_panel_is_private_project_artifact": true
+}

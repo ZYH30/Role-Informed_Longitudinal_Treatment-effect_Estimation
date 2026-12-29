@@ -1,0 +1,147 @@
+{
+  "version": "1.0-development-frozen-before-results",
+  "frozen_at": "2026-09-07",
+  "contract": "V3_STAGE1_MAXCAL_RESCUE_CONTRACT.md",
+  "rca": "ROOT_CAUSE_ANALYSIS_V3_STAGE_1_1.md",
+  "failure_literature_audit": "V3_STAGE1_1_FAILURE_LITERATURE_AUDIT.md",
+  "identification_track": "O_fully_observed",
+  "base_dgp_config": "configs/known_graph_dgp.json",
+  "oracle_roles_path": "results/simulation/known_graph_v1/oracle_roles.csv",
+  "development_replications": 60,
+  "smoke_replications": 3,
+  "v2_role_bootstraps": 20,
+  "evidence_folds": 5,
+  "ridge_alpha": 1.0,
+  "binary_prediction_bounds": [
+    0.01,
+    0.99
+  ],
+  "present_minimum_risk_increment": 0.0005,
+  "present_minimum_z": 2.58,
+  "equivalence_upper_z": 1.645,
+  "equivalence_risk_margin": 0.0005,
+  "conditional_score_correlation_margin": 0.05,
+  "conditional_score_z_threshold": 2.58,
+  "conditional_score_familywise_alpha": 0.01,
+  "conditional_score_transform_count": 5,
+  "conditional_score_maxcal_z_threshold": 3.090232306167813,
+  "random_seed": 4026090701,
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 4026090791,
+  "selection_folds": 3,
+  "lambda_fractions": {
+    "count": 20,
+    "maximum": 1.0,
+    "minimum": 0.001
+  },
+  "numerical_unpenalized_factor": 0.0,
+  "coefficient_zero_tolerance": 1e-08,
+  "adaptive_gamma": 2.5,
+  "adaptive_beta_floor": 0.025,
+  "adaptive_penalty_cap": 10000.0,
+  "probability_bounds": [
+    0.005,
+    0.995
+  ],
+  "external_methods": [
+    "observed_full_history",
+    "treatment_lasso",
+    "outcome_lasso",
+    "longitudinal_double_selection",
+    "loal_algorithmic_adaptation"
+  ],
+  "role_methods": [
+    "v2_dynamic_role_safe_abstain",
+    "v3_protected_joint_rescue_uncalibrated",
+    "v3_protected_maxcal_joint_rescue"
+  ],
+  "diagnostic_ablation_methods": [
+    "v3_protected_joint_rescue_uncalibrated"
+  ],
+  "eligible_candidate": "v3_protected_maxcal_joint_rescue",
+  "cells": [
+    {
+      "cell_id": "N00_v2_strong_nonlinear_reference",
+      "family": "strong_nonlinear_primary",
+      "n": 2000,
+      "nonlinearity": "v2_strong_nonlinear",
+      "confounding_strength": 1.0,
+      "positivity_strength": 0.9,
+      "primary_d1": true
+    },
+    {
+      "cell_id": "N01_threshold",
+      "family": "strong_nonlinear_primary",
+      "n": 2000,
+      "nonlinearity": "threshold",
+      "confounding_strength": 1.0,
+      "positivity_strength": 0.9,
+      "primary_d1": true
+    },
+    {
+      "cell_id": "N02_u_shaped",
+      "family": "strong_nonlinear_primary",
+      "n": 2000,
+      "nonlinearity": "u_shaped",
+      "confounding_strength": 1.0,
+      "positivity_strength": 0.9,
+      "primary_d1": true
+    },
+    {
+      "cell_id": "N03_interaction_only",
+      "family": "strong_nonlinear_primary",
+      "n": 2000,
+      "nonlinearity": "interaction_only",
+      "confounding_strength": 1.0,
+      "positivity_strength": 0.9,
+      "primary_d1": true
+    },
+    {
+      "cell_id": "N04_weak_main_strong_interaction",
+      "family": "strong_nonlinear_primary",
+      "n": 2000,
+      "nonlinearity": "weak_main_strong_interaction",
+      "confounding_strength": 1.0,
+      "positivity_strength": 0.9,
+      "primary_d1": true
+    },
+    {
+      "cell_id": "N05_nonlinear_lagged",
+      "family": "strong_nonlinear_primary",
+      "n": 2000,
+      "nonlinearity": "nonlinear_lagged",
+      "confounding_strength": 1.0,
+      "positivity_strength": 0.9,
+      "primary_d1": true
+    },
+    {
+      "cell_id": "N06_mild_nonlinear_guardrail",
+      "family": "guardrail",
+      "n": 2000,
+      "nonlinearity": "mild_nonlinear",
+      "confounding_strength": 1.0,
+      "positivity_strength": 0.9,
+      "primary_d1": false
+    }
+  ],
+  "gates": {
+    "minimum_confounder_recall_each_primary_cell": 0.98,
+    "maximum_harmful_exclusion_each_primary_cell": 0.02,
+    "ideal_maximum_harmful_exclusion_primary_family": 0.01,
+    "minimum_macro_f1_gain_vs_strongest_external": 0.03,
+    "minimum_macro_f1_gain_ci_lower": 0.0,
+    "maximum_instrument_inclusion_increase_vs_v2_each_cell": 0.05,
+    "maximum_collider_inclusion_increase_vs_v2_each_cell": 0.05,
+    "maximum_mean_collider_inclusion_increase_vs_v2": 0.02,
+    "maximum_history_only_violations": 0
+  },
+  "downstream_gate_defaults": {
+    "stage2_bias_variance_open": false,
+    "source_stage_open": false,
+    "whole_pipeline_inference_open": false,
+    "confirmation_open": false,
+    "clinical_effect_open": false,
+    "external_validation_open": false,
+    "policy_open": false
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "behavior_fits": 720,
+  "completed_at_utc": "2026-09-16T04:54:17.198855+00:00",
+  "elapsed_seconds": 800.1254415512085,
+  "method_estimates": 240,
+  "mode": "pilot",
+  "output_sha256": {
+    "results/simulation/v3_stage5d4_hnteg_dual_sentinel_v1/pilot/v3_stage5d4_behavior_diagnostics.csv": "9e935fc9b5072685ffac9bd95357265502e78b7c6f3650437c969e80a2dbb0df",
+    "results/simulation/v3_stage5d4_hnteg_dual_sentinel_v1/pilot/v3_stage5d4_bootstrap_summary.csv": "880702eff636726953adef41594315afbf54efac7b27a526e3016c45ed5e8b1a",
+    "results/simulation/v3_stage5d4_hnteg_dual_sentinel_v1/pilot/v3_stage5d4_comparison_by_cell.csv": "6b488f2e6c543a10e81bd0b5c12a88c72a878d2008889a5de18066de58fdfef2",
+    "results/simulation/v3_stage5d4_hnteg_dual_sentinel_v1/pilot/v3_stage5d4_estimates.csv": "5fd22ac4e8918f16b138289f21e60944bfc7771aa229eebde11eb5b0af345ac8",
+    "results/simulation/v3_stage5d4_hnteg_dual_sentinel_v1/pilot/v3_stage5d4_gate.json": "33887a5f60e3f602efda8bd670364483bb0d08a01b255cfef93a378aa5f663a7",
+    "results/simulation/v3_stage5d4_hnteg_dual_sentinel_v1/pilot/v3_stage5d4_integrity.csv": "a1be06e18d18b68cb736be4c823a7b3242f60bd5b07eb6c321ac6b259e72ae6f",
+    "results/simulation/v3_stage5d4_hnteg_dual_sentinel_v1/pilot/v3_stage5d4_integrity.json": "e10653272ab5d70f4bc4451c247a38ed9bacb098e924cbc9381b819778a8b74c",
+    "results/simulation/v3_stage5d4_hnteg_dual_sentinel_v1/pilot/v3_stage5d4_performance_aggregate.csv": "d56791b8046ff82df3b6dfb6f90ef59567ca4a0846587c2bf1812f76dfedab5c",
+    "results/simulation/v3_stage5d4_hnteg_dual_sentinel_v1/pilot/v3_stage5d4_performance_by_cell.csv": "0fc9bae53c30ec944c940616bbf30d27d8a147b8f125afab77adb57f52fdea94",
+    "results/simulation/v3_stage5d4_hnteg_dual_sentinel_v1/pilot/v3_stage5d4_q_fit_diagnostics.csv": "4aed26a691c91d9c3d3faf9230a847f330f88057889c9b110e319bf16eaa9e75",
+    "results/simulation/v3_stage5d4_hnteg_dual_sentinel_v1/pilot/v3_stage5d4_selector_summary.csv": "512b0ec1f551a851a5198a0c187d27bb30297a4d5fc4716bc1a48c7c2bfe48db",
+    "results/simulation/v3_stage5d4_hnteg_dual_sentinel_v1/pilot/v3_stage5d4_selectors.csv": "8930d1f04a42facffcfb4fdb29bf65e9e4f9e12a948ba47f76d8149c300a3888",
+    "results/simulation/v3_stage5d4_hnteg_dual_sentinel_v1/pilot/v3_stage5d4_shift_diagnostics.csv": "0420e107f624467dd457ad8172561c62bdd0cd54bf9550204ebbb24917c6a68d",
+    "results/simulation/v3_stage5d4_hnteg_dual_sentinel_v1/pilot/v3_stage5d4_truth.csv": "a631a7678069871750a310c61b46e66510c8a0ec0184e828c06171b618943a04"
+  },
+  "package_versions": {
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "python": "3.13.5",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3"
+  },
+  "q_fits": 960,
+  "source_sha256": {
+    "ROOT_CAUSE_ANALYSIS_V3_STAGE_5D3.md": "d1d05e07decf1555cfa75f63d4c9f158fcd1d2b768422c8f596ac16a6bc5feb9",
+    "V3_STAGE5D4_HNTEG_DUAL_SENTINEL_CONTRACT.md": "25feda3530773e8c93e6314a72aad15c01276ce0568d56add2c5e8c89b3cae82",
+    "V3_STAGE5D4_HNTEG_FEASIBILITY_AUDIT.md": "adf36996df9be7cba579ac55fded2669c4d8b21619cfe64b1304d8216e61a214",
+    "configs/v3_stage5d3_hsoqa_dual_sentinel_v1.json": "6aa16317af44e51dc096df2f210976b85cc5036aa086354fb93ad4cfec1d8f4c",
+    "configs/v3_stage5d4_hnteg_dual_sentinel_v1.json": "91177d2f1079c5af02bb8251915b6bd223c2f788633bfa4804e85da5a7f69009",
+    "results/simulation/v3_stage3_q_structure_stress_v1/truth/v3_stage3_truth.csv": "09df5f0b4200c50b2231deb09301d34bc551159a81cb4ea1e827d46ba7a6e70a",
+    "results/simulation/v3_stage5c_full_source_inference_stress_v1/truth/v3_stage5c_truth.csv": "8edbc75f091cccdad0a693e9b9816e91512245db237270858f7e438dda5405a9",
+    "scripts/run_v3_stage5d4_hnteg_dual_sentinel.py": "43ef01f312079af619a8d176c108e752feaac500e5306b2811bf2bea01138888",
+    "src/estimation/v3_factorized_gformula.py": "f1a0e0d9e8491ebe006fc88bfe4f566127bc629a9fa1bd178da1d501e0489184",
+    "src/estimation/v3_history_necessity_target_equivalence.py": "8d4665c8a20882cc1ac09972512c9b62e9da93863bd78d60dbc49a7aa875a3eb",
+    "src/estimation/v3_history_retentive_gformula.py": "f7387e9133b7e39955edde296a018f6f1955a780684e3a691a940ac1e6c14269",
+    "src/estimation/v3_history_retentive_sequential_score.py": "ec95dee7747e2b2c1979281e7aacbd7587f0e9b1cdd417e20a755b2d1e179280",
+    "src/estimation/v3_history_safe_orthogonal_q_aggregation.py": "4be517994f670b5edf7e156e768696d14b93167be1c61511f1107ddaa050c6b7",
+    "src/estimation/v3_target_aware_source_shrinkage.py": "858ec7cd92fdec1d01e0c08d1b1ba3eedae32d77e30f69aea6e97361cc3ee34b",
+    "src/simulation/v3_q_robustness_dgp.py": "01399e0b232db2169cb08ed416645b08d7aa03184e2f47b607c48560583b20c4",
+    "src/simulation/v3_stage5b_factorial_source_dgp.py": "eb74162f1b69f21221572130bc4757c917882cf3cc6c1398e3f6da84d787aca8"
+  },
+  "stage": "V3_Stage_5D4_HNTEG_Dual_Sentinel",
+  "started_at_utc": "2026-09-16T04:40:56.849676+00:00",
+  "tasks": 80,
+  "workers": 4
+}

@@ -1,0 +1,83 @@
+{
+  "version": "v3-stage5b1.0-finite-v-two-sample-refit-development-frozen-before-results",
+  "frozen_at": "2026-09-11",
+  "contract": "V3_STAGE5B1_FINITE_V_INFERENCE_CONTRACT.md",
+  "literature_addendum": "V3_STAGE5B_FINITE_V_INFERENCE_LITERATURE_ADDENDUM.md",
+  "root_cause_analysis": "ROOT_CAUSE_ANALYSIS_V3_STAGE_5B.md",
+  "parent_stage5b_config": "configs/v3_stage5b_d7_development_v1.json",
+  "parent_stage5b_gate": "results/simulation/v3_stage5b_d7_development_v1/development/v3_stage5b_gate.json",
+  "parent_stage5b_manifest": "results/simulation/v3_stage5b_d7_development_v1/development/run_manifest.json",
+  "output_directory": "results/simulation/v3_stage5b1_finite_v_development_v1",
+  "truth_path": "results/simulation/v3_stage5b_d7_development_v1/truth/v3_stage5b_truth.csv",
+  "source_scenarios": [
+    "s0_stable",
+    "s1_pure_case_mix",
+    "s3_rate_moderate",
+    "s9_partial_history_overlap"
+  ],
+  "blocks": {
+    "smoke": {
+      "random_seed": 3626095401,
+      "selection_n_per_source": 600,
+      "estimation_n_per_source": 600,
+      "replications": 1,
+      "delete_groups": 4,
+      "multiplier_draws": 499
+    },
+    "development": {
+      "random_seed": 3676095501,
+      "selection_n_per_source": 2000,
+      "estimation_n_per_source": 2000,
+      "replications": 60,
+      "delete_groups": 12,
+      "multiplier_draws": 9999
+    }
+  },
+  "finite_v_inference": {
+    "target": "fixed_delta_2_minus_delta_0.5",
+    "alpha": 0.05,
+    "primary_method": "hs_2dgr_finite_v",
+    "target_only_rule": "student_t_target_groups_minus_one",
+    "borrowed_rule": "student_t_welch_satterthwaite_two_positive_variance_components",
+    "center": "unchanged_full_sample_estimate",
+    "variance": "unchanged_target_plus_source_delete_group_variance",
+    "normal_comparator": "hs_2dgr_normal",
+    "normal_critical_value": 1.959963984540054,
+    "maximum_width_ratio_vs_normal": 1.125
+  },
+  "d7_development_gates": {
+    "coverage_lower": 0.9,
+    "coverage_upper": 0.975,
+    "minimum_cell_source_coverage": 0.8,
+    "minimum_marginal_empirical_sd_to_mean_se_ratio": 0.75,
+    "maximum_marginal_empirical_sd_to_mean_se_ratio": 1.25,
+    "minimum_mean_se_ratio_vs_naive": 3.0,
+    "minimum_role_core_complete_rate": 0.95,
+    "minimum_identifiable_pass_rate": 0.7,
+    "maximum_identifiable_fail_rate": 0.05,
+    "minimum_rate_moderate_fail_rate": 0.9,
+    "minimum_partial_overlap_uncertain_rate": 0.9,
+    "maximum_unsafe_pass_rate": 0.05,
+    "maximum_history_only_violations": 0,
+    "maximum_estimation_outcome_access_violations": 0,
+    "maximum_nonfinite_values": 0,
+    "maximum_duplicate_keys": 0
+  },
+  "execution": {
+    "workers": 4,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "MPLCONFIGDIR": ".cache/matplotlib-v3-stage5b1",
+      "TMPDIR": ".tmp"
+    }
+  },
+  "v3_d7_core_development_adjudicated": false,
+  "stage5c_inference_stress_open": false,
+  "integrated_confirmation_open": false,
+  "clinical_effect_open": false,
+  "external_validation_open": false,
+  "policy_open": false
+}

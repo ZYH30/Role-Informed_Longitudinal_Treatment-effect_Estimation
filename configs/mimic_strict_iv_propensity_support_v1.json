@@ -1,0 +1,83 @@
+{
+  "version": "strict-iv-v1.0-frozen",
+  "frozen_at": "2026-09-22",
+  "protocol": "MIMIC_STRICT_IV_PROPENSITY_SUPPORT_PROTOCOL.md",
+  "holdout_status": "strict-IV effects and role transport are known; this is an outcome-free post-effect method characterization",
+  "parent_config": "configs/mimic_strict_iv_dynamic_role_v1.json",
+  "transport_config": "configs/mimic_strict_iv_role_transport_v1.json",
+  "calibrated_roles": "results/mimic_strict_iv_dynamic_roles/role_calibration_v1/calibrated_dynamic_roles.csv",
+  "development_splits": [
+    "discovery",
+    "calibration"
+  ],
+  "evaluation_splits": [
+    "validation",
+    "test"
+  ],
+  "primary_action_target": "strict_iv",
+  "action_targets": {
+    "strict_iv": "a_insulin_iv"
+  },
+  "source_action_targets": [],
+  "panels": {
+    "full_history_reference": {
+      "rule": "fixed channels plus all candidate blocks"
+    },
+    "semantic_core": {
+      "rule": "fixed channels plus predeclared biological/care-input blocks",
+      "blocks": [
+        "baseline_demographics",
+        "baseline_comorbidity",
+        "glycemic_state",
+        "renal_state",
+        "potassium_state",
+        "hemodynamic_severity",
+        "respiratory_severity",
+        "nutrition_and_metabolic_input",
+        "dextrose_carrier_context",
+        "systemic_steroid_exposure"
+      ]
+    },
+    "learned_forced_C": {
+      "rule": "fixed channels plus frozen empirical C only; diagnostic only"
+    },
+    "learned_abstain_safe": {
+      "rule": "fixed channels plus frozen audited C and abstain"
+    }
+  },
+  "deltas": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "propensity_clip_for_diagnostics": [
+    1e-06,
+    0.999999
+  ],
+  "calibration_bins": 10,
+  "balance": {
+    "exclude_categorical_features": [
+      "anchor_year_group",
+      "gender",
+      "first_careunit",
+      "admission_type"
+    ],
+    "missing_fill": "development-stage median",
+    "node_weight": "evaluation-prevalence stabilized IPTW",
+    "absolute_smd_p95_threshold": 0.1,
+    "absolute_smd_maximum_threshold": 0.2
+  },
+  "gates": {
+    "maximum_full_reference_union_logloss": 0.5,
+    "maximum_full_reference_union_brier": 0.17,
+    "minimum_full_reference_terminal_incremental_ess_fraction": 0.5,
+    "maximum_single_source_absolute_calibration_in_the_large": 0.1,
+    "maximum_subject_overlap": 0,
+    "maximum_history_only_violations": 0
+  },
+  "outcome_columns_used": [],
+  "roles_may_not_reselect_completed_effect": true,
+  "clinical_effect_interpretation_gate_open": false,
+  "continuous_glycemia_gate_open": false,
+  "policy_gate_open": false
+}

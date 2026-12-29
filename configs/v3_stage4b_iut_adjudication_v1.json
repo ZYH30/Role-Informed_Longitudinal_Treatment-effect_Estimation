@@ -1,0 +1,73 @@
+{
+  "version": "v3-stage4b.0-hs-iut-omt-frozen-before-results",
+  "frozen_at": "2026-09-10",
+  "contract": "V3_STAGE4B_IUT_ADJUDICATION_CONTRACT.md",
+  "root_cause_analysis": "ROOT_CAUSE_ANALYSIS_V3_STAGE_4.md",
+  "parent_stage4_config": "configs/v3_stage4_source_qualification_v1.json",
+  "parent_method": "hs_omt",
+  "primary_method": "hs_iut_omt",
+  "output_directory": "results/simulation/v3_stage4b_iut_adjudication_v1",
+  "equivalence": {
+    "joint_rule": "intersection_union_all_components",
+    "component_coverage": 0.9,
+    "critical_distribution": "standard_normal",
+    "critical_value": 1.6448536269514722
+  },
+  "required_parent_sha256": {
+    "V3_SOURCE_IDENTIFIABILITY_CONTRACT.md": "bc74a8780990f81934ab9b684d62deb82b8497b9d846ae0c0d1110a8abb77435",
+    "V3_STAGE4_SOURCE_LITERATURE_ADDENDUM.md": "b22f46b1390d0b48bc00cae3754eee03f608a88a342ad77b91dc9f5ab6c5c1dd",
+    "configs/known_graph_dgp.json": "869ecdb44544eda377c8e7286929cfdd5aa558813dc0fbc783065943ce0a1f89",
+    "configs/observation_source_drift_benchmark_v1.json": "767f43c0d17ecb8e758381162fae18ffdf2e5a81f774f13b4fce1582f023d683",
+    "configs/v2_conditional_source_gate_v2_1.json": "323fd1047fa5f1349a0b4efa0eb153abf38ad8bcf78dd65e735c38b4681b1959",
+    "configs/v2_conditional_source_gate_v2_2.json": "d22c237cb7a0ef864010b6d538534c1751505fcb82cb1ff923341d1368fddd6c",
+    "configs/v2_conditional_source_gate_v2_3.json": "98110594aa7d65725a4f2ad5b59b466e7b658610a3eaee9815e1eee43968f91e",
+    "configs/v3_stage4_source_qualification_v1.json": "1f24dd0c96c030c625762783e2ca81854dfae0782c9b4366c763f5651c1c1b5d",
+    "scripts/run_v3_stage4_source_qualification.py": "25b52e11b454b5aa63fc60246dbfd0d977dff23217892de0accfaafdfbc53aa3",
+    "src/qualification/conditional_source_gate.py": "6a3e33278431eb0d5ea75bf39f19fbbc53cc8e87902b9d34b013e2caaa9ca012",
+    "src/qualification/v3_history_standardized_gate.py": "76e3c537c876ec1d8db715da2745251c48c145b3e10aa76cefeb2c05bda0fb04",
+    "src/simulation/source_gate_operating_dgp.py": "74d4d34529345679e3126c3521db3b8f647389f3687ea2f8b56b524f15f62bc3",
+    "src/simulation/v3_source_qualification_dgp.py": "10ac06c8887ea35555a65d8b23efbfd28e60053b036f3bb8f0766a6cecfde934"
+  },
+  "seeds": {
+    "smoke": 3566094301,
+    "independent_adjudication": 3666094401,
+    "formal_development": 3766094501,
+    "multiplier_offset": 910003
+  },
+  "operating": {
+    "smoke_n_per_source": 600,
+    "smoke_replications": 2,
+    "smoke_multiplier_draws": 499,
+    "adjudication_n_per_source": 2000,
+    "adjudication_replications": 30,
+    "adjudication_multiplier_draws": 1999,
+    "formal_n_per_source": 2000,
+    "formal_replications": 100,
+    "formal_multiplier_draws": 9999
+  },
+  "execution": {
+    "workers": 4,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "development_gates": {
+    "maximum_stable_fail_rate": 0.05,
+    "maximum_case_mix_fail_rate": 0.1,
+    "maximum_treatment_policy_fail_rate": 0.1,
+    "minimum_moderate_shift_sensitivity": 0.9,
+    "minimum_strong_shift_sensitivity": 0.95,
+    "maximum_unsafe_continuation_rate": 0.05,
+    "maximum_false_stop_rate": 0.1,
+    "minimum_identifiable_null_pass_rate": 0.7,
+    "minimum_partial_overlap_uncertain_rate": 0.9,
+    "minimum_latent_sensitivity_uncertain_rate": 1.0
+  },
+  "whole_pipeline_inference_open": false,
+  "clinical_effect_open": false,
+  "external_validation_open": false,
+  "policy_open": false
+}

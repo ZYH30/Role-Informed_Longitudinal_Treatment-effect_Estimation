@@ -1,0 +1,18 @@
+{
+  "extends": "mimic_role_transport_v1.json",
+  "version": "strict-iv-v1.0-frozen",
+  "frozen_at": "2026-09-22",
+  "frozen_before_validation_or_test_conditional_signals": true,
+  "protocol": "MIMIC_STRICT_IV_DYNAMIC_ROLE_PROTOCOL.md",
+  "parent_config": "configs/mimic_strict_iv_dynamic_role_v1.json",
+  "threshold_config": "configs/mimic_strict_iv_dynamic_role_thresholds_v1.json",
+  "calibrated_roles": "results/mimic_strict_iv_dynamic_roles/role_calibration_v1/calibrated_dynamic_roles.csv",
+  "calibration_scaling": "results/mimic_strict_iv_dynamic_roles/block_signal_calibration_v1/regression_outcome_scaling.csv",
+  "action_source_targets": [],
+  "seed_offset": 2900000,
+  "role_informed_effect_results_used": true,
+  "roles_may_not_reselect_completed_effect": true,
+  "gates": {
+    "require_any_source_specific_treatment_present_for_frozen_C": false
+  }
+}

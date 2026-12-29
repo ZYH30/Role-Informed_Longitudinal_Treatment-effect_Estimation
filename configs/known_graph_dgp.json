@@ -1,0 +1,49 @@
+{
+  "version": "1.0-frozen",
+  "frozen_at": "2026-08-27",
+  "stages": 3,
+  "positivity_strengths": {
+    "standard": 0.7,
+    "stress": 1.5
+  },
+  "state": {
+    "l0_c": 0.7,
+    "l0_noise_sd": 0.75,
+    "next_l_previous_l": 0.55,
+    "next_l_previous_a": -0.7,
+    "next_l_c": 0.25,
+    "next_l_noise_sd": 0.75
+  },
+  "treatment": {
+    "intercept": -0.1,
+    "c": 0.65,
+    "current_l": 0.9,
+    "previous_a": 0.55,
+    "instrument_z": 0.8
+  },
+  "collider": {
+    "previous_a": 0.9,
+    "hidden_u": 0.9,
+    "noise_sd": 0.7
+  },
+  "outcome": {
+    "intercept": -2.3,
+    "c": 0.4,
+    "final_l": 0.6,
+    "prognostic_s": 0.55,
+    "hidden_u": 0.65,
+    "each_action": -0.25
+  },
+  "incremental_deltas": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "truth_monte_carlo_n": 1000000,
+  "benchmark_n": 4000,
+  "benchmark_replications": 60,
+  "crossfit_folds": 3,
+  "q_n_estimators": 30,
+  "q_learning_rate": 0.08,
+  "random_seed": 20260827
+}

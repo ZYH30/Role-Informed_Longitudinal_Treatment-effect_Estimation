@@ -1,0 +1,122 @@
+{
+  "candidates": [
+    {
+      "checks": {
+        "nonpass_zero": true,
+        "overall_rmse_vs_binary": true,
+        "overall_rmse_vs_target": true,
+        "positive_weight_reachable": true,
+        "profile_bias_guardrail": true,
+        "profile_rmse_vs_target": true,
+        "weights_valid": true
+      },
+      "feasible": true,
+      "maximum_absolute_profile_bias_increase_vs_target_only": 0.002664779709796887,
+      "maximum_profile_rmse_ratio_vs_target_only": 1.0329929225295837,
+      "mean_source_outcome_weight": 0.3635551187719048,
+      "method": "tau_0.05",
+      "mse": 0.00014101011017144757,
+      "nonpass_positive_weight_violations": 0,
+      "overall_rmse_ratio_vs_binary": 0.9875789797290793,
+      "overall_rmse_ratio_vs_target_only": 0.8345284240710334,
+      "positive_weight_rate": 0.3958333333333333,
+      "rmse": 0.011874767794422238,
+      "tau": 0.05,
+      "weights_valid": true
+    },
+    {
+      "checks": {
+        "nonpass_zero": true,
+        "overall_rmse_vs_binary": true,
+        "overall_rmse_vs_target": true,
+        "positive_weight_reachable": true,
+        "profile_bias_guardrail": true,
+        "profile_rmse_vs_target": true,
+        "weights_valid": true
+      },
+      "feasible": true,
+      "maximum_absolute_profile_bias_increase_vs_target_only": 0.0025882851128689044,
+      "maximum_profile_rmse_ratio_vs_target_only": 1.0306014127670264,
+      "mean_source_outcome_weight": 0.3329810758573733,
+      "method": "tau_0.10",
+      "mse": 0.00014177697327547037,
+      "nonpass_positive_weight_violations": 0,
+      "overall_rmse_ratio_vs_binary": 0.9902607413529804,
+      "overall_rmse_ratio_vs_target_only": 0.8367945783206332,
+      "positive_weight_rate": 0.3958333333333333,
+      "rmse": 0.011907013617001971,
+      "tau": 0.1,
+      "weights_valid": true
+    },
+    {
+      "checks": {
+        "nonpass_zero": true,
+        "overall_rmse_vs_binary": true,
+        "overall_rmse_vs_target": true,
+        "positive_weight_reachable": true,
+        "profile_bias_guardrail": true,
+        "profile_rmse_vs_target": true,
+        "weights_valid": true
+      },
+      "feasible": true,
+      "maximum_absolute_profile_bias_increase_vs_target_only": 0.0019936576432174336,
+      "maximum_profile_rmse_ratio_vs_target_only": 1.0214316355502946,
+      "mean_source_outcome_weight": 0.2519298302153988,
+      "method": "tau_0.20",
+      "mse": 0.00015098600320598014,
+      "nonpass_positive_weight_violations": 0,
+      "overall_rmse_ratio_vs_binary": 1.0219156639207956,
+      "overall_rmse_ratio_vs_target_only": 0.8635437631320154,
+      "positive_weight_rate": 0.3958333333333333,
+      "rmse": 0.012287636192774433,
+      "tau": 0.2,
+      "weights_valid": true
+    }
+  ],
+  "clinical_effect_open": false,
+  "confirmation_open": false,
+  "coverage_claim_allowed": false,
+  "external_validation_open": false,
+  "feasible_tau": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "integrity_checks": {
+    "estimate_count": true,
+    "maximum_harmful_exclusion": true,
+    "minimum_confounder_recall": true,
+    "patient_or_hidden_not_written": true,
+    "semantic_zero": true,
+    "task_count": true
+  },
+  "near_optimal_tau": [
+    0.05,
+    0.1
+  ],
+  "policy_open": false,
+  "selected_tau": 0.1,
+  "selection_rule": {
+    "maximum_absolute_profile_bias_increase_vs_target_only": 0.005,
+    "maximum_overall_rmse_ratio_vs_binary": 1.1,
+    "maximum_overall_rmse_ratio_vs_target_only": 1.1,
+    "maximum_profile_rmse_ratio_vs_target_only": 1.2,
+    "near_optimal_mse_multiplier": 1.05,
+    "tie_break": "largest_tau_in_near_optimal_feasible_set"
+  },
+  "semantic_violations": {
+    "effect_evaluation_source_rows": 0,
+    "nonconverged_q_fits": 0,
+    "nonpass_positive_weight_violations": 0,
+    "role_history_only_violations": 0,
+    "selection_truth_or_oracle_use": 0,
+    "source_basis_rows": 0,
+    "source_history_only_violations": 0,
+    "source_outcome_access_violations": 0,
+    "source_transition_rows": 0,
+    "weight_formula_violations": 0
+  },
+  "stage": "V3.1B_SCB_Tau_Selection_Adjudication",
+  "tau_selection_pass": true,
+  "validation_open": true
+}

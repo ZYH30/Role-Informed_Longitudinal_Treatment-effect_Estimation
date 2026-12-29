@@ -1,0 +1,153 @@
+{
+  "version": "v3-stage5b.0-expanded-source-d7-development-frozen-before-results",
+  "frozen_at": "2026-09-10",
+  "contract": "V3_STAGE5B_D7_DEVELOPMENT_CONTRACT.md",
+  "stage5a_config": "configs/v3_stage5a_honest_refit_inference_v1.json",
+  "stage5a_gate": "results/simulation/v3_stage5a_honest_refit_inference_v1/architecture/v3_stage5a_gate.json",
+  "stage2_config": "configs/v3_stage2_bias_variance_v1.json",
+  "stage1_config": "configs/v3_stage1_maxcal_rescue_v1.json",
+  "role_benchmark_config": "configs/v2_dynamic_role_sota_benchmark_v1.json",
+  "role_threshold_config": "configs/dynamic_role_benchmark.json",
+  "oracle_roles_path": "results/simulation/known_graph_v1/oracle_roles.csv",
+  "base_dgp_config": "configs/known_graph_dgp.json",
+  "stage4_config": "configs/v3_stage4_source_qualification_v1.json",
+  "stage4b_config": "configs/v3_stage4b_iut_adjudication_v1.json",
+  "output_directory": "results/simulation/v3_stage5b_d7_development_v1",
+  "truth_path": "results/simulation/v3_stage5b_d7_development_v1/truth/v3_stage5b_truth.csv",
+  "source_scenarios": [
+    "s0_stable",
+    "s1_pure_case_mix",
+    "s3_rate_moderate",
+    "s9_partial_history_overlap"
+  ],
+  "truth": {
+    "random_seed": 2766095201,
+    "n_per_cell_scenario": 1000000,
+    "batch_size": 100000,
+    "maximum_contrast_mc_se": 0.0002,
+    "stable_reference_sigma_multiplier": 4.0
+  },
+  "blocks": {
+    "smoke": {
+      "random_seed": 4016094801,
+      "selection_n_per_source": 600,
+      "estimation_n_per_source": 600,
+      "replications": 1,
+      "delete_groups": 4,
+      "multiplier_draws": 499
+    },
+    "development": {
+      "random_seed": 4066094801,
+      "selection_n_per_source": 2000,
+      "estimation_n_per_source": 2000,
+      "replications": 60,
+      "delete_groups": 12,
+      "multiplier_draws": 9999
+    }
+  },
+  "seed_offsets": {
+    "selection_source": 101,
+    "selection_target": 211,
+    "selection_observation_source": 307,
+    "selection_observation_target": 401,
+    "source_multiplier": 503,
+    "role": 601,
+    "nuisance_fold": 701,
+    "nuisance_fit": 809,
+    "estimation_source": 907,
+    "estimation_target": 1009,
+    "estimation_fold": 1103,
+    "estimation_fit": 1201,
+    "target_delete_group": 1301,
+    "source_delete_group": 1409
+  },
+  "seed_stride": {
+    "cell": 10000000,
+    "source_scenario": 1000000,
+    "replication": 10000,
+    "truth_batch": 10000
+  },
+  "crossfit_folds": 3,
+  "nuisance_selection": {
+    "candidates": [
+      "factorized_shared_action",
+      "factorized_time_specific"
+    ],
+    "one_se_multiplier": 1.0,
+    "force_time_specific_if_role_core_incomplete": true
+  },
+  "role_interface": {
+    "required_adjustment_features": {
+      "0": [
+        "C",
+        "L0"
+      ],
+      "1": [
+        "C",
+        "L0",
+        "L1",
+        "A0"
+      ],
+      "2": [
+        "C",
+        "L0",
+        "L1",
+        "L2",
+        "A0",
+        "A1"
+      ]
+    },
+    "precision_feature": "S",
+    "source_borrowing_requires_complete_core": true
+  },
+  "factorized": {
+    "outcome_logistic_c": 10.0,
+    "outcome_max_iter": 2000,
+    "outcome_tolerance": 1e-08,
+    "quadrature_order": 12,
+    "batch_size": 256
+  },
+  "inference": {
+    "target": "fixed_delta_2_minus_delta_0.5",
+    "deltas": [
+      0.5,
+      2.0
+    ],
+    "normal_critical_value": 1.959963984540054,
+    "primary_method": "hs_2dgr",
+    "comparator_method": "naive_prediction_wald"
+  },
+  "d7_development_gates": {
+    "coverage_lower": 0.9,
+    "coverage_upper": 0.975,
+    "minimum_cell_source_coverage": 0.8,
+    "minimum_marginal_empirical_sd_to_mean_se_ratio": 0.75,
+    "maximum_marginal_empirical_sd_to_mean_se_ratio": 1.25,
+    "minimum_mean_se_ratio_vs_naive": 3.0,
+    "minimum_role_core_complete_rate": 0.95,
+    "minimum_identifiable_pass_rate": 0.7,
+    "maximum_identifiable_fail_rate": 0.05,
+    "minimum_rate_moderate_fail_rate": 0.9,
+    "minimum_partial_overlap_uncertain_rate": 0.9,
+    "maximum_unsafe_pass_rate": 0.05,
+    "maximum_history_only_violations": 0,
+    "maximum_estimation_outcome_access_violations": 0,
+    "maximum_nonfinite_values": 0,
+    "maximum_duplicate_keys": 0
+  },
+  "execution": {
+    "workers": 4,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "MPLCONFIGDIR": "/tmp/matplotlib-v3-stage5b"
+    }
+  },
+  "v3_d7_core_development_adjudicated": false,
+  "integrated_confirmation_open": false,
+  "clinical_effect_open": false,
+  "external_validation_open": false,
+  "policy_open": false
+}

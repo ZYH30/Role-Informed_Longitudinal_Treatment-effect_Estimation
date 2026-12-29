@@ -1,0 +1,46 @@
+{
+  "aggregate_only": true,
+  "built_at_utc": "2026-09-22T02:25:11.722512+00:00",
+  "deltas": [
+    0.5,
+    2.0
+  ],
+  "elapsed_seconds": 26.293505907058716,
+  "hidden_u_written": false,
+  "output_sha256": {
+    "results/simulation/v31b_scb_development_v1/truth/v31b_truth.csv": "ef2c069a58137524d8cb346feaa5a273b49321d08426edaaee81a1578393c3f0",
+    "results/simulation/v31b_scb_development_v1/truth/v31b_truth_integrity.json": "56265e05f46fffa2d73d5ced0f163fa81745e7e9dc5a05e3473263e1f1b75a5e"
+  },
+  "patient_trajectories_written": false,
+  "python": "3.13.5",
+  "rows": 36,
+  "sentinels": [
+    "V31BS00_strong_030",
+    "V31BS01_strong_075",
+    "V31BS02_strong_115",
+    "V31BS03_interaction_030",
+    "V31BS04_interaction_075",
+    "V31BS05_interaction_115",
+    "V31BV00_mild_005",
+    "V31BV01_mild_055",
+    "V31BV02_mild_100",
+    "V31BV03_strong_005",
+    "V31BV04_strong_055",
+    "V31BV05_strong_100"
+  ],
+  "source_sha256": {
+    "V3_1B_SAFETY_CONTINUOUS_BORROWING_CONTRACT.md": "efc0da0bfe154590c71325ac3fa734b5b89eeb0562553fb22598cba36c5c7bd6",
+    "configs/known_graph_dgp.json": "869ecdb44544eda377c8e7286929cfdd5aa558813dc0fbc783065943ce0a1f89",
+    "configs/v2_conditional_source_gate_v2_1.json": "323fd1047fa5f1349a0b4efa0eb153abf38ad8bcf78dd65e735c38b4681b1959",
+    "configs/v31_outcome_only_auxiliary_development_v1.json": "89088e8d8578aae387df531d0cd4e1405eed2327601ee5d797a5fa8c79792f52",
+    "configs/v31b_scb_development_v1.json": "4a607d312721d6fccf0577354d42753bf1203dfe0803d37e7252984001dde1f0",
+    "configs/v3_stage2_bias_variance_v1.json": "cf424464359b7804b2cdfe79fe4dbefba42892315219ed3fc256d804266771b9",
+    "configs/v3_stage4_source_qualification_v1.json": "1f24dd0c96c030c625762783e2ca81854dfae0782c9b4366c763f5651c1c1b5d",
+    "results/simulation/v31b_scb_development_v1/design/design_validation.json": "2ae19bee1e975c544d91aa312b808f6d86b27698e4d7bd43776d60d30a92f4f1",
+    "scripts/build_v31b_scb_truth.py": "e919fc9ac4064bed66889dd2284b14c7f8e02be4ae648660d1d6f99645212d76",
+    "src/simulation/v3_stage5b_factorial_source_dgp.py": "eb74162f1b69f21221572130bc4757c917882cf3cc6c1398e3f6da84d787aca8"
+  },
+  "stage": "V3.1B_SCB_Fresh_Development_Truth",
+  "truth_monte_carlo_n": 1000000,
+  "truth_random_seed": 4180000001
+}

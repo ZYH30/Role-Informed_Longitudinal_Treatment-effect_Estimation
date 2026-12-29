@@ -1,0 +1,95 @@
+{
+  "version": "1.1-frozen-before-cross-domain-compatibility-results",
+  "frozen_at": "2026-09-23",
+  "protocol": "MIMIC_EICU_STRICT_IV_SOURCE_QUALIFICATION_PROTOCOL.md",
+  "method": "hs_iut_omt",
+  "source_domain": "mimic_iv_core_shared_evidence",
+  "target_domain": "eicu_iv_common_core_shared_evidence",
+  "mimic_panel": "data/derived/insulin_longitudinal/mimic_insulin_panel_6h_48h.parquet",
+  "mimic_panel_sha256": "00a9542779750646e0976d6b23190b59e0c5fa15949c557fb9768274b5de242a",
+  "mimic_action_audit": "data/derived/insulin_longitudinal/iv_treatment_v1/mimic_iv_actions_6h_24h.parquet",
+  "mimic_action_audit_sha256": "537381eb13ccb48ea067626fabbaa766a681b729eba88af3193cf0503cdc2273",
+  "eicu_panel": "data/derived/eicu_strict_iv_external_v1/eicu_strict_iv_panel_6h_24h.parquet",
+  "eicu_panel_sha256": "5e5cc1e2a3960486056dd87ac9c44c9ba401075d12ed5dbee5b9150bcdae665c",
+  "private_common_panel": "data/derived/mimic_eicu_source_qualification_v1/common_glucose_trajectories.parquet",
+  "output_directory": "results/eicu_external_validation/source_qualification_v1",
+  "decision_indices": [
+    0,
+    1,
+    2
+  ],
+  "decision_hours": [
+    6,
+    12,
+    18
+  ],
+  "trajectory_unit": "one_deterministically_selected_eligible_stay_per_patient",
+  "mimic_stay_selection": "earliest_icu_intime",
+  "eicu_stay_selection": "lexicographically_minimum_hashed_stay_key",
+  "common_history": {
+    "base_features": [
+      "C",
+      "S"
+    ],
+    "extra_history_features": [
+      "female",
+      "sex_unknown",
+      "prior_diabetes_common",
+      "prior_positive_iv_common"
+    ],
+    "measurement": "glucose",
+    "measurement_unit": "mg_dL",
+    "history_window_hours": 6,
+    "minimum_measurements_for_R": 2,
+    "age_clip": [
+      18,
+      90
+    ],
+    "entry_glucose_clip": [
+      20,
+      1000
+    ],
+    "glucose_proxy_clip": [
+      20,
+      1000
+    ],
+    "glucose_age_hours_clip": [
+      0,
+      168
+    ]
+  },
+  "model": {
+    "crossfit_folds": 5,
+    "polynomial_degree": 2,
+    "logistic_c": 0.5,
+    "ridge_alpha": 5.0,
+    "max_logistic_iterations": 500,
+    "source_probability_clip": 0.01,
+    "minimum_rows_per_source_fold": 50,
+    "minimum_value_residual_sd": 0.1
+  },
+  "qualification": {
+    "rate_practical_margin": 0.06,
+    "value_standardized_practical_margin": 0.15,
+    "failure_familywise_alpha": 0.05,
+    "equivalence_simultaneous_coverage": 0.9,
+    "iut_componentwise_equivalence_coverage": 0.9,
+    "iut_expected_critical_value": 1.6448536269514722,
+    "overlap_lower": 0.05,
+    "overlap_upper": 0.95,
+    "minimum_target_overlap_fraction": 0.8,
+    "minimum_source_weight_ess_fraction": 0.25,
+    "maximum_source_weight_clip_fraction": 0.01,
+    "maximum_weighted_absolute_smd": 0.15
+  },
+  "multiplier_draws": 1999,
+  "multiplier_seed": 2026092301,
+  "history_sufficiency_qualified": false,
+  "minimum_independent_patients_per_domain": 10000,
+  "minimum_risk_set_patients_per_domain_stage": 5000,
+  "minimum_observed_value_rows_per_domain_stage": 500,
+  "outcome_columns_used": [],
+  "source_borrowing_enabled": false,
+  "clinical_effect_interpretation_gate_open": false,
+  "policy_gate_open": false
+}

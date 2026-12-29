@@ -1,0 +1,134 @@
+{
+  "audit_pass": true,
+  "checks": {
+    "aggregate_only": true,
+    "checkpoint_count": true,
+    "checkpoint_hashes": true,
+    "checkpoint_readable": true,
+    "checkpoint_rows_match_outputs": true,
+    "code_hash": true,
+    "config_hash": true,
+    "coverage_identity": true,
+    "diagnostic_count": true,
+    "formula_reconstruction": true,
+    "gate_decision": true,
+    "gate_metrics": true,
+    "gate_operational_checks": true,
+    "gate_scientific_checks": true,
+    "output_hashes": true,
+    "refit_count": true,
+    "reported_integrity": true,
+    "resume_zero_recompute": true,
+    "role_safety": true,
+    "semantic_raw": true,
+    "semantic_task": true,
+    "source_hashes": true,
+    "task_count": true,
+    "truth_identity": true,
+    "unique_keys": true
+  },
+  "facts": {
+    "borrowing_metrics": {
+      "nonpass": 0.0,
+      "pass": 0.0
+    },
+    "checkpoint_failures": [],
+    "checkpoint_frame_differences": {
+      "behavior_diagnostics": {
+        "columns_match": true,
+        "maximum_numeric_difference": 8.326672684688674e-17,
+        "other_mismatches": 0,
+        "rows_match": true
+      },
+      "full_q_diagnostics": {
+        "columns_match": true,
+        "maximum_numeric_difference": 8.326672684688674e-17,
+        "other_mismatches": 0,
+        "rows_match": true
+      },
+      "inference": {
+        "columns_match": true,
+        "maximum_numeric_difference": 2.220446049250313e-16,
+        "other_mismatches": 0,
+        "rows_match": true
+      },
+      "refits": {
+        "columns_match": true,
+        "maximum_numeric_difference": 8.881784197001252e-16,
+        "other_mismatches": 0,
+        "rows_match": true
+      },
+      "role_assignments": {
+        "columns_match": true,
+        "maximum_numeric_difference": 0.0,
+        "other_mismatches": 0,
+        "rows_match": true
+      },
+      "selection": {
+        "columns_match": true,
+        "maximum_numeric_difference": 9.020562075079397e-17,
+        "other_mismatches": 0,
+        "rows_match": true
+      },
+      "selection_q_diagnostics": {
+        "columns_match": true,
+        "maximum_numeric_difference": 0.0,
+        "other_mismatches": 0,
+        "rows_match": true
+      },
+      "shift_diagnostics": {
+        "columns_match": true,
+        "maximum_numeric_difference": 9.345822726825048e-17,
+        "other_mismatches": 0,
+        "rows_match": true
+      },
+      "source_components": {
+        "columns_match": true,
+        "maximum_numeric_difference": 2.220446049250313e-16,
+        "other_mismatches": 0,
+        "rows_match": true
+      },
+      "task_integrity": {
+        "columns_match": true,
+        "maximum_numeric_difference": 0.0,
+        "other_mismatches": 0,
+        "rows_match": true
+      }
+    },
+    "checkpoint_hash_errors": 0,
+    "coverage_identity_errors": 0,
+    "delete_groups": 9,
+    "duplicate_rows": {
+      "full_q": 0,
+      "inference": 0,
+      "refits": 0,
+      "selection": 0
+    },
+    "maximum_formula_error": 2.5500435096859064e-16,
+    "maximum_gate_metric_error": 0.0,
+    "maximum_truth_identity_error": 0.0,
+    "output_hash_errors": 0,
+    "reconstructed_tasks": 1,
+    "semantic_raw_violations": {
+      "full_evaluation_source_rows": 0,
+      "full_source_basis_rows": 0,
+      "full_source_transition_rows": 0,
+      "full_weight_errors": 0,
+      "refit_evaluation_source_rows": 0,
+      "refit_source_basis_rows": 0,
+      "refit_source_transition_rows": 0,
+      "refit_weight_violations": 0
+    },
+    "semantic_task_violations": {
+      "effect_evaluation_source_rows": 0,
+      "source_basis_rows": 0,
+      "source_outcome_weight_violations": 0,
+      "source_transition_rows": 0,
+      "v31a_backend_violations": 0
+    },
+    "source_hash_errors": 0,
+    "tasks": 1
+  },
+  "mode": "smoke",
+  "stage": "V3.1A_Integrated_Confirmation_Independent_Audit"
+}

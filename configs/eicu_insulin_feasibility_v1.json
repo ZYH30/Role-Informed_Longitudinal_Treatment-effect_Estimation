@@ -1,0 +1,71 @@
+{
+  "version": "1.0-frozen-source-discovery",
+  "frozen_at": "2026-08-31",
+  "billing_project": "mimic-research-504007",
+  "dataset": "physionet-data.eicu_crd",
+  "output_directory": "results/eicu_insulin_feasibility/source_dictionary_v1",
+  "primary_grid_minutes": 360,
+  "primary_landmark_minutes": 360,
+  "primary_decision_minutes": [
+    360,
+    720,
+    1080
+  ],
+  "primary_horizon_minutes": 1440,
+  "grid_sensitivities_minutes": [
+    240,
+    360,
+    720
+  ],
+  "candidate_patterns": {
+    "insulin": "insulin",
+    "core_labs": "glucose|creatinine|potassium|lactate",
+    "nursing_context": "insulin|glucose|nutrition|enteral|parenteral|feed|dextrose",
+    "treatment_context": "insulin|diabetes|nutrition|enteral|parenteral|feed|dextrose",
+    "diabetes": "diabet"
+  },
+  "source_permissions": {
+    "infusiondrug": "candidate_actual_continuous_infusion",
+    "medication": "order_only_sensitivity_not_primary_action",
+    "nursecharting": "candidate_only_after_semantic_unit_positive_audit",
+    "treatment": "care_process_context_not_primary_action",
+    "admissiondrug": "pre_admission_history_not_current_action"
+  },
+  "planned_cohort": {
+    "first_unit_stay_per_health_system_stay": true,
+    "adult_age_minimum": 18,
+    "alive_and_in_unit_at_landmark": true,
+    "glycemic_entry_glucose_minimum_mg_dl": 140,
+    "history_boundary": "strictly_less_than_decision_offset",
+    "action_window": "left_closed_right_open",
+    "icu_exit": "absorbing"
+  },
+  "thresholds": {
+    "minimum_positive_status_determinability": 0.95,
+    "minimum_primary_landmark_stays": 10000,
+    "minimum_stage_treated": 250,
+    "minimum_stage_untreated": 250,
+    "minimum_stage_action_rate": 0.05,
+    "maximum_stage_action_rate": 0.95,
+    "minimum_switching_stays": 1000,
+    "minimum_evaluable_hospitals": 20,
+    "hospital_minimum_stage_rows": 100,
+    "hospital_minimum_action_cell": 20,
+    "minimum_hour24_retention": 0.5,
+    "minimum_recent_glucose_coverage": 0.7,
+    "minimum_creatinine_coverage": 0.5,
+    "minimum_potassium_coverage": 0.5,
+    "minimum_vital_coverage": 0.7,
+    "hospital_output_minimum_cell": 10
+  },
+  "source_discovery": {
+    "minimum_dictionary_rows": 10,
+    "maximum_dictionary_rows_per_query": 1000,
+    "persist_free_text_values": false,
+    "persist_patient_identifiers": false,
+    "outcome_columns_used": []
+  },
+  "clinical_effect_gate_open": false,
+  "continuous_glycemia_gate_open": false,
+  "policy_gate_open": false
+}

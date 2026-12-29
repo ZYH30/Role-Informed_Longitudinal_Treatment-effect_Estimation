@@ -1,0 +1,17 @@
+.venv/
+.venv-figures/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.cache/
+.tmp/
+data/
+results/
+!results_reference/
+*.zip
+.env
+credentials*
+secrets*
+/reproduced_figures/
+/figure_previews/

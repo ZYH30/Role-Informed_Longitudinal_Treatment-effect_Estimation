@@ -1,0 +1,49 @@
+{
+  "version": "1.0-frozen",
+  "frozen_at": "2026-08-28",
+  "known_graph_config": "configs/known_graph_dgp.json",
+  "dynamic_role_config": "configs/dynamic_role_benchmark.json",
+  "fixed_policy": {
+    "intercept": -0.2,
+    "c": 0.2,
+    "current_l": 0.35,
+    "previous_a": 0.25,
+    "lower_bound": 0.1,
+    "upper_bound": 0.9
+  },
+  "deltas": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "truth_monte_carlo_n": 1000000,
+  "g_n_estimators": 40,
+  "g_learning_rate": 0.08,
+  "g_num_leaves": 15,
+  "g_min_child_samples": 80,
+  "g_max_bin": 31,
+  "g_prediction_bounds": [
+    0.005,
+    0.995
+  ],
+  "g_panels": [
+    "true_full_g",
+    "oracle_adjustment",
+    "instrument_enriched",
+    "collider_enriched",
+    "all_observed",
+    "confounder_omitted",
+    "learned_forced",
+    "learned_abstain"
+  ],
+  "q_panels": [
+    "oracle_q",
+    "all_q",
+    "confounder_omitted_q"
+  ],
+  "gates": {
+    "maximum_sdr_absolute_bias": 0.01,
+    "minimum_learned_ess_improvement_vs_instrument": 0.02,
+    "maximum_history_only_violations": 0
+  }
+}

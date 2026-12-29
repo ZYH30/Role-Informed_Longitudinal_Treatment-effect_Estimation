@@ -1,0 +1,26 @@
+{
+  "audit_pass": true,
+  "checks": {
+    "aggregate_only": true,
+    "metric_recalculation": true,
+    "output_hashes": true,
+    "reported_integrity": true,
+    "selection_replay": true,
+    "semantic_zero": true,
+    "source_hashes": true,
+    "squared_error_identity": true,
+    "task_count": true,
+    "unique_tasks": true
+  },
+  "facts": {
+    "maximum_metric_error": 4.884981308350689e-15,
+    "maximum_profile_rmse_ratio": 1.0224539283169773,
+    "maximum_squared_error_identity_error": 9.904186845655083e-17,
+    "output_hash_errors": 0,
+    "overall_rmse_ratio": 0.9597168293501094,
+    "source_hash_errors": 0,
+    "tasks": 48
+  },
+  "mode": "medium",
+  "stage": "V3.1A_Target_Only_Companion_Independent_Audit"
+}

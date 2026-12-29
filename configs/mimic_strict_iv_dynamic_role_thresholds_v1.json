@@ -1,0 +1,10 @@
+{
+  "extends": "mimic_dynamic_role_thresholds_v1_1.json",
+  "version": "strict-iv-v1.0-frozen",
+  "frozen_at": "2026-09-22",
+  "signal_results": "results/mimic_strict_iv_dynamic_roles/block_signal_calibration_v1",
+  "validation_or_test_consulted": false,
+  "role_informed_effect_consulted": true,
+  "threshold_transfer_rule": "reuse any-insulin practical thresholds without strict-IV result tuning",
+  "strict_iv_roles_do_not_reselect_completed_effect": true
+}

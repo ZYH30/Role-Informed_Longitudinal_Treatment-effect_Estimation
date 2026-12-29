@@ -1,0 +1,140 @@
+{
+  "version": "v3-stage5a.0-honest-selection-two-sample-refit-frozen-before-results",
+  "frozen_at": "2026-09-10",
+  "contract": "V3_STAGE5A_HONEST_REFIT_INFERENCE_CONTRACT.md",
+  "literature_audit": "V3_STAGE5_INFERENCE_LITERATURE_AUDIT.md",
+  "stage2_config": "configs/v3_stage2_bias_variance_v1.json",
+  "stage2l_config": "configs/v3_stage2l_factorized_shared_action_adjudication_v1.json",
+  "stage1_config": "configs/v3_stage1_maxcal_rescue_v1.json",
+  "role_benchmark_config": "configs/v2_dynamic_role_sota_benchmark_v1.json",
+  "role_threshold_config": "configs/dynamic_role_benchmark.json",
+  "oracle_roles_path": "results/simulation/known_graph_v1/oracle_roles.csv",
+  "base_dgp_config": "configs/known_graph_dgp.json",
+  "stage4_config": "configs/v3_stage4_source_qualification_v1.json",
+  "stage4b_config": "configs/v3_stage4b_iut_adjudication_v1.json",
+  "truth_path": "results/simulation/v3_stage2l_factorized_shared_action_adjudication_v1/evaluation/v3_stage2l_truth.csv",
+  "output_directory": "results/simulation/v3_stage5a_honest_refit_inference_v1",
+  "source_scenarios": [
+    "s0_stable",
+    "s3_rate_moderate"
+  ],
+  "blocks": {
+    "smoke": {
+      "random_seed": 3866094601,
+      "selection_n_per_source": 600,
+      "estimation_n_per_source": 600,
+      "replications": 1,
+      "delete_groups": 4,
+      "multiplier_draws": 499
+    },
+    "architecture": {
+      "random_seed": 3966094701,
+      "selection_n_per_source": 2000,
+      "estimation_n_per_source": 2000,
+      "replications": 10,
+      "delete_groups": 12,
+      "multiplier_draws": 1999
+    }
+  },
+  "seed_offsets": {
+    "selection_source": 101,
+    "selection_target": 211,
+    "selection_observation_source": 307,
+    "selection_observation_target": 401,
+    "source_multiplier": 503,
+    "role": 601,
+    "nuisance_fold": 701,
+    "nuisance_fit": 809,
+    "estimation_source": 907,
+    "estimation_target": 1009,
+    "estimation_fold": 1103,
+    "estimation_fit": 1201,
+    "target_delete_group": 1301,
+    "source_delete_group": 1409
+  },
+  "seed_stride": {
+    "cell": 10000000,
+    "source_scenario": 1000000,
+    "replication": 10000
+  },
+  "crossfit_folds": 3,
+  "nuisance_selection": {
+    "candidates": [
+      "factorized_shared_action",
+      "factorized_time_specific"
+    ],
+    "one_se_multiplier": 1.0,
+    "force_time_specific_if_role_core_incomplete": true
+  },
+  "role_interface": {
+    "required_adjustment_features": {
+      "0": [
+        "C",
+        "L0"
+      ],
+      "1": [
+        "C",
+        "L0",
+        "L1",
+        "A0"
+      ],
+      "2": [
+        "C",
+        "L0",
+        "L1",
+        "L2",
+        "A0",
+        "A1"
+      ]
+    },
+    "precision_feature": "S",
+    "source_borrowing_requires_complete_core": true
+  },
+  "factorized": {
+    "outcome_logistic_c": 10.0,
+    "outcome_max_iter": 2000,
+    "outcome_tolerance": 1e-08,
+    "quadrature_order": 12,
+    "batch_size": 256
+  },
+  "inference": {
+    "target": "fixed_delta_2_minus_delta_0.5",
+    "deltas": [
+      0.5,
+      2.0
+    ],
+    "normal_critical_value": 1.959963984540054,
+    "primary_method": "hs_2dgr",
+    "comparator_method": "naive_prediction_wald"
+  },
+  "architecture_gates": {
+    "minimum_role_core_complete_rate": 0.95,
+    "minimum_stable_pass_rate": 0.7,
+    "minimum_rate_moderate_fail_rate": 0.9,
+    "maximum_rate_moderate_unsafe_pass_rate": 0.1,
+    "minimum_pooled_coverage": 0.8,
+    "minimum_pooled_coverage_gain_vs_naive": 0.4,
+    "minimum_each_effect_cell_coverage": 0.75,
+    "minimum_empirical_sd_to_mean_se_ratio": 0.5,
+    "maximum_empirical_sd_to_mean_se_ratio": 2.0,
+    "minimum_mean_se_ratio_vs_naive": 3.0,
+    "maximum_history_only_violations": 0,
+    "maximum_estimation_outcome_access_violations": 0,
+    "maximum_nonfinite_values": 0,
+    "maximum_duplicate_keys": 0
+  },
+  "execution": {
+    "workers": 4,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "MPLCONFIGDIR": "/tmp/matplotlib-v3-stage5a"
+    }
+  },
+  "whole_pipeline_d7_adjudicated": false,
+  "clinical_effect_open": false,
+  "external_validation_open": false,
+  "policy_open": false
+}

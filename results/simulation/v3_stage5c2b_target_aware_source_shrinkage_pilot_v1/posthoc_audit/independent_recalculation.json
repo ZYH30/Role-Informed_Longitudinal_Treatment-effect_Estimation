@@ -1,0 +1,42 @@
+{
+  "audit_pass": true,
+  "departure_evidence_violations": 0,
+  "estimate_error_max_difference": 1.0408340855860843e-16,
+  "forbidden_columns": [],
+  "gate_checks_agree": true,
+  "hash_files": 21,
+  "hash_mismatches": 0,
+  "oracle_alpha_max_difference": 2.6201263381153694e-14,
+  "oracle_estimate_max_difference": 0.0,
+  "recomputed_checks": {
+    "bias_preservation": true,
+    "cell_source_rmse_guardrail": false,
+    "eligible_selector_evaluated": true,
+    "integrity": true,
+    "oracle_projection_sanity": true,
+    "overall_rmse_guardrail": true,
+    "source_rmse_guardrail": true,
+    "veto_bias": true,
+    "veto_semantics": true
+  },
+  "recomputed_pass": false,
+  "risk_row_max_difference": 0.0,
+  "stored_checks": {
+    "bias_preservation": true,
+    "cell_source_rmse_guardrail": false,
+    "eligible_selector_evaluated": true,
+    "integrity": true,
+    "oracle_projection_sanity": true,
+    "overall_rmse_guardrail": true,
+    "source_rmse_guardrail": true,
+    "veto_bias": true,
+    "veto_semantics": true
+  },
+  "stored_pass": false,
+  "summary_differences": {
+    "cell_source": 1.4094628242311558e-16,
+    "overall": 9.259086553026208e-17,
+    "source": 1.5211356479971627e-16
+  },
+  "summary_max_difference": 1.5211356479971627e-16
+}

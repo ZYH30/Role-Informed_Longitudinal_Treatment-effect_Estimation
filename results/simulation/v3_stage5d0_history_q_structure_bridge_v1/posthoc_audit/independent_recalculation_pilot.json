@@ -1,0 +1,20 @@
+{
+  "mode": "pilot",
+  "hash_files": 20,
+  "hash_mismatches": [],
+  "observed_tasks": 192,
+  "observed_estimates": 1920,
+  "performance_max_difference": 1.5178830414797062e-16,
+  "performance_other_mismatches": 0,
+  "comparison_max_difference": 8.43769498715119e-15,
+  "comparison_other_mismatches": 0,
+  "summary_max_difference": 8.43769498715119e-15,
+  "summary_other_mismatches": 0,
+  "bootstrap_max_difference": 3.4416913763379853e-15,
+  "bootstrap_other_mismatches": 0,
+  "stored_pass": false,
+  "recomputed_pass": false,
+  "gate_agreement": true,
+  "integrity_pass": true,
+  "audit_pass": true
+}

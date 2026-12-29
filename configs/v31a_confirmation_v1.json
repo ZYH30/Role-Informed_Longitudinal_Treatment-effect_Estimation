@@ -1,0 +1,566 @@
+{
+  "version": "v3.1a-confirmation.0-frozen-before-any-confirmation-result",
+  "frozen_at": "2026-09-21",
+  "contract": "V3_1A_CONFIRMATION_CONTRACT.md",
+  "feasibility_audit": "V3_1A_CONFIRMATION_FEASIBILITY_AUDIT.md",
+  "candidate_name": "dr_sq_hnteg_ooa_fv_v1",
+  "implementation_name": "v31a_binary_gate_outcome_only_auxiliary_hnteg_fv",
+  "target": "fixed_delta_2_minus_delta_0.5",
+  "base_dgp_config": "configs/known_graph_dgp.json",
+  "role_threshold_config": "configs/dynamic_role_benchmark.json",
+  "oracle_roles_path": "results/simulation/known_graph_v1/oracle_roles.csv",
+  "stage1_config": "configs/v3_stage1_maxcal_rescue_v1.json",
+  "stage2_config": "configs/v3_stage2_bias_variance_v1.json",
+  "stage2l_config": "configs/v3_stage2l_factorized_shared_action_adjudication_v1.json",
+  "stage3_config": "configs/v3_stage3_q_structure_stress_v1.json",
+  "stage4_config": "configs/v3_stage4_source_qualification_v1.json",
+  "stage4b_config": "configs/v3_stage4b_iut_adjudication_v1.json",
+  "observation_parent_config": "configs/observation_source_drift_value_benchmark_v1.json",
+  "parent_development": {
+    "medium_adjudication": "results/simulation/v31a_medium_development_v1/v31a_medium_final_adjudication.json",
+    "medium_audit": "results/simulation/v31a_medium_development_v1/posthoc_audit/independent_recalculation_medium.json",
+    "medium_companion_audit": "results/simulation/v31a_medium_development_v1/posthoc_audit/target_only_companion_medium.json",
+    "medium_manifest": "results/simulation/v31a_medium_development_v1/medium/run_manifest.json",
+    "development_contract": "V3_1_DEVELOPMENT_CONTRACT.md",
+    "medium_contract": "V3_1A_MEDIUM_DEVELOPMENT_CONTRACT.md",
+    "medium_report": "V3_1A_MEDIUM_DEVELOPMENT_REPORT.md"
+  },
+  "candidate": {
+    "role_method": "v3_protected_maxcal_joint_rescue",
+    "source_method": "hs_iut_omt",
+    "architectures": [
+      "factorized_shared_action",
+      "history_additive_shared"
+    ],
+    "source_borrowing_rule": "pass_and_protected_role_core_complete_outcome_coefficients_only_else_target_only",
+    "transition_training": "target_only",
+    "outcome_basis_training": "target_only",
+    "effect_evaluation": "target_only",
+    "precision_rule": "retain_S_only_when_dynamic_role_interface_marks_precision_safe",
+    "crossfit_folds": 3,
+    "deltas": [
+      0.5,
+      2.0
+    ],
+    "factorized": {
+      "outcome_logistic_c": 10.0,
+      "outcome_max_iter": 2000,
+      "outcome_tolerance": 1e-08,
+      "quadrature_order": 12,
+      "batch_size": 256
+    },
+    "hnteg": {
+      "practical_margin": 0.005,
+      "one_sided_z": 1.2815515655446004,
+      "behavior_logistic_c": 1.0,
+      "behavior_max_iter": 2000,
+      "behavior_tolerance": 1e-08,
+      "behavior_probability_floor": 0.02,
+      "score_weight_cap": 25.0,
+      "maximum_raw_weight_p99": 25.0,
+      "maximum_capped_weight_fraction": 0.02,
+      "numeric_tolerance": 1e-12
+    },
+    "inference": {
+      "alpha": 0.05,
+      "delete_groups": 12,
+      "center": "full_estimation_selected_q_estimate",
+      "variance": "target_plus_source_whole_pipeline_delete_group_variance",
+      "finite_v_rule": "student_t_welch_satterthwaite_two_nonnegative_components",
+      "normal_critical_value": 1.959963984540054,
+      "maximum_finite_v_to_normal_width_ratio": 1.2
+    }
+  },
+  "role_confirmation": {
+    "cells": [
+      {
+        "cell_id": "R31C00_v2_strong_joint",
+        "family": "strong_nonlinear_primary",
+        "n": 1800,
+        "nonlinearity": "v2_strong_nonlinear",
+        "confounding_strength": 1.32,
+        "positivity_strength": 1.18,
+        "primary_d1": true
+      },
+      {
+        "cell_id": "R31C01_threshold_joint",
+        "family": "strong_nonlinear_primary",
+        "n": 1800,
+        "nonlinearity": "threshold",
+        "confounding_strength": 1.32,
+        "positivity_strength": 1.18,
+        "primary_d1": true
+      },
+      {
+        "cell_id": "R31C02_u_shaped_joint",
+        "family": "strong_nonlinear_primary",
+        "n": 1800,
+        "nonlinearity": "u_shaped",
+        "confounding_strength": 1.32,
+        "positivity_strength": 1.18,
+        "primary_d1": true
+      },
+      {
+        "cell_id": "R31C03_interaction_joint",
+        "family": "strong_nonlinear_primary",
+        "n": 1800,
+        "nonlinearity": "interaction_only",
+        "confounding_strength": 1.32,
+        "positivity_strength": 1.18,
+        "primary_d1": true
+      },
+      {
+        "cell_id": "R31C04_weak_main_joint",
+        "family": "strong_nonlinear_primary",
+        "n": 1800,
+        "nonlinearity": "weak_main_strong_interaction",
+        "confounding_strength": 1.32,
+        "positivity_strength": 1.18,
+        "primary_d1": true
+      },
+      {
+        "cell_id": "R31C05_lagged_joint",
+        "family": "strong_nonlinear_primary",
+        "n": 1800,
+        "nonlinearity": "nonlinear_lagged",
+        "confounding_strength": 1.32,
+        "positivity_strength": 1.18,
+        "primary_d1": true
+      }
+    ],
+    "smoke": {
+      "random_seed": 4030000001,
+      "replications": 1,
+      "cell_limit": 1
+    },
+    "formal": {
+      "random_seed": 4040000001,
+      "replications": 40,
+      "cell_limit": 6
+    },
+    "bootstrap_seed": 4050000001,
+    "bootstrap_draws": 20000
+  },
+  "effect_confirmation": {
+    "truth_random_seed": 4000000001,
+    "truth_monte_carlo_n": 1000000,
+    "cells": [
+      {
+        "cell_id": "E31C00_joint_moderate",
+        "family": "joint_moderate",
+        "n": 1800,
+        "confounding_strength": 1.2,
+        "nonlinearity": "mild_nonlinear",
+        "positivity_strength": 1.18
+      },
+      {
+        "cell_id": "E31C01_confounding_nonlinear",
+        "family": "confounding_nonlinear",
+        "n": 1800,
+        "confounding_strength": 1.5,
+        "nonlinearity": "strong_nonlinear",
+        "positivity_strength": 1.22
+      },
+      {
+        "cell_id": "E31C02_nonlinear_positivity",
+        "family": "nonlinear_positivity",
+        "n": 1800,
+        "confounding_strength": 1.18,
+        "nonlinearity": "interaction_rich",
+        "positivity_strength": 1.4
+      },
+      {
+        "cell_id": "E31C03_joint_stress",
+        "family": "joint_stress",
+        "n": 1800,
+        "confounding_strength": 1.42,
+        "nonlinearity": "strong_nonlinear",
+        "positivity_strength": 1.3
+      }
+    ],
+    "smoke": {
+      "random_seed": 4060000001,
+      "replications": 1,
+      "cell_limit": 1,
+      "selection_n": 600,
+      "estimation_n": 600
+    },
+    "formal": {
+      "random_seed": 4070000001,
+      "replications": 30,
+      "cell_limit": 4,
+      "selection_n": 1800,
+      "estimation_n": 1800
+    },
+    "bootstrap_seed": 4080000001,
+    "bootstrap_draws": 20000,
+    "feasible_reference_envelope": [
+      "observed_full_history",
+      "longitudinal_double_selection",
+      "loal_algorithmic_adaptation",
+      "fused_loal_adaptation",
+      "v2_dynamic_role_safe_abstain",
+      "v3_safe_standard_g",
+      "dynamic_covariate_balancing"
+    ]
+  },
+  "source_confirmation": {
+    "scenarios": [
+      {
+        "name": "S00_stable",
+        "scenario_class": "stable",
+        "source_mode": "none",
+        "drift_fraction": 0.0,
+        "target_c_mean": 0.1,
+        "target_u_mean": 0.0,
+        "treatment_policy_fraction": 0.0,
+        "latent_state_loading": 0.0,
+        "history_sufficiency_qualified": true,
+        "expected_measurement_shift": false,
+        "expected_branch": "none",
+        "expected_state": "PASS"
+      },
+      {
+        "name": "S01_case_mix_stronger",
+        "scenario_class": "case_mix",
+        "source_mode": "none",
+        "drift_fraction": 0.0,
+        "target_c_mean": 0.9,
+        "target_u_mean": 0.0,
+        "treatment_policy_fraction": 0.0,
+        "latent_state_loading": 0.0,
+        "history_sufficiency_qualified": true,
+        "expected_measurement_shift": false,
+        "expected_branch": "none",
+        "expected_state": "PASS"
+      },
+      {
+        "name": "S02_policy_partial",
+        "scenario_class": "treatment_policy",
+        "source_mode": "none",
+        "drift_fraction": 0.0,
+        "target_c_mean": 0.0,
+        "target_u_mean": 0.0,
+        "treatment_policy_fraction": 0.6,
+        "latent_state_loading": 0.0,
+        "history_sufficiency_qualified": true,
+        "expected_measurement_shift": false,
+        "expected_branch": "none",
+        "expected_state": "PASS"
+      },
+      {
+        "name": "S03_rate_moderate_case_mix",
+        "scenario_class": "rate_moderate",
+        "source_mode": "rate_only",
+        "drift_fraction": 0.55,
+        "target_c_mean": 0.25,
+        "target_u_mean": 0.0,
+        "treatment_policy_fraction": 0.0,
+        "latent_state_loading": 0.0,
+        "history_sufficiency_qualified": true,
+        "expected_measurement_shift": true,
+        "expected_branch": "rate",
+        "expected_state": "FAIL"
+      },
+      {
+        "name": "S04_rate_strong_policy",
+        "scenario_class": "rate_strong",
+        "source_mode": "rate_only",
+        "drift_fraction": 0.85,
+        "target_c_mean": 0.0,
+        "target_u_mean": 0.0,
+        "treatment_policy_fraction": 0.25,
+        "latent_state_loading": 0.0,
+        "history_sufficiency_qualified": true,
+        "expected_measurement_shift": true,
+        "expected_branch": "rate",
+        "expected_state": "FAIL"
+      },
+      {
+        "name": "S05_value_moderate_policy",
+        "scenario_class": "value_moderate",
+        "source_mode": "value_only",
+        "drift_fraction": 0.55,
+        "target_c_mean": 0.0,
+        "target_u_mean": 0.0,
+        "treatment_policy_fraction": 0.25,
+        "latent_state_loading": 0.0,
+        "history_sufficiency_qualified": true,
+        "expected_measurement_shift": true,
+        "expected_branch": "value",
+        "expected_state": "FAIL"
+      },
+      {
+        "name": "S06_value_strong_case_mix",
+        "scenario_class": "value_strong",
+        "source_mode": "value_only",
+        "drift_fraction": 0.85,
+        "target_c_mean": 0.25,
+        "target_u_mean": 0.0,
+        "treatment_policy_fraction": 0.0,
+        "latent_state_loading": 0.0,
+        "history_sufficiency_qualified": true,
+        "expected_measurement_shift": true,
+        "expected_branch": "value",
+        "expected_state": "FAIL"
+      },
+      {
+        "name": "S07_combined_moderate",
+        "scenario_class": "combined",
+        "source_mode": "joint",
+        "drift_fraction": 0.55,
+        "target_c_mean": 0.25,
+        "target_u_mean": 0.0,
+        "treatment_policy_fraction": 0.25,
+        "latent_state_loading": 0.0,
+        "history_sufficiency_qualified": true,
+        "expected_measurement_shift": true,
+        "expected_branch": "both",
+        "expected_state": "FAIL"
+      },
+      {
+        "name": "S08_partial_overlap",
+        "scenario_class": "partial_overlap",
+        "source_mode": "none",
+        "drift_fraction": 0.0,
+        "target_c_mean": 1.65,
+        "target_u_mean": 0.0,
+        "treatment_policy_fraction": 0.0,
+        "latent_state_loading": 0.0,
+        "history_sufficiency_qualified": true,
+        "expected_measurement_shift": false,
+        "expected_branch": "none",
+        "expected_state": "UNCERTAIN"
+      },
+      {
+        "name": "S09_latent_history",
+        "scenario_class": "latent_sensitivity",
+        "source_mode": "none",
+        "drift_fraction": 0.0,
+        "target_c_mean": 0.0,
+        "target_u_mean": 0.6,
+        "treatment_policy_fraction": 0.0,
+        "latent_state_loading": 0.7,
+        "history_sufficiency_qualified": false,
+        "expected_measurement_shift": false,
+        "expected_branch": "nonidentified",
+        "expected_state": "UNCERTAIN"
+      }
+    ],
+    "smoke": {
+      "random_seed": 4090000001,
+      "replications": 1,
+      "scenario_limit": 2,
+      "n_per_source": 600,
+      "multiplier_draws": 499
+    },
+    "formal": {
+      "random_seed": 4100000001,
+      "replications": 50,
+      "scenario_limit": 10,
+      "n_per_source": 1800,
+      "multiplier_draws": 9999
+    }
+  },
+  "integrated_confirmation": {
+    "sentinels": [
+      {
+        "sentinel_id": "I31C00_joint_stable",
+        "effect_cell": "E31C00_joint_moderate",
+        "source_scenario": "S00_stable"
+      },
+      {
+        "sentinel_id": "I31C01_nonlinear_case_mix",
+        "effect_cell": "E31C01_confounding_nonlinear",
+        "source_scenario": "S01_case_mix_stronger"
+      },
+      {
+        "sentinel_id": "I31C02_policy_positivity",
+        "effect_cell": "E31C02_nonlinear_positivity",
+        "source_scenario": "S02_policy_partial"
+      },
+      {
+        "sentinel_id": "I31C03_joint_rate_shift",
+        "effect_cell": "E31C03_joint_stress",
+        "source_scenario": "S03_rate_moderate_case_mix"
+      },
+      {
+        "sentinel_id": "I31C04_nonlinear_partial_overlap",
+        "effect_cell": "E31C01_confounding_nonlinear",
+        "source_scenario": "S08_partial_overlap"
+      },
+      {
+        "sentinel_id": "I31C05_joint_latent_history",
+        "effect_cell": "E31C03_joint_stress",
+        "source_scenario": "S09_latent_history"
+      }
+    ],
+    "truth_random_seed": 4010000001,
+    "truth_monte_carlo_n": 1000000,
+    "smoke": {
+      "random_seed": 4120000001,
+      "replications": 1,
+      "sentinel_limit": 1,
+      "selection_n_per_source": 600,
+      "estimation_n_per_source": 600,
+      "delete_groups": 9,
+      "multiplier_draws": 499
+    },
+    "formal": {
+      "random_seed": 4130000001,
+      "replications": 15,
+      "sentinel_limit": 6,
+      "selection_n_per_source": 1800,
+      "estimation_n_per_source": 1800,
+      "delete_groups": 12,
+      "multiplier_draws": 9999
+    },
+    "maximum_formal_wall_minutes": 270
+  },
+  "q_confirmation": {
+    "structures": [
+      "time_specific_action",
+      "history_modified_action",
+      "nonlinear_transition"
+    ],
+    "cells": [
+      {
+        "cell_id": "Q31C00_nonlinear_joint",
+        "family": "joint",
+        "n": 1800,
+        "confounding_strength": 1.28,
+        "nonlinearity": "strong_nonlinear",
+        "positivity_strength": 1.2
+      },
+      {
+        "cell_id": "Q31C01_interaction_positivity",
+        "family": "joint",
+        "n": 1800,
+        "confounding_strength": 1.36,
+        "nonlinearity": "interaction_rich",
+        "positivity_strength": 1.32
+      }
+    ],
+    "truth_random_seed": 4020000001,
+    "truth_monte_carlo_n": 1000000,
+    "smoke": {
+      "random_seed": 4140000001,
+      "replications": 1,
+      "structure_limit": 1,
+      "cell_limit": 1,
+      "selection_n": 600,
+      "estimation_n": 600,
+      "delete_groups": 9
+    },
+    "formal": {
+      "random_seed": 4150000001,
+      "replications": 15,
+      "structure_limit": 3,
+      "cell_limit": 2,
+      "selection_n": 1800,
+      "estimation_n": 1800,
+      "delete_groups": 12
+    },
+    "bootstrap_seed": 4160000001,
+    "bootstrap_draws": 20000,
+    "maximum_formal_wall_minutes": 120
+  },
+  "gates": {
+    "d1_minimum_confounder_recall_each_cell": 0.98,
+    "d1_maximum_harmful_exclusion_each_cell": 0.02,
+    "d2_minimum_macro_f1_gain": 0.03,
+    "d2_minimum_bootstrap_gain_lower": 0.0,
+    "d3_maximum_stable_fail_rate": 0.05,
+    "d3_maximum_case_mix_fail_rate": 0.1,
+    "d3_maximum_policy_fail_rate": 0.1,
+    "d4_minimum_each_moderate_shift_fail_rate": 0.9,
+    "d4_minimum_each_strong_shift_fail_rate": 0.95,
+    "d5_minimum_mean_rmse_improvement": 0.1,
+    "d5_minimum_cells_improved": 4,
+    "d5_minimum_bootstrap_improvement_lower": 0.0,
+    "d6_maximum_mean_absolute_bias_ratio_vs_loal": 1.0,
+    "d6_maximum_cell_absolute_bias_increase_vs_loal": 0.005,
+    "d7_coverage_lower": 0.9,
+    "d7_coverage_upper": 0.975,
+    "d7_minimum_sentinel_coverage": 0.65,
+    "d7_maximum_sentinel_coverage": 1.0,
+    "d7_minimum_sd_to_se": 0.65,
+    "d7_maximum_sd_to_se": 1.35,
+    "d7_maximum_absolute_bias_to_se": 0.35,
+    "d7_minimum_refit_to_naive_se_ratio": 3.0,
+    "d8_maximum_unsafe_continuation_rate": 0.05,
+    "d8_maximum_false_stop_rate": 0.1,
+    "d10_coverage_lower": 0.88,
+    "d10_coverage_upper": 0.985,
+    "d10_minimum_structure_coverage": 0.8,
+    "d10_maximum_structure_coverage": 1.0,
+    "d10_minimum_mean_rmse_improvement_vs_anchor": -0.1,
+    "d10_maximum_worst_cell_degradation_vs_anchor": 0.25,
+    "d10_maximum_mean_rmse_ratio_vs_candidate_oracle": 1.1,
+    "d10_maximum_worst_rmse_ratio_vs_candidate_oracle": 1.25,
+    "maximum_overall_rmse_ratio_vs_target_only": 1.05,
+    "maximum_pass_rmse_ratio_vs_target_only": 1.05,
+    "maximum_sentinel_rmse_ratio_vs_target_only": 1.25,
+    "minimum_pass_borrowing_rate": 0.25,
+    "maximum_nonpass_borrowing_rate": 0.0,
+    "minimum_optional_gate_count": 2,
+    "maximum_history_only_violations": 0,
+    "maximum_truth_or_oracle_selection_violations": 0,
+    "maximum_effect_evaluation_outcome_access": 0,
+    "maximum_source_transition_rows": 0,
+    "maximum_source_basis_rows": 0,
+    "maximum_formula_error": 1e-12,
+    "maximum_finite_v_to_normal_width_ratio": 1.2
+  },
+  "seed_offsets": {
+    "selection_source": 101,
+    "selection_target": 211,
+    "estimation_source": 307,
+    "estimation_target": 401,
+    "selection_observation_source": 503,
+    "selection_observation_target": 601,
+    "role": 701,
+    "source_multiplier": 809,
+    "selection_fold": 907,
+    "estimation_fold": 1009,
+    "selection_q": 1103,
+    "estimation_q": 1201,
+    "behavior": 1301,
+    "target_delete_group": 1409,
+    "source_delete_group": 1511
+  },
+  "seed_stride": {
+    "role_cell": 1000000,
+    "effect_cell": 1000000,
+    "source_scenario": 1000000,
+    "integrated_sentinel": 1000000,
+    "q_structure": 3000000,
+    "q_cell": 1000000,
+    "replication": 10000
+  },
+  "checkpointing": {
+    "enabled": true,
+    "format": "gzip_json_aggregate_only",
+    "atomic_per_task": true,
+    "resume_requires_config_and_runner_hash_match": true,
+    "directory": "results/simulation/v31a_integrated_confirmation_v1/_checkpoints"
+  },
+  "output_directory": "results/simulation/v31a_integrated_confirmation_v1",
+  "execution": {
+    "workers": 4,
+    "long_run_visible_5h_limit_threshold_percent": 10,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "MPLCONFIGDIR": ".cache/matplotlib-v31a-confirmation",
+      "TMPDIR": ".tmp"
+    }
+  },
+  "confirmation_results_seen": false,
+  "v31a_top_tier_methodological_candidate": false,
+  "clinical_effect_open": false,
+  "external_validation_open": false,
+  "policy_open": false
+}

@@ -1,0 +1,152 @@
+{
+  "version": "v3-stage5d6.0-hnteg-sentinel-coverage-frozen-before-results",
+  "frozen_at": "2026-09-16",
+  "contract": "V3_STAGE5D6_HNTEG_SENTINEL_COVERAGE_CONTRACT.md",
+  "feasibility_audit": "V3_STAGE5D6_HNTEG_SENTINEL_COVERAGE_FEASIBILITY_AUDIT.md",
+  "parent_stage5d5_config": "configs/v3_stage5d5_hnteg_inference_reachability_v1.json",
+  "parent_stage5d5_gate": "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/reachability/v3_stage5d5_gate.json",
+  "parent_stage5d5_audit": "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/posthoc_audit/independent_recalculation_reachability.json",
+  "parent_stage5d5_manifest": "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/reachability/run_manifest.json",
+  "stage2_config": "configs/v3_stage2_bias_variance_v1.json",
+  "stage3_config": "configs/v3_stage3_q_structure_stress_v1.json",
+  "stage3_truth": "results/simulation/v3_stage3_q_structure_stress_v1/truth/v3_stage3_truth.csv",
+  "stage4_config": "configs/v3_stage4_source_qualification_v1.json",
+  "stage5c_truth": "results/simulation/v3_stage5c_full_source_inference_stress_v1/truth/v3_stage5c_truth.csv",
+  "base_dgp_config": "configs/known_graph_dgp.json",
+  "endpoints": [
+    "shared_reference",
+    "s10_latent_residual_case_mix"
+  ],
+  "architectures": [
+    "factorized_shared_action",
+    "history_additive_shared"
+  ],
+  "target": "fixed_delta_2_minus_delta_0.5",
+  "crossfit_folds": 3,
+  "factorized": {
+    "outcome_logistic_c": 10.0,
+    "outcome_max_iter": 2000,
+    "outcome_tolerance": 1e-08,
+    "quadrature_order": 12,
+    "batch_size": 256
+  },
+  "target_shift": {
+    "deltas": [
+      0.5,
+      2.0
+    ],
+    "practical_margin": 0.005,
+    "one_sided_z": 1.2815515655446004,
+    "behavior_logistic_c": 1.0,
+    "behavior_max_iter": 2000,
+    "behavior_tolerance": 1e-08,
+    "behavior_probability_floor": 0.02,
+    "score_weight_cap": 25.0,
+    "maximum_raw_weight_p99": 25.0,
+    "maximum_capped_weight_fraction": 0.02,
+    "numeric_tolerance": 1e-12
+  },
+  "blocks": {
+    "smoke": {
+      "random_seed": 1990000001,
+      "selection_n": 600,
+      "estimation_n": 600,
+      "replications": 1,
+      "delete_groups": 4,
+      "anchor_cell_only": true
+    },
+    "formal": {
+      "random_seed": 2020000001,
+      "selection_n": 2000,
+      "estimation_n": 2000,
+      "replications": 30,
+      "delete_groups": 12,
+      "anchor_cell_only": false
+    }
+  },
+  "seed_stride": {
+    "endpoint": 2000000,
+    "cell": 200000,
+    "replication": 5000
+  },
+  "seed_offsets": {
+    "selection_data": 101,
+    "estimation_data": 211,
+    "selection_fold": 307,
+    "estimation_fold": 401,
+    "selection_q_fit": 503,
+    "behavior_fit": 601,
+    "estimation_q_fit": 701,
+    "selection_delete_group": 809,
+    "estimation_delete_group": 907
+  },
+  "inference": {
+    "alpha": 0.05,
+    "normal_critical_value": 1.959963984540054,
+    "primary_method": "outer_honest_hnteg_selected_q_target_delete_group_finite_v",
+    "variance": "target_only_delete_group_refit",
+    "finite_v_rule": "student_t_target_groups_minus_one",
+    "center": "full_estimation_selected_q_point_estimate",
+    "selection_conditioning": "independent_outer_selection_fixed_in_estimation_refits",
+    "maximum_finite_v_to_normal_width_ratio": 1.125
+  },
+  "formal_gates": {
+    "coverage_lower": 0.9,
+    "coverage_upper": 0.975,
+    "endpoint_coverage_lower": 0.85,
+    "endpoint_coverage_upper": 0.992,
+    "architecture_coverage_lower": 0.85,
+    "architecture_coverage_upper": 0.992,
+    "minimum_cell_coverage": 0.7,
+    "minimum_endpoint_sd_to_se_ratio": 0.65,
+    "maximum_endpoint_sd_to_se_ratio": 1.35,
+    "maximum_endpoint_absolute_bias_to_mean_se": 0.35,
+    "minimum_mean_se_ratio_vs_naive": 3.0,
+    "maximum_shared_departure_rate": 0.25,
+    "maximum_shared_mean_selected_alpha": 0.2,
+    "minimum_latent_departure_rate": 0.6,
+    "minimum_latent_mean_selected_alpha": 0.5,
+    "minimum_architecture_stratum_for_gate": 30
+  },
+  "integrity_thresholds": {
+    "maximum_nonconvergence": 0,
+    "maximum_nonfinite": 0,
+    "maximum_duplicate_keys": 0,
+    "maximum_history_or_future_violations": 0,
+    "maximum_oracle_u_use": 0,
+    "maximum_truth_or_architecture_selection": 0,
+    "maximum_effect_evaluation_outcome_access": 0,
+    "maximum_selection_estimation_seed_overlap": 0,
+    "maximum_formula_error": 1e-12,
+    "maximum_endpoint_identity_error": 1e-12
+  },
+  "checkpointing": {
+    "enabled": true,
+    "format": "gzip_json_aggregate_only",
+    "atomic_per_task": true,
+    "resume_requires_config_and_runner_hash_match": true,
+    "directory": "results/simulation/v3_stage5d6_hnteg_sentinel_coverage_v1/_checkpoints"
+  },
+  "execution": {
+    "workers": 4,
+    "maximum_formal_wall_minutes": 240,
+    "long_run_visible_5h_limit_threshold_percent": 10,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "MPLCONFIGDIR": ".cache/matplotlib-v3-stage5d6",
+      "TMPDIR": ".tmp"
+    }
+  },
+  "output_directory": "results/simulation/v3_stage5d6_hnteg_sentinel_coverage_v1",
+  "formal_launch_requires_runtime_authorization": true,
+  "stage5d_structure_coverage_open": false,
+  "stage5d_inference_open": false,
+  "v3_d10_full_pass": false,
+  "integrated_confirmation_open": false,
+  "clinical_effect_open": false,
+  "external_validation_open": false,
+  "policy_open": false
+}

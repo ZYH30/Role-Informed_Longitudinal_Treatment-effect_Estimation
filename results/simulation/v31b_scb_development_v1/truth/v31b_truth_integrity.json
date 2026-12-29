@@ -1,0 +1,13 @@
+{
+  "duplicate_keys": 0,
+  "expected_rows": 36,
+  "hidden_u_written": false,
+  "integrity_pass": true,
+  "nonfinite_truth": 0,
+  "nonpositive_or_nonfinite_mc_se": 0,
+  "observed_rows": 36,
+  "patient_trajectories_written": false,
+  "selection_target_rows": 6,
+  "target_rows": 12,
+  "validation_target_rows": 6
+}

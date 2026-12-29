@@ -1,0 +1,56 @@
+{
+  "created_at_utc": "2026-09-11T09:25:56.791481+00:00",
+  "elapsed_seconds": 35.342241048812866,
+  "gate": {
+    "checks": {
+      "contrast_rows": true,
+      "design": true,
+      "independent_reference_envelope": true,
+      "maximum_contrast_mc_se": true,
+      "reference_rows_complete": true,
+      "same_profile_identity": true,
+      "truth_rows": true,
+      "truth_values_finite": true,
+      "unique_truth_keys": true
+    },
+    "metrics": {
+      "contrast_rows": 44,
+      "maximum_absolute_reference_difference": 0.00027583014592691413,
+      "maximum_batch_mc_se": 0.00014425231389337284,
+      "maximum_contrast_mc_se": 0.000129883966003562,
+      "maximum_same_profile_identity_error": 0.0,
+      "n_per_profile_cell": 1000000,
+      "reference_rows": 16,
+      "truth_rows": 132,
+      "unique_profiles": 5
+    },
+    "smoke_open": true,
+    "stage": "V3_Stage_5C_Full_Source_Target_Truth",
+    "truth_adequacy_pass": true
+  },
+  "output_sha256": {
+    "results/simulation/v3_stage5c_full_source_inference_stress_v1/truth/v3_stage5c_truth.csv": "8edbc75f091cccdad0a693e9b9816e91512245db237270858f7e438dda5405a9",
+    "results/simulation/v3_stage5c_full_source_inference_stress_v1/truth/v3_stage5c_truth_batches.csv": "e7af3360ade232d2dd6266570908f04efddb5e2366745a3ca84f853acf9e8c32",
+    "results/simulation/v3_stage5c_full_source_inference_stress_v1/truth/v3_stage5c_truth_gate.json": "5ca7a35b4ffb3b3b2a8f6990e0f6124d9a7b00b3a21cf56b1418b0faa170d1b4",
+    "results/simulation/v3_stage5c_full_source_inference_stress_v1/truth/v3_stage5c_truth_reference_audit.csv": "d8116a6ff849adc56e35ef602aeade1ade94747374fda9603ca03c1edc760482"
+  },
+  "parent_manifest_output_hashes_match": true,
+  "parent_manifest_source_hashes_match": true,
+  "patient_level_trajectories_persisted": false,
+  "source_sha256": {
+    "V3_STAGE5C_FULL_SOURCE_INFERENCE_STRESS_CONTRACT.md": "724081c406b492283be1a8b54ba884c80e27a98533b85b6a32ca4f30e8c8ff17",
+    "configs/known_graph_dgp.json": "869ecdb44544eda377c8e7286929cfdd5aa558813dc0fbc783065943ce0a1f89",
+    "configs/v3_stage2_bias_variance_v1.json": "cf424464359b7804b2cdfe79fe4dbefba42892315219ed3fc256d804266771b9",
+    "configs/v3_stage4_source_qualification_v1.json": "1f24dd0c96c030c625762783e2ca81854dfae0782c9b4366c763f5651c1c1b5d",
+    "configs/v3_stage5b1_finite_v_development_v1.json": "92171044b700ef5bb89c7718022628ced6ae5fcd03a7881f8466a684b2db1c42",
+    "configs/v3_stage5b_d7_development_v1.json": "a531a65266d7446d37b71a0dab844db5f093b51ca7ed13982ec656c1747876fd",
+    "configs/v3_stage5c_full_source_inference_stress_v1.json": "a7d027428243ae655b871a39ae251a0ee1bdf03f7fa6c95ce320fd39509ec1ce",
+    "results/simulation/v3_stage5b1_finite_v_development_v1/development/run_manifest.json": "e65996ca8d91ab8e032630c6a669f846fffcca868fd089de22db612c8ce5229b",
+    "results/simulation/v3_stage5b1_finite_v_development_v1/development/v3_stage5b1_gate.json": "e11dfe52dd669e21e749a82cd50a67ff3c41fc1e64d3e74e8d5a98d39d114c9c",
+    "results/simulation/v3_stage5b_d7_development_v1/truth/v3_stage5b_truth.csv": "8d26d605e4f99c3d0cfe3eb5cd861176ade0035887474d03f8182cf555c2a094",
+    "scripts/build_v3_stage5b_target_truth.py": "cba82e79ef04524ed36e2cd4892162e2352093021fe97e9b49eaf8231f16449f",
+    "scripts/build_v3_stage5c_full_source_truth.py": "5dfeb9fa7dd291daecce3d64d19607acbb37ada62f5d8db19431bab0a969619b",
+    "src/simulation/v3_stage5b_factorial_source_dgp.py": "eb74162f1b69f21221572130bc4757c917882cf3cc6c1398e3f6da84d787aca8"
+  },
+  "stage": "V3_Stage_5C_Full_Source_Target_Truth"
+}

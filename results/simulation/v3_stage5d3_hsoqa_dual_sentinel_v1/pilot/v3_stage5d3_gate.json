@@ -1,0 +1,59 @@
+{
+  "clinical_effect_open": false,
+  "external_validation_open": false,
+  "full_q_structure_bridge_open": false,
+  "hsoqa_dual_sentinel_pass": false,
+  "integrated_confirmation_open": false,
+  "integrity_pass": true,
+  "interpretation_allowed": true,
+  "latent_history": {
+    "cells_with_bias_improvement": 2,
+    "cells_with_shift_toward_truth": 2,
+    "checks": {
+      "absolute_bias": false,
+      "bias_reduction": false,
+      "cell_bias_degradation": true,
+      "cells_improved": false,
+      "full_history_rmse_guardrail": false,
+      "max_cell_absolute_bias": false,
+      "rmse_reduction": false,
+      "shift_direction": false
+    },
+    "maximum_cell_absolute_bias": 0.015733136889207654,
+    "maximum_cell_bias_degradation": -0.0,
+    "mean_cell_absolute_bias_reduction_vs_anchor": 0.07378299103676933,
+    "pooled_rmse_ratio_vs_full_history": 1.6148178110038074,
+    "pooled_rmse_reduction_vs_anchor": 0.016434434042093105,
+    "primary_mean_cell_absolute_bias": 0.012160926712757444
+  },
+  "mode": "pilot",
+  "policy_open": false,
+  "selector_discrimination": {
+    "checks": {
+      "convergence_all_tasks": true,
+      "latent_departure_rate": false,
+      "latent_mean_alpha": false,
+      "shared_departure_rate": true,
+      "shared_mean_alpha": true,
+      "support_all_tasks": true,
+      "truth_free_all_tasks": true
+    },
+    "latent_departure_rate": 0.075,
+    "latent_mean_selected_alpha": 0.075,
+    "shared_departure_rate": 0.0,
+    "shared_mean_selected_alpha": 0.0
+  },
+  "shared_reference": {
+    "checks": {
+      "bias_guardrail": true,
+      "mean_rmse_guardrail": true,
+      "worst_cell_rmse_guardrail": true
+    },
+    "mean_cell_absolute_bias_increase_vs_anchor": 0.0,
+    "mean_relative_rmse_improvement_vs_anchor": 0.0,
+    "worst_cell_relative_rmse_improvement_vs_anchor": 0.0
+  },
+  "stage": "V3_Stage_5D3_HSOQA_Dual_Sentinel",
+  "stage5d_inference_open": false,
+  "v3_d10_full_pass": false
+}

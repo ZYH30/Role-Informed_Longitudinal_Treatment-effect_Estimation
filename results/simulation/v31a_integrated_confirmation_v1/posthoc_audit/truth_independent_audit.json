@@ -1,0 +1,61 @@
+{
+  "audit_pass": true,
+  "checks": {
+    "aggregate_only": true,
+    "config_unchanged_since_design_lock": true,
+    "contrast_identities": true,
+    "design_pass": true,
+    "effect_ids": true,
+    "effect_rows": true,
+    "files_present": true,
+    "finite_truth": true,
+    "integrated_ids": true,
+    "integrated_rows": true,
+    "integrated_states": true,
+    "integrity_reports": true,
+    "manifest_hashes": true,
+    "no_forbidden_files": true,
+    "positive_mc_se": true,
+    "q_ids": true,
+    "q_rows": true,
+    "sample_budgets": true,
+    "unique_keys": true
+  },
+  "facts": {
+    "invalid_mc_se": 0,
+    "manifest_hash_errors": {
+      "effect": [],
+      "integrated": [],
+      "q": []
+    },
+    "maximum_contrast_identity_error": 1.1796119636642288e-16,
+    "maximum_mc_se": 0.0002355148921142,
+    "nonfinite_truth": 0,
+    "rows": {
+      "effect": 12,
+      "integrated": 18,
+      "q": 18
+    },
+    "target_rows": {
+      "effect": 4,
+      "integrated": 6,
+      "q": 6
+    },
+    "unexpected_truth_files": []
+  },
+  "output_sha256": {
+    "results/simulation/v31a_integrated_confirmation_v1/truth/effect_truth.csv": "2e51519d4ed726d3c5981ae69b8ff2671b8d8a8ef734e930bf4719679e2d2108",
+    "results/simulation/v31a_integrated_confirmation_v1/truth/effect_truth_manifest.json": "5e00b140a611831615d6992babd727e2c03c2b871df7732a28b0d5f35be1b42e",
+    "results/simulation/v31a_integrated_confirmation_v1/truth/integrated_truth.csv": "4225053294d9ab705ce9464ca067c82d34e28279600f26a410d3a719110106e4",
+    "results/simulation/v31a_integrated_confirmation_v1/truth/integrated_truth_integrity.json": "213218fc2ed115226421af84cf855c272d67e13908242b8b404f655197c027e7",
+    "results/simulation/v31a_integrated_confirmation_v1/truth/integrated_truth_manifest.json": "ceb3dbe5ea80f307aa48ef0d48849766696b5877b729535fe3736416fc1d9e96",
+    "results/simulation/v31a_integrated_confirmation_v1/truth/q_truth.csv": "aa6f954b1031317fd410f6cb6e56f87d903547d40f136b47bc6fd7d0742f4e52",
+    "results/simulation/v31a_integrated_confirmation_v1/truth/q_truth_integrity.json": "213218fc2ed115226421af84cf855c272d67e13908242b8b404f655197c027e7",
+    "results/simulation/v31a_integrated_confirmation_v1/truth/q_truth_manifest.json": "320ba52ca2f404896f4df8941060b7e97d4fc2dada9da314af41f388bf7e6f36"
+  },
+  "source_sha256": {
+    "configs/v31a_confirmation_v1.json": "000b550e2be807125993e5b93a48c3cf196d9c000e1d85731b478297626a5ded",
+    "scripts/audit_v31a_confirmation_truth.py": "62274bcf78db5afe22bce887f49427599efd8f80a269fb7e16adb78a854ebe1a"
+  },
+  "stage": "V3.1A_Confirmation_Truth_Independent_Audit"
+}

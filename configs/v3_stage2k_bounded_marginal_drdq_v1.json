@@ -1,0 +1,129 @@
+{
+  "version": "1.0-frozen-before-stage2k-results",
+  "frozen_at": "2026-09-09",
+  "contract": "V3_STAGE2K_BOUNDED_MARGINAL_DRDQ_CONTRACT.md",
+  "stage2j_config": "configs/v3_stage2j_policy_recursive_q_pilot_v1.json",
+  "stage2f_config": "configs/v3_stage2f_honest_positive_riesz_v1.json",
+  "stage2d_baseline_config": "configs/v3_stage2d_recursive_riesz_pilot_v1.json",
+  "stage2_config": "configs/v3_stage2_bias_variance_v1.json",
+  "truth_path": "results/simulation/v3_stage2i_oracle_q_ceiling_v1_1/ceiling/v3_stage2i_truth.csv",
+  "blocks": {
+    "smoke": {
+      "random_seed": 2926092201,
+      "replications": 1
+    },
+    "pilot": {
+      "random_seed": 3026092301,
+      "replications": 12
+    }
+  },
+  "discovery_seed_offset": 31000000,
+  "estimation_seed_offset": 53000000,
+  "fold_seed_offset": 75000000,
+  "inner_fold_seed_offset": 86000000,
+  "crossfit_folds": 3,
+  "inner_folds": 3,
+  "shallow_q_backend": {
+    "n_estimators": 30,
+    "learning_rate": 0.08,
+    "num_leaves": 15,
+    "min_child_samples": 80,
+    "max_bin": 31,
+    "reg_lambda": 1.0,
+    "q_bounds": [
+      0.001,
+      0.999
+    ]
+  },
+  "drdq": {
+    "outcome_alphas": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "propensity_c": 0.5,
+    "maximum_iterations": 2000,
+    "tolerance": 1e-08,
+    "ridge_constant": 1.0,
+    "g_bounds": [
+      0.005,
+      0.995
+    ],
+    "q_bounds": [
+      0.001,
+      0.999
+    ]
+  },
+  "bounded_drdq": {
+    "outcome_alphas": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "propensity_c": 0.5,
+    "maximum_iterations": 250,
+    "tolerance": 1e-08,
+    "gradient_tolerance": 1e-08,
+    "function_tolerance": 1e-12,
+    "ridge_constant": 1.0,
+    "g_bounds": [
+      0.005,
+      0.995
+    ],
+    "q_bounds": [
+      0.001,
+      0.999
+    ]
+  },
+  "factorized": {
+    "outcome_logistic_c": 10.0,
+    "outcome_max_iter": 2000,
+    "outcome_tolerance": 1e-08,
+    "quadrature_order": 12,
+    "batch_size": 256,
+    "shared_action_effect": true
+  },
+  "oracle_quadrature": {
+    "order": 22,
+    "transition_refinement_order": 7,
+    "transition_refinement_trigger": 4.5,
+    "transition_refinement_breaks": [
+      -10.0,
+      -5.0,
+      -2.5,
+      0.0,
+      2.5,
+      5.0,
+      10.0
+    ]
+  },
+  "feasible_reference_envelope": [
+    "observed_full_history",
+    "longitudinal_double_selection",
+    "loal_algorithmic_adaptation",
+    "fused_loal_adaptation",
+    "v2_dynamic_role_safe_abstain",
+    "v3_safe_standard_g",
+    "dynamic_covariate_balancing"
+  ],
+  "pilot_gate": {
+    "minimum_mean_rmse_improvement": 0.1,
+    "minimum_cells_improved": 3,
+    "maximum_worst_cell_degradation": 0.1,
+    "maximum_mean_absolute_bias_ratio_vs_loal": 1.0,
+    "minimum_action_contrast_rmse_improvement_vs_shallow": 0.0,
+    "minimum_action_contrast_rmse_improvement_vs_drdq_score": 0.0
+  },
+  "integrity_thresholds": {
+    "maximum_q_identity_error": 1e-10,
+    "maximum_marginal_reconstruction_error": 1e-10,
+    "maximum_optimizer_gradient": 1e-06,
+    "maximum_probability_bound_violations": 0,
+    "maximum_posthoc_q_clipping_fraction": 0.0,
+    "maximum_history_only_violations": 0,
+    "maximum_fold_unassigned": 0
+  },
+  "output_dir": "results/simulation/v3_stage2k_bounded_marginal_drdq_v1"
+}

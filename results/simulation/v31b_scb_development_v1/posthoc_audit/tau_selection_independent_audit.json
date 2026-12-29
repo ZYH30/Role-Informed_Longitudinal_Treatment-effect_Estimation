@@ -1,0 +1,55 @@
+{
+  "audit_pass": true,
+  "checks": {
+    "aggregate_only": true,
+    "binary_weight_reconstruction": true,
+    "candidate_metric_reconstruction": true,
+    "checkpoint_envelopes": true,
+    "checkpoint_hashes": true,
+    "code_hash": true,
+    "config_hash": true,
+    "output_hashes": true,
+    "reported_integrity": true,
+    "reported_selection_pass": true,
+    "resume_zero_recompute": true,
+    "row_counts": true,
+    "scb_weight_reconstruction": true,
+    "selected_tau_reconstruction": true,
+    "semantic_zero": true,
+    "source_hashes": true,
+    "summary_reconstruction": true,
+    "target_weight_reconstruction": true,
+    "truth_and_formula_identity": true,
+    "unique_keys": true
+  },
+  "facts": {
+    "checkpoint_envelope_errors": 0,
+    "checkpoint_hash_errors": 0,
+    "maximum_candidate_metric_difference": 1.27675647831893e-14,
+    "maximum_checkpoint_weight_error": 0.0,
+    "maximum_csv_roundtrip_weight_error": 1.887379141862766e-14,
+    "maximum_summary_difference": 1.1882855810441129e-15,
+    "maximum_truth_formula_error": 1.0755285551056204e-16,
+    "maximum_weight_error": 1.887379141862766e-14,
+    "output_hash_errors": 0,
+    "recomputed_near_optimal_tau": [
+      0.05,
+      0.1
+    ],
+    "recomputed_selected_tau": 0.1,
+    "semantic_violations": {
+      "effect_evaluation_source_rows": 0,
+      "nonconverged_q_fits": 0,
+      "nonpass_positive_weight_violations": 0,
+      "role_history_only_violations": 0,
+      "selection_truth_or_oracle_use": 0,
+      "source_basis_rows": 0,
+      "source_history_only_violations": 0,
+      "source_outcome_access_violations": 0,
+      "source_transition_rows": 0,
+      "weight_formula_violations": 0
+    },
+    "source_hash_errors": 0
+  },
+  "stage": "V3.1B_SCB_Tau_Selection_Independent_Audit"
+}

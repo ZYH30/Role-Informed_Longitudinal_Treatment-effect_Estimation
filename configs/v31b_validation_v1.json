@@ -1,0 +1,72 @@
+{
+  "version": "v3.1b.1-validation-overlay-frozen-before-validation-results",
+  "frozen_at": "2026-09-22",
+  "contract": "V3_1B_SAFETY_CONTINUOUS_BORROWING_CONTRACT.md",
+  "validation_addendum": "V3_1B_VALIDATION_ADDENDUM.md",
+  "base_config": "configs/v31b_scb_development_v1.json",
+  "selected_tau": 0.1,
+  "selection_evidence": {
+    "adjudication": "results/simulation/v31b_scb_development_v1/tau_selection/v31b_tau_selection_adjudication.json",
+    "adjudication_sha256": "f5275c2a73afb2fee6749c539b8c76ed7ee1b529f3ca1396b5373db7ae6774c5",
+    "independent_audit": "results/simulation/v31b_scb_development_v1/posthoc_audit/tau_selection_independent_audit.json",
+    "independent_audit_sha256": "0ec87c8f1720a24a0b5a0dd6c67cd7ee49350a07ff597bbdcd8729786a5cda04",
+    "manifest": "results/simulation/v31b_scb_development_v1/tau_selection/run_manifest.json",
+    "manifest_sha256": "6429ad44e59fb8ccb349b18cc82ddda37755c326a2a96f150c7dc0d8862a21ec"
+  },
+  "frozen_parent_sha256": {
+    "configs/v31b_scb_development_v1.json": "4a607d312721d6fccf0577354d42753bf1203dfe0803d37e7252984001dde1f0",
+    "V3_1B_SAFETY_CONTINUOUS_BORROWING_CONTRACT.md": "efc0da0bfe154590c71325ac3fa734b5b89eeb0562553fb22598cba36c5c7bd6",
+    "results/simulation/v31b_scb_development_v1/design/design_validation.json": "2ae19bee1e975c544d91aa312b808f6d86b27698e4d7bd43776d60d30a92f4f1",
+    "results/simulation/v31b_scb_development_v1/truth/run_manifest.json": "9bed4ff382dd15fd4ae50c2f80add909bd743c229cd29073a112c9f78534bc21"
+  },
+  "smoke": {
+    "random_seed": 4210000001,
+    "replications": 1,
+    "sentinel_limit": 1,
+    "selection_n_per_source": 600,
+    "estimation_n_per_source": 600,
+    "delete_groups": 9,
+    "multiplier_draws": 499,
+    "maximum_wall_minutes": 45
+  },
+  "validation": {
+    "random_seed": 4200000001,
+    "replications": 8,
+    "sentinel_limit": 6,
+    "selection_n_per_source": 1500,
+    "estimation_n_per_source": 1500,
+    "delete_groups": 12,
+    "multiplier_draws": 4999,
+    "maximum_wall_minutes": 240
+  },
+  "paired_companions": [
+    "v31a_binary",
+    "target_only"
+  ],
+  "checkpointing": {
+    "candidate_directory": "results/simulation/v31b_scb_development_v1/_checkpoints/validation_candidate",
+    "companion_directory": "results/simulation/v31b_scb_development_v1/_checkpoints/validation_companion",
+    "format": "gzip_json_aggregate_only",
+    "atomic_per_task": true,
+    "resume_requires_overlay_parent_and_code_hash_match": true
+  },
+  "output_directory": "results/simulation/v31b_scb_development_v1",
+  "execution": {
+    "workers": 4,
+    "long_run_visible_5h_limit_threshold_percent": 10,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "MPLCONFIGDIR": ".cache/matplotlib-v31b-validation",
+      "TMPDIR": ".tmp"
+    }
+  },
+  "formal_long_run_authorized": false,
+  "validation_result_seen": false,
+  "confirmation_open": false,
+  "clinical_effect_open": false,
+  "external_validation_open": false,
+  "policy_open": false
+}

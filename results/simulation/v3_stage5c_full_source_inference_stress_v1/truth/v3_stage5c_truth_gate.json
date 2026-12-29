@@ -1,0 +1,27 @@
+{
+  "stage": "V3_Stage_5C_Full_Source_Target_Truth",
+  "checks": {
+    "design": true,
+    "truth_rows": true,
+    "contrast_rows": true,
+    "unique_truth_keys": true,
+    "truth_values_finite": true,
+    "maximum_contrast_mc_se": true,
+    "same_profile_identity": true,
+    "reference_rows_complete": true,
+    "independent_reference_envelope": true
+  },
+  "metrics": {
+    "truth_rows": 132,
+    "contrast_rows": 44,
+    "unique_profiles": 5,
+    "n_per_profile_cell": 1000000,
+    "maximum_contrast_mc_se": 0.000129883966003562,
+    "maximum_batch_mc_se": 0.00014425231389337284,
+    "maximum_same_profile_identity_error": 0.0,
+    "reference_rows": 16,
+    "maximum_absolute_reference_difference": 0.00027583014592691413
+  },
+  "truth_adequacy_pass": true,
+  "smoke_open": true
+}

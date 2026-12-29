@@ -1,0 +1,81 @@
+{
+  "mode": "pilot",
+  "hash_files": 30,
+  "hash_mismatches": [],
+  "observed_tasks": 80,
+  "observed_estimates": 240,
+  "observed_q_fits": 960,
+  "observed_behavior_fits": 720,
+  "observed_shift_rows": 320,
+  "truth_max_difference": 0.0,
+  "error_max_difference": 1.0581813203458523e-16,
+  "maximum_selected_endpoint_identity_error": 0.0,
+  "maximum_shift_row_difference": 0.0,
+  "maximum_target_shift_lower_bound_error": 1.5579985218616699e-16,
+  "maximum_selected_alpha_rule_error": 0.0,
+  "frame_differences": {
+    "cell": {
+      "maximum_numeric_difference": 1.5135462327897642e-16,
+      "other_mismatches": 0
+    },
+    "aggregate": {
+      "maximum_numeric_difference": 1.0169816377914032e-16,
+      "other_mismatches": 0
+    },
+    "comparison": {
+      "maximum_numeric_difference": 1.3766765505351941e-14,
+      "other_mismatches": 0
+    },
+    "selector_summary": {
+      "maximum_numeric_difference": 4.163336342344337e-17,
+      "other_mismatches": 0
+    },
+    "bootstrap": {
+      "maximum_numeric_difference": 7.327471962526033e-15,
+      "other_mismatches": 0
+    }
+  },
+  "selector_rule_checks": {
+    "lower_bound": true,
+    "non_equivalence": true,
+    "weight": true,
+    "departure": true,
+    "selected_alpha": true,
+    "selection_reason": true,
+    "truth_or_oracle_free": true
+  },
+  "direct_integrity_checks": {
+    "task_count": true,
+    "estimate_count": true,
+    "q_fit_count": true,
+    "behavior_count": true,
+    "shift_count": true,
+    "selector_count": true,
+    "unique_tasks": true,
+    "unique_estimates": true,
+    "unique_q_fits": true,
+    "unique_behavior": true,
+    "unique_shift": true,
+    "seed_offsets": true,
+    "seed_disjoint": true,
+    "finite_estimates": true,
+    "q_convergence": true,
+    "behavior_convergence": true,
+    "history_only": true,
+    "no_oracle": true,
+    "effect_outcome_blind": true,
+    "binary_alpha": true,
+    "mixture_identity": true,
+    "shift_rows_match": true,
+    "support": true,
+    "no_patient_or_hidden": true
+  },
+  "stored_pass": true,
+  "recomputed_pass": true,
+  "shared_checks_agree": true,
+  "latent_checks_agree": true,
+  "selector_checks_agree": true,
+  "gate_agreement": true,
+  "integrity_pass": true,
+  "audit_pass": true
+}

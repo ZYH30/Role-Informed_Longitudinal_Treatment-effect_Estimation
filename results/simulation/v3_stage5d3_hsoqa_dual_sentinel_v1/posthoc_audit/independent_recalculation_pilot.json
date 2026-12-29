@@ -1,0 +1,77 @@
+{
+  "mode": "pilot",
+  "hash_files": 29,
+  "hash_mismatches": [],
+  "observed_tasks": 80,
+  "observed_estimates": 240,
+  "observed_q_fits": 960,
+  "observed_behavior_fits": 720,
+  "observed_risk_rows": 480,
+  "truth_max_difference": 0.0,
+  "error_max_difference": 1.0581813203458523e-16,
+  "maximum_selected_mixture_identity_error": 0.0,
+  "maximum_selected_alpha_rule_error": 0.0,
+  "frame_differences": {
+    "cell": {
+      "maximum_numeric_difference": 1.3530843112619095e-16,
+      "other_mismatches": 0
+    },
+    "aggregate": {
+      "maximum_numeric_difference": 1.4137996329210978e-16,
+      "other_mismatches": 0
+    },
+    "comparison": {
+      "maximum_numeric_difference": 8.659739592076221e-15,
+      "other_mismatches": 0
+    },
+    "selector_summary": {
+      "maximum_numeric_difference": 0.0,
+      "other_mismatches": 0
+    },
+    "bootstrap": {
+      "maximum_numeric_difference": 7.771561172376096e-15,
+      "other_mismatches": 0
+    }
+  },
+  "selector_rule_checks": {
+    "brake_columns": true,
+    "departure": true,
+    "selected_alpha": true,
+    "selected_risk": true,
+    "selection_reason": true
+  },
+  "direct_integrity_checks": {
+    "task_count": true,
+    "estimate_count": true,
+    "q_fit_count": true,
+    "behavior_count": true,
+    "risk_count": true,
+    "selector_count": true,
+    "unique_tasks": true,
+    "unique_estimates": true,
+    "unique_q_fits": true,
+    "unique_behavior": true,
+    "unique_risk": true,
+    "seed_offsets": true,
+    "seed_disjoint": true,
+    "finite_estimates": true,
+    "q_convergence": true,
+    "behavior_convergence": true,
+    "history_only": true,
+    "no_oracle": true,
+    "no_truth_selection": true,
+    "effect_outcome_blind": true,
+    "mixture_identity": true,
+    "alpha_bounds": true,
+    "support": true,
+    "no_patient_or_hidden": true
+  },
+  "stored_pass": false,
+  "recomputed_pass": false,
+  "shared_checks_agree": true,
+  "latent_checks_agree": true,
+  "selector_checks_agree": true,
+  "gate_agreement": true,
+  "integrity_pass": true,
+  "audit_pass": true
+}

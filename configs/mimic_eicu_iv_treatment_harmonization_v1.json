@@ -1,0 +1,100 @@
+{
+  "version": "1.0-frozen-outcome-blind",
+  "frozen_at": "2026-09-01",
+  "contract": "MIMIC_EICU_IV_TREATMENT_CONTRACT.md",
+  "treatment_version": "documented_positive_continuous_iv_insulin_activity_in_window",
+  "mimic": {
+    "panel_template": "data/derived/insulin_longitudinal/mimic_insulin_panel_{grid}h_48h.parquet",
+    "candidate_actions": "data/derived/feasibility/candidate_action_events.parquet",
+    "positive_emar_administrations": "data/derived/feasibility/insulin_auxiliary/insulin_emar_administrations.parquet",
+    "derived_action_directory": "data/derived/insulin_longitudinal/iv_treatment_v1",
+    "output_directory": "results/mimic_iv_insulin/harmonization_v1"
+  },
+  "eicu_reference": {
+    "grid_results": "results/eicu_insulin_feasibility/iv_grid_v1_1",
+    "cohort_mapping_exact": false,
+    "reason": "eICU v1.1 local cohort additionally permits home-insulin evidence"
+  },
+  "source_rules": {
+    "inputevents": {
+      "candidate": "repeated_insulin",
+      "ordercategoryname": "01-Drips",
+      "excluded_statuses_lower": [
+        "rewritten",
+        "cancelled"
+      ],
+      "positive_rule": "rate_gt_zero_or_amount_gt_zero_with_positive_duration",
+      "time_rule": "positive_interval_overlap_with_left_closed_right_open_action_window"
+    },
+    "emar": {
+      "allowed_modes": [
+        "intravenous_infusion"
+      ],
+      "positive_status_curation": "administered_or_started_or_restarted_upstream",
+      "time_rule": "charttime_in_left_closed_right_open_action_window"
+    },
+    "union": "maximum_of_qualified_inputevents_and_positive_iv_emar"
+  },
+  "grids": {
+    "4": {
+      "decision_hours": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ]
+    },
+    "6": {
+      "decision_hours": [
+        6,
+        12,
+        18
+      ]
+    },
+    "12": {
+      "decision_hours": [
+        12
+      ]
+    }
+  },
+  "primary_grid_hours": 6,
+  "analysis_end_hour": 24,
+  "cohorts": {
+    "mimic_glycemic_management": "cohort_glycemic_management",
+    "core_shared_evidence": "entry_glucose_n_gt_zero_and_last_glucose_ge_140_or_prior_strict_iv_or_prior_diabetes"
+  },
+  "temporal_splits": {
+    "discovery": [
+      "2008 - 2010",
+      "2011 - 2013"
+    ],
+    "calibration": [
+      "2014 - 2016"
+    ],
+    "validation": [
+      "2017 - 2019"
+    ],
+    "test": [
+      "2020 - 2022"
+    ]
+  },
+  "thresholds": {
+    "minimum_primary_landmark_stays": 10000,
+    "minimum_entry_stays_per_split": 4000,
+    "minimum_stage_treated": 250,
+    "minimum_stage_untreated": 250,
+    "minimum_stage_action_rate": 0.05,
+    "maximum_stage_action_rate": 0.95,
+    "minimum_switching_stays": 1000,
+    "minimum_hour24_retention": 0.5,
+    "maximum_union_action_rate_range_across_splits": 0.1,
+    "maximum_subject_overlap_between_splits": 0,
+    "maximum_legacy_action_disagreement_fraction_for_reuse": 0.01
+  },
+  "outcome_columns_used": [],
+  "results_persist_patient_identifiers": false,
+  "clinical_effect_interpretation_gate_open": false,
+  "continuous_glycemia_gate_open": false,
+  "policy_gate_open": false
+}

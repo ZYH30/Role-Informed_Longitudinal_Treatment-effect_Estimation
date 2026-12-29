@@ -1,0 +1,24 @@
+{
+  "analysis_outcome": "primary_outcome",
+  "analysis_outcome_n": 1396,
+  "analysis_outcome_rate": 0.035541524517541626,
+  "n_stays": 39278,
+  "n_subjects": 31693,
+  "primary_outcome_n": 1396,
+  "primary_outcome_rate": 0.035541524517541626,
+  "documented_hypoglycemia_lt54_n": 753,
+  "documented_hypoglycemia_lt54_rate": 0.019171037221854474,
+  "recorded_death_by_hour24_n": 663,
+  "recorded_death_by_hour24_rate": 0.01687967819135394,
+  "decision_count_distribution": {
+    "1": 874,
+    "2": 2065,
+    "3": 36339
+  },
+  "action_count_distribution": {
+    "0": 29225,
+    "1": 1588,
+    "2": 2755,
+    "3": 5710
+  }
+}

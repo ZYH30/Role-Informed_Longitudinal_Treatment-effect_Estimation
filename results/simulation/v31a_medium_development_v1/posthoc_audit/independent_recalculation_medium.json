@@ -1,0 +1,63 @@
+{
+  "audit_pass": true,
+  "checks": {
+    "aggregate_only": true,
+    "base_hash": true,
+    "checkpoint_hashes": true,
+    "code_hash": true,
+    "config_hash": true,
+    "coverage_identity": true,
+    "diagnostic_count": true,
+    "formula_reconstruction": true,
+    "gate_checks": true,
+    "gate_metrics": true,
+    "output_hashes": true,
+    "overlay_hash": true,
+    "refit_count": true,
+    "reported_integrity": true,
+    "resume_zero_recompute": true,
+    "role_safety": true,
+    "semantic_raw": true,
+    "semantic_task": true,
+    "source_hashes": true,
+    "task_count": true,
+    "truth_identity": true,
+    "unique_keys": true
+  },
+  "facts": {
+    "checkpoint_hash_errors": 0,
+    "coverage_identity_errors": 0,
+    "delete_groups": 12,
+    "duplicate_rows": {
+      "full_q": 0,
+      "inference": 0,
+      "refits": 0,
+      "selection": 0
+    },
+    "maximum_formula_error": 1.0658141036401503e-13,
+    "maximum_gate_metric_error": 1.1102230246251565e-16,
+    "maximum_truth_identity_error": 0.0,
+    "output_hash_errors": 0,
+    "reconstructed_tasks": 48,
+    "semantic_raw_violations": {
+      "full_evaluation_source_rows": 0,
+      "full_source_basis_rows": 0,
+      "full_source_transition_rows": 0,
+      "full_weight_errors": 0,
+      "refit_evaluation_source_rows": 0,
+      "refit_source_basis_rows": 0,
+      "refit_source_transition_rows": 0,
+      "refit_weight_violations": 0
+    },
+    "semantic_task_violations": {
+      "effect_evaluation_source_rows": 0,
+      "source_basis_rows": 0,
+      "source_outcome_weight_violations": 0,
+      "source_transition_rows": 0,
+      "v31a_backend_violations": 0
+    },
+    "source_hash_errors": 0,
+    "tasks": 48
+  },
+  "stage": "V3.1A_Medium_Development_Independent_Audit"
+}

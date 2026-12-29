@@ -1,0 +1,134 @@
+{
+  "version": "v3-stage5c2b.1-hs-tabs-pilot-frozen-before-formal-smoke",
+  "frozen_at": "2026-09-12",
+  "contract": "V3_STAGE5C2B_TARGET_AWARE_SOURCE_SHRINKAGE_PILOT_CONTRACT.md",
+  "literature_note": "V3_STAGE5C2B_TARGET_AWARE_SOURCE_SHRINKAGE_LITERATURE_NOTE.md",
+  "parent_stage5c2a_config": "configs/v3_stage5c2a_history_retentive_inference_reachability_v1.json",
+  "parent_stage5c2a_gate": "results/simulation/v3_stage5c2a_history_retentive_inference_reachability_v1/reachability/v3_stage5c2a_gate.json",
+  "parent_stage5c2a_audit": "results/simulation/v3_stage5c2a_history_retentive_inference_reachability_v1/posthoc_audit/independent_recalculation.json",
+  "parent_stage5c_config": "configs/v3_stage5c_full_source_inference_stress_v1.json",
+  "parent_stage5b_config": "configs/v3_stage5b_d7_development_v1.json",
+  "stage2_config": "configs/v3_stage2_bias_variance_v1.json",
+  "stage4_config": "configs/v3_stage4_source_qualification_v1.json",
+  "base_dgp_config": "configs/known_graph_dgp.json",
+  "truth_path": "results/simulation/v3_stage5c_full_source_inference_stress_v1/truth/v3_stage5c_truth.csv",
+  "output_directory": "results/simulation/v3_stage5c2b_target_aware_source_shrinkage_pilot_v1",
+  "source_scenarios": [
+    "s0_stable",
+    "s1_pure_case_mix",
+    "s2_treatment_policy",
+    "s10_latent_residual_case_mix"
+  ],
+  "eligible_source_scenarios": [
+    "s0_stable",
+    "s1_pure_case_mix",
+    "s2_treatment_policy"
+  ],
+  "veto_source_scenarios": [
+    "s10_latent_residual_case_mix"
+  ],
+  "methods": [
+    "hs_tabs_adaptive",
+    "history_full_borrow_anchor",
+    "history_target_only",
+    "oracle_alpha_ceiling"
+  ],
+  "blocks": {
+    "smoke": {
+      "random_seed": 2876097301,
+      "n_per_source": 600,
+      "replications": 1,
+      "cell_ids": [
+        "B00_anchor"
+      ]
+    },
+    "pilot": {
+      "random_seed": 2926097401,
+      "n_per_source": 2000,
+      "replications": 12,
+      "cell_ids": [
+        "B00_anchor",
+        "B01_confounding_strong",
+        "B02_strong_nonlinear",
+        "B03_positivity_poor"
+      ]
+    }
+  },
+  "seed_stride": {
+    "cell": 10000000,
+    "source_scenario": 1000000,
+    "replication": 10000
+  },
+  "seed_offsets": {
+    "source": 101,
+    "target": 211,
+    "fold": 307,
+    "behavior_fit": 401,
+    "outcome_fit": 503
+  },
+  "crossfit_folds": 3,
+  "terminal_q": {
+    "mode": "history_additive_shared",
+    "observed_history": [
+      "C",
+      "S",
+      "L0",
+      "L1",
+      "L2"
+    ],
+    "action_structure": "shared_additive_cumulative",
+    "oracle_u_allowed": false
+  },
+  "factorized": {
+    "outcome_logistic_c": 10.0,
+    "outcome_max_iter": 2000,
+    "outcome_tolerance": 1e-08,
+    "quadrature_order": 12,
+    "batch_size": 256
+  },
+  "target_risk": {
+    "deltas": [
+      0.5,
+      2.0
+    ],
+    "behavior_logistic_c": 1.0,
+    "behavior_max_iter": 2000,
+    "behavior_tolerance": 1e-08,
+    "behavior_probability_floor": 0.02,
+    "score_weight_cap": 25.0,
+    "maximum_raw_weight_p99": 25.0,
+    "maximum_capped_weight_fraction": 0.02,
+    "one_sided_z": 1.2815515655446004,
+    "bias_proxy_tolerance": 0.001,
+    "minimum_improving_folds": 2,
+    "departure_alpha_upper": 0.99,
+    "numeric_tolerance": 1e-12
+  },
+  "pilot_gates": {
+    "maximum_overall_rmse_ratio_vs_anchor": 1.05,
+    "maximum_source_rmse_ratio_vs_anchor": 1.1,
+    "maximum_cell_source_rmse_ratio_vs_anchor": 1.25,
+    "maximum_overall_mean_absolute_bias_increase": 0.002,
+    "maximum_veto_absolute_bias": 0.006,
+    "numeric_tolerance": 1e-12
+  },
+  "execution": {
+    "workers": 4,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "MPLCONFIGDIR": ".cache/matplotlib-v3-stage5c2b",
+      "TMPDIR": ".tmp"
+    }
+  },
+  "stage5c2b_pilot_adjudicated": false,
+  "stage5c2b_full_source_open": false,
+  "v3_d7_full_pass": false,
+  "stage5d_q_inference_stress_open": false,
+  "integrated_confirmation_open": false,
+  "clinical_effect_open": false,
+  "external_validation_open": false,
+  "policy_open": false
+}

@@ -1,0 +1,22 @@
+{
+  "bootstrap_ci_lower": 0.41528875046488894,
+  "bootstrap_ci_upper": 0.5887042626878444,
+  "cells_improved": 4,
+  "clinical_effect_open": false,
+  "d5_confirmation_pass": true,
+  "d6_confirmation_pass": true,
+  "d9_diagnostic_pass": true,
+  "effect_confirmation_pass": true,
+  "external_validation_open": false,
+  "integrity_pass": true,
+  "maximum_cell_absolute_bias_increase_vs_loal": -9.511361550419554e-05,
+  "maximum_selector_capped_weight_fraction": 0.0016666666666666668,
+  "maximum_selector_raw_weight_p99": 8.478429741768304,
+  "mean_absolute_bias_ratio_vs_loal": 0.13995705668701297,
+  "mean_relative_rmse_improvement": 0.5132971280569048,
+  "mode": "formal",
+  "policy_open": false,
+  "scientific_interpretation_allowed": true,
+  "stage": "V3_Confirmation_Effect",
+  "top_tier_candidate_open": false
+}

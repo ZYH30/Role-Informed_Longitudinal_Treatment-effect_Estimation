@@ -1,0 +1,38 @@
+{
+  "aggregate_only": true,
+  "built_at_utc": "2026-09-21T03:56:09.344256+00:00",
+  "cells": [
+    "Q31C00_nonlinear_joint",
+    "Q31C01_interaction_positivity"
+  ],
+  "deltas": [
+    0.5,
+    2.0
+  ],
+  "elapsed_seconds": 12.239210844039917,
+  "hidden_u_written": false,
+  "output_sha256": {
+    "results/simulation/v31a_integrated_confirmation_v1/truth/q_truth.csv": "aa6f954b1031317fd410f6cb6e56f87d903547d40f136b47bc6fd7d0742f4e52",
+    "results/simulation/v31a_integrated_confirmation_v1/truth/q_truth_integrity.json": "213218fc2ed115226421af84cf855c272d67e13908242b8b404f655197c027e7"
+  },
+  "patient_trajectories_written": false,
+  "python": "3.13.5",
+  "rows": 18,
+  "source_sha256": {
+    "V3_1A_CONFIRMATION_CONTRACT.md": "fe83707a009442cf0313b3893bcbef68d065ff71597841d5bec41b4193f76fc4",
+    "configs/known_graph_dgp.json": "869ecdb44544eda377c8e7286929cfdd5aa558813dc0fbc783065943ce0a1f89",
+    "configs/v31a_confirmation_v1.json": "000b550e2be807125993e5b93a48c3cf196d9c000e1d85731b478297626a5ded",
+    "configs/v3_stage2_bias_variance_v1.json": "cf424464359b7804b2cdfe79fe4dbefba42892315219ed3fc256d804266771b9",
+    "configs/v3_stage3_q_structure_stress_v1.json": "e75c06fdffab04a3dcee8542ada51b6fa24ae478e73c1d90261879be379d083b",
+    "scripts/build_v3_confirmation_q_truth.py": "81534b7508f79f7a1f876251e9a94663a99da52926b058fc3e18c512ef2ad044",
+    "src/simulation/v3_q_robustness_dgp.py": "01399e0b232db2169cb08ed416645b08d7aa03184e2f47b607c48560583b20c4"
+  },
+  "stage": "V3_Confirmation_Q_Truth",
+  "structures": [
+    "time_specific_action",
+    "history_modified_action",
+    "nonlinear_transition"
+  ],
+  "truth_monte_carlo_n": 1000000,
+  "truth_random_seed": 4020000001
+}

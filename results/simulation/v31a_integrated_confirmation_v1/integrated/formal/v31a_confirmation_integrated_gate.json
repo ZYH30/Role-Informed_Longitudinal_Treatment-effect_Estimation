@@ -1,0 +1,54 @@
+{
+  "clinical_effect_open": false,
+  "d7_confirmation_pass": false,
+  "external_validation_open": false,
+  "integrated_candidate_pre_companion_pass": false,
+  "integrated_confirmation_final_pass": false,
+  "integrated_confirmation_pass": false,
+  "integrity_checks": {
+    "coverage_identity": true,
+    "design": true,
+    "finite_width": true,
+    "formula_recalculation": true,
+    "full_fit_counts": true,
+    "no_patient_or_hidden": true,
+    "refit_counts": true,
+    "safety": true,
+    "source_and_role_rows": true,
+    "task_count": true,
+    "unique_keys": true,
+    "v31a_outcome_only_semantics": true,
+    "v31a_role_safety": true,
+    "wall_time": true,
+    "whole_pipeline_rerun_counts": true
+  },
+  "integrity_pass": true,
+  "metrics": {
+    "maximum_mechanism_absolute_bias_to_se": 0.28573769104203395,
+    "maximum_mechanism_sd_to_se": 1.1215807168225338,
+    "mean_refit_to_naive_se_ratio": 18.81006455528712,
+    "minimum_mechanism_sd_to_se": 0.5071902021462413,
+    "minimum_sentinel_coverage": 0.9333333333333333,
+    "overall_coverage": 0.9777777777777777
+  },
+  "mode": "formal",
+  "nonpass_sentinel_borrowing_rate": 0.0,
+  "ooa_operational_checks": {
+    "nonpass_zero_borrowing": true,
+    "pass_borrowing_reachable": true
+  },
+  "ooa_semantic_integrity_pass": true,
+  "paired_target_only_pending": true,
+  "pass_sentinel_borrowing_rate": 0.7333333333333333,
+  "policy_open": false,
+  "scientific_checks": {
+    "mechanism_bias_to_se": true,
+    "mechanism_sd_to_se": false,
+    "overall_coverage": false,
+    "se_inflation_vs_naive": true,
+    "sentinel_coverage": true
+  },
+  "smoke_pass": false,
+  "stage": "V3.1A_Integrated_Confirmation_Candidate",
+  "top_tier_candidate_open": false
+}

@@ -1,0 +1,241 @@
+{
+  "alternative_stability_diagnostics_posthoc": {
+    "binary_finite_v_coverage": 0.9791666666666666,
+    "binary_mean_squared_jump": 0.06770833333333333,
+    "mean_squared_jump_ratio_vs_binary": 0.8374860773618802,
+    "root_mean_squared_jump_ratio_vs_binary": 0.9151426541047468,
+    "scb_finite_v_coverage": 0.9583333333333334,
+    "scb_mean_squared_jump": 0.056704786488043966,
+    "status": "exploratory_after_frozen_adjudication; does not replace the failed prespecified mean-absolute-jump Gate",
+    "tail_jump_counts": {
+      "greater_than_0.50": {
+        "binary_rows": 78,
+        "scb_rows": 90,
+        "scb_to_binary_count_ratio": 1.1538461538461537
+      },
+      "greater_than_0.75": {
+        "binary_rows": 78,
+        "scb_rows": 48,
+        "scb_to_binary_count_ratio": 0.6153846153846154
+      },
+      "greater_than_0.90": {
+        "binary_rows": 78,
+        "scb_rows": 23,
+        "scb_to_binary_count_ratio": 0.2948717948717949
+      },
+      "greater_than_0.95": {
+        "binary_rows": 78,
+        "scb_rows": 20,
+        "scb_to_binary_count_ratio": 0.2564102564102564
+      },
+      "greater_than_0.99": {
+        "binary_rows": 78,
+        "scb_rows": 13,
+        "scb_to_binary_count_ratio": 0.16666666666666666
+      }
+    },
+    "task_level_variance_metrics": {
+      "refit_se": {
+        "binary_mean": 0.015013863784290649,
+        "paired_mean_difference": -0.0010286827552699416,
+        "ratio_of_means": 0.9314844752790234,
+        "scb_mean": 0.013985181029020709,
+        "tasks_equal_within_tolerance": 29,
+        "tasks_scb_higher": 8,
+        "tasks_scb_lower": 11
+      },
+      "refit_variance": {
+        "binary_mean": 0.00029076568150787375,
+        "paired_mean_difference": -5.3409286526315454e-05,
+        "ratio_of_means": 0.8163150264180364,
+        "scb_mean": 0.00023735639498155832,
+        "tasks_equal_within_tolerance": 29,
+        "tasks_scb_higher": 8,
+        "tasks_scb_lower": 11
+      },
+      "source_delete_group_variance": {
+        "binary_mean": 9.753852147770122e-05,
+        "paired_mean_difference": -3.919911061501492e-05,
+        "ratio_of_means": 0.598116620785805,
+        "scb_mean": 5.833941086268631e-05,
+        "tasks_equal_within_tolerance": 30,
+        "tasks_scb_higher": 5,
+        "tasks_scb_lower": 13
+      },
+      "target_delete_group_variance": {
+        "binary_mean": 0.00019322716003016363,
+        "paired_mean_difference": -1.4210175911295643e-05,
+        "ratio_of_means": 0.9264587032740256,
+        "scb_mean": 0.00017901698411886802,
+        "tasks_equal_within_tolerance": 30,
+        "tasks_scb_higher": 8,
+        "tasks_scb_lower": 10
+      }
+    },
+    "variance_relevant_stability_improved": true
+  },
+  "boundary_decomposition": {
+    "binary_jump_sum_on_switch_rows": 78.0,
+    "binary_stable_rows": 1074,
+    "binary_switch_rows": 78,
+    "boundary_jump_savings": 38.28392044579798,
+    "conditional_scb_to_binary_ratio_on_switch_rows": 0.5091805071051541,
+    "scb_jump_sum_on_binary_stable_rows": 61.17778592982341,
+    "scb_jump_sum_on_binary_switch_rows": 39.71607955420202,
+    "scb_nonzero_jump_rows": 277,
+    "scb_nonzero_rows_when_binary_stable": 199,
+    "stable_region_added_jump_exceeds_boundary_savings": true
+  },
+  "frozen_outcome": {
+    "failed_scientific_checks": [
+      "weight_jump_vs_binary"
+    ],
+    "independent_confirmation_design_open": false,
+    "passed_scientific_checks": 9,
+    "total_scientific_checks": 10,
+    "validation_development_pass": false
+  },
+  "frozen_validation_modified": false,
+  "generated_at_utc": "2026-09-22T09:33:06.227384+00:00",
+  "input_integrity": {
+    "adjudicated_jump_ratio_reproduced": true,
+    "candidate_independent_audit_pass": true,
+    "candidate_tasks": 48,
+    "candidate_whole_pipeline_refits": 1152,
+    "companion_effect_refits": 2304,
+    "companion_independent_audit_pass": true,
+    "companion_task_method_rows": 96,
+    "stored_jump_maximum_reconstruction_error": 3.157196726277789e-16
+  },
+  "margin_localization": {
+    "both_positive_component_to_same_component_jump_sum": 56.777911177892406,
+    "full_fit_pass_binding_component_counts": {
+      "component_minimum": 27,
+      "ess": 1
+    },
+    "full_fit_pass_tasks": 28,
+    "jump_to_absolute_minimum_slack_change_pearson": 0.05390133966403679
+  },
+  "methodological_constraints_after_failure": {
+    "do_not_lock_full_fit_weight_during_refits": true,
+    "do_not_relax_frozen_weight_jump_gate": true,
+    "do_not_reuse_validation_as_confirmation": true,
+    "fresh_confirmation_may_use_a_prespecified_graded_evidence_hierarchy": true,
+    "future_development_must_target_within_pass_refit_stability": true,
+    "original_l1_gate_failure_must_remain_disclosed": true,
+    "preserve_nonpass_zero_weight": true,
+    "preserve_target_only_transition_basis_and_evaluation": true
+  },
+  "overall_jump": {
+    "binary_absolute_jump_sum": 78.0,
+    "binary_mean_absolute_jump": 0.06770833333333333,
+    "binary_switch_rows": 78,
+    "excess_scb_absolute_jump_sum": 42.393865484025426,
+    "fractional_reduction_needed_to_pass": 0.42018278594685887,
+    "frozen_maximum_ratio": 0.75,
+    "permitted_scb_absolute_jump_sum": 58.5,
+    "rows": 1152,
+    "scb_absolute_jump_sum": 100.89386548402543,
+    "scb_mean_absolute_jump": 0.08758148045488318,
+    "scb_nonzero_jump_rows": 277,
+    "scb_to_binary_jump_ratio": 1.293511095949044
+  },
+  "positive_region_saturation_transitions": {
+    "interior_to_interior": {
+      "binary_absolute_jump_sum": 0.0,
+      "binary_mean_absolute_jump": 0.0,
+      "binary_switch_rows": 0,
+      "rows": 106,
+      "scb_absolute_jump_sum": 37.46117631625187,
+      "scb_mean_absolute_jump": 0.3534073237382252,
+      "scb_nonzero_jump_rows": 106,
+      "scb_to_binary_jump_ratio": null
+    },
+    "interior_to_saturated": {
+      "binary_absolute_jump_sum": 0.0,
+      "binary_mean_absolute_jump": 0.0,
+      "binary_switch_rows": 0,
+      "rows": 33,
+      "scb_absolute_jump_sum": 7.251173744740404,
+      "scb_mean_absolute_jump": 0.21973253771940618,
+      "scb_nonzero_jump_rows": 33,
+      "scb_to_binary_jump_ratio": null
+    },
+    "saturated_to_interior": {
+      "binary_absolute_jump_sum": 0.0,
+      "binary_mean_absolute_jump": 0.0,
+      "binary_switch_rows": 0,
+      "rows": 59,
+      "scb_absolute_jump_sum": 16.46543514851147,
+      "scb_mean_absolute_jump": 0.279075172008669,
+      "scb_nonzero_jump_rows": 59,
+      "scb_to_binary_jump_ratio": null
+    },
+    "saturated_to_saturated": {
+      "binary_absolute_jump_sum": 0.0,
+      "binary_mean_absolute_jump": 0.0,
+      "binary_switch_rows": 0,
+      "rows": 412,
+      "scb_absolute_jump_sum": 7.203196700222847e-07,
+      "scb_mean_absolute_jump": 1.748348713646322e-09,
+      "scb_nonzero_jump_rows": 1,
+      "scb_to_binary_jump_ratio": null
+    }
+  },
+  "posthoc_analysis": true,
+  "root_cause_adjudication": {
+    "component_equivalence_margin_is_dominant_full_fit_binder": true,
+    "cross_boundary_amplitude_reduced_below_frozen_ratio": true,
+    "interpretation": "SCB reduced the amplitude of rows where the binary rule switched, but delete-group perturbations created more frequent and sometimes large weight changes while both full and refit remained positive. The added within-PASS variation exceeded the boundary savings; the component-equivalence minimum margin was the dominant binder.",
+    "positive_region_jump_exceeds_cross_boundary_scb_jump": true,
+    "within_pass_margin_instability_supported": true
+  },
+  "scb_weight_regions": {
+    "activation": {
+      "binary_absolute_jump_sum": 16.0,
+      "binary_mean_absolute_jump": 1.0,
+      "binary_switch_rows": 16,
+      "rows": 16,
+      "scb_absolute_jump_sum": 7.439406993753606,
+      "scb_mean_absolute_jump": 0.46496293710960035,
+      "scb_nonzero_jump_rows": 16,
+      "scb_to_binary_jump_ratio": 0.46496293710960035
+    },
+    "both_positive": {
+      "binary_absolute_jump_sum": 0.0,
+      "binary_mean_absolute_jump": 0.0,
+      "binary_switch_rows": 0,
+      "rows": 610,
+      "scb_absolute_jump_sum": 61.177785929823415,
+      "scb_mean_absolute_jump": 0.10029145234397281,
+      "scb_nonzero_jump_rows": 199,
+      "scb_to_binary_jump_ratio": null
+    },
+    "deactivation": {
+      "binary_absolute_jump_sum": 62.0,
+      "binary_mean_absolute_jump": 1.0,
+      "binary_switch_rows": 62,
+      "rows": 62,
+      "scb_absolute_jump_sum": 32.276672560448404,
+      "scb_mean_absolute_jump": 0.5205914929104581,
+      "scb_nonzero_jump_rows": 62,
+      "scb_to_binary_jump_ratio": 0.5205914929104581
+    },
+    "zero_to_zero": {
+      "binary_absolute_jump_sum": 0.0,
+      "binary_mean_absolute_jump": 0.0,
+      "binary_switch_rows": 0,
+      "rows": 464,
+      "scb_absolute_jump_sum": 0.0,
+      "scb_mean_absolute_jump": 0.0,
+      "scb_nonzero_jump_rows": 0,
+      "scb_to_binary_jump_ratio": null
+    }
+  },
+  "stage": "V3.1B_Validation_Weight_Stability_Root_Cause_Analysis",
+  "utility_context": {
+    "calibration_loss_ratio_vs_binary": 0.5975892188155586,
+    "overall_rmse_ratio_vs_binary": 1.034896244371132,
+    "overall_rmse_ratio_vs_target_only": 0.8837904781057694
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "version": "1.0-frozen-pre-outcome",
+  "frozen_at": "2026-09-23",
+  "protocol": "EICU_STRICT_IV_OUTCOME_TRANSITION_PROTOCOL.md",
+  "parent_grid_config": "configs/eicu_iv_insulin_grid_feasibility_v1_1.json",
+  "billing_project": "mimic-research-504007",
+  "dataset": "physionet-data.eicu_crd",
+  "output_directory": "results/eicu_external_validation/outcome_transition_feasibility_v1",
+  "primary_grid_minutes": 360,
+  "landmark_minutes": 360,
+  "horizon_minutes": 1440,
+  "severe_hypoglycemia_threshold_mg_dl": 54,
+  "common_cohort_excludes_home_insulin_only": true,
+  "transition_hospital_minimum_rows": 50,
+  "transition_hospital_minimum_action_cell": 5,
+  "maximum_total_dry_run_bytes": 60000000000,
+  "thresholds": {
+    "minimum_common_cohort_stays": 10000,
+    "minimum_death_events": 100,
+    "minimum_hypoglycemia_events": 100,
+    "minimum_followup_glucose_coverage": 0.7,
+    "minimum_hospitals_with_100_stays": 20,
+    "minimum_transition_cell_count": 10
+  },
+  "persist_patient_identifiers": false,
+  "persist_hospital_identifiers": false,
+  "treatment_outcome_contrasts_computed": false,
+  "clinical_effect_interpretation_gate_open": false,
+  "policy_gate_open": false
+}

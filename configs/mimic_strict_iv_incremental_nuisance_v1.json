@@ -1,0 +1,48 @@
+{
+  "version": "strict-iv-v1.0-frozen-post-support",
+  "frozen_at": "2026-09-23",
+  "protocol": "MIMIC_STRICT_IV_INCREMENTAL_NUISANCE_PROTOCOL.md",
+  "parent_config": "configs/mimic_strict_iv_dynamic_role_v1.json",
+  "support_config": "configs/mimic_strict_iv_propensity_support_v1.json",
+  "development_splits": [
+    "discovery",
+    "calibration"
+  ],
+  "evaluation_splits": [
+    "validation",
+    "test"
+  ],
+  "schemes": {
+    "forward_locked": "development fit for validation and test",
+    "rolling_origin": "development fit for validation; development plus validation fit for test",
+    "within_era_crossfit": "subject-grouped 3-fold fit within each evaluation era"
+  },
+  "action_targets": {
+    "strict_iv": "a_insulin_iv"
+  },
+  "primary_action_target": "strict_iv",
+  "source_action_targets": [],
+  "deltas": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "folds": 3,
+  "propensity_clip": [
+    1e-06,
+    0.999999
+  ],
+  "moment_features": "all full-history numeric features excluding frozen categorical features",
+  "moment_normalization": "mean(W*(A-q)*z) / mean(W*q*(1-q))",
+  "thresholds": {
+    "maximum_feature_absolute_moment_p95": 0.1,
+    "maximum_feature_absolute_moment": 0.2,
+    "maximum_absolute_intercept_moment": 0.1
+  },
+  "outcome_columns_used": [],
+  "patient_level_predictions_persisted": false,
+  "roles_may_not_reselect_completed_effect": true,
+  "clinical_effect_interpretation_gate_open": false,
+  "continuous_glycemia_gate_open": false,
+  "policy_gate_open": false
+}

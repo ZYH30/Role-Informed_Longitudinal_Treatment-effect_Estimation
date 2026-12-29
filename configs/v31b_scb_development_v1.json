@@ -1,0 +1,324 @@
+{
+  "version": "v3.1b.0-safety-continuous-borrowing-frozen-before-results",
+  "frozen_at": "2026-09-22",
+  "contract": "V3_1B_SAFETY_CONTINUOUS_BORROWING_CONTRACT.md",
+  "root_cause_analysis": "ROOT_CAUSE_ANALYSIS_V3_1A_CONFIRMATION.md",
+  "base_config": "configs/v31_outcome_only_auxiliary_development_v1.json",
+  "candidate_name": "v31b_safety_continuous_outcome_only_auxiliary_hnteg_fv",
+  "output_directory": "results/simulation/v31b_scb_development_v1",
+  "candidate": {
+    "tau_candidates": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "component_interval": "componentwise_90pct_iut_equivalence_interval",
+    "component_slack_aggregation": "minimum",
+    "support_slack_aggregation": "minimum",
+    "smoothstep": "u_squared_times_3_minus_2u",
+    "nonpass_source_outcome_weight": 0.0,
+    "transition_training": "target_only",
+    "outcome_basis_training": "target_only",
+    "effect_evaluation": "target_only",
+    "refit_recomputes_weight": true
+  },
+  "support_thresholds": {
+    "minimum_target_overlap_fraction": 0.8,
+    "minimum_source_weight_ess_fraction": 0.25,
+    "maximum_source_weight_clip_fraction": 0.01,
+    "maximum_weighted_absolute_smd": 0.15
+  },
+  "effect_cells": [
+    {
+      "cell_id": "V31BS_E00_strong_134_p126",
+      "matrix": "selection",
+      "confounding_strength": 1.34,
+      "nonlinearity": "strong_nonlinear",
+      "positivity_strength": 1.26
+    },
+    {
+      "cell_id": "V31BS_E01_interaction_146_p116",
+      "matrix": "selection",
+      "confounding_strength": 1.46,
+      "nonlinearity": "interaction_rich",
+      "positivity_strength": 1.16
+    },
+    {
+      "cell_id": "V31BV_E00_mild_138_p132",
+      "matrix": "validation",
+      "confounding_strength": 1.38,
+      "nonlinearity": "mild_nonlinear",
+      "positivity_strength": 1.32
+    },
+    {
+      "cell_id": "V31BV_E01_strong_152_p124",
+      "matrix": "validation",
+      "confounding_strength": 1.52,
+      "nonlinearity": "strong_nonlinear",
+      "positivity_strength": 1.24
+    }
+  ],
+  "source_profiles": [
+    {
+      "name": "V31BS_S00_offset_030",
+      "matrix": "selection",
+      "scenario_class": "case_mix_interior",
+      "source_mode": "none",
+      "drift_fraction": 0.0,
+      "target_c_mean": 0.3,
+      "target_u_mean": 0.0,
+      "treatment_policy_fraction": 0.0,
+      "latent_state_loading": 0.0,
+      "history_sufficiency_qualified": true,
+      "expected_measurement_shift": false,
+      "expected_branch": "none",
+      "expected_state": "PASS"
+    },
+    {
+      "name": "V31BS_S01_offset_075",
+      "matrix": "selection",
+      "scenario_class": "case_mix_mid",
+      "source_mode": "none",
+      "drift_fraction": 0.0,
+      "target_c_mean": 0.75,
+      "target_u_mean": 0.0,
+      "treatment_policy_fraction": 0.0,
+      "latent_state_loading": 0.0,
+      "history_sufficiency_qualified": true,
+      "expected_measurement_shift": false,
+      "expected_branch": "none",
+      "expected_state": "PASS"
+    },
+    {
+      "name": "V31BS_S02_offset_115",
+      "matrix": "selection",
+      "scenario_class": "case_mix_boundary",
+      "source_mode": "none",
+      "drift_fraction": 0.0,
+      "target_c_mean": 1.15,
+      "target_u_mean": 0.0,
+      "treatment_policy_fraction": 0.0,
+      "latent_state_loading": 0.0,
+      "history_sufficiency_qualified": true,
+      "expected_measurement_shift": false,
+      "expected_branch": "none",
+      "expected_state": "PASS"
+    },
+    {
+      "name": "V31BV_S00_offset_005",
+      "matrix": "validation",
+      "scenario_class": "stable_near_zero",
+      "source_mode": "none",
+      "drift_fraction": 0.0,
+      "target_c_mean": 0.05,
+      "target_u_mean": 0.0,
+      "treatment_policy_fraction": 0.0,
+      "latent_state_loading": 0.0,
+      "history_sufficiency_qualified": true,
+      "expected_measurement_shift": false,
+      "expected_branch": "none",
+      "expected_state": "PASS"
+    },
+    {
+      "name": "V31BV_S01_offset_055",
+      "matrix": "validation",
+      "scenario_class": "case_mix_mid",
+      "source_mode": "none",
+      "drift_fraction": 0.0,
+      "target_c_mean": 0.55,
+      "target_u_mean": 0.0,
+      "treatment_policy_fraction": 0.0,
+      "latent_state_loading": 0.0,
+      "history_sufficiency_qualified": true,
+      "expected_measurement_shift": false,
+      "expected_branch": "none",
+      "expected_state": "PASS"
+    },
+    {
+      "name": "V31BV_S02_offset_100",
+      "matrix": "validation",
+      "scenario_class": "case_mix_boundary",
+      "source_mode": "none",
+      "drift_fraction": 0.0,
+      "target_c_mean": 1.0,
+      "target_u_mean": 0.0,
+      "treatment_policy_fraction": 0.0,
+      "latent_state_loading": 0.0,
+      "history_sufficiency_qualified": true,
+      "expected_measurement_shift": false,
+      "expected_branch": "none",
+      "expected_state": "PASS"
+    }
+  ],
+  "development": {
+    "selection_sentinels": [
+      {
+        "sentinel_id": "V31BS00_strong_030",
+        "effect_cell": "V31BS_E00_strong_134_p126",
+        "source_profile": "V31BS_S00_offset_030"
+      },
+      {
+        "sentinel_id": "V31BS01_strong_075",
+        "effect_cell": "V31BS_E00_strong_134_p126",
+        "source_profile": "V31BS_S01_offset_075"
+      },
+      {
+        "sentinel_id": "V31BS02_strong_115",
+        "effect_cell": "V31BS_E00_strong_134_p126",
+        "source_profile": "V31BS_S02_offset_115"
+      },
+      {
+        "sentinel_id": "V31BS03_interaction_030",
+        "effect_cell": "V31BS_E01_interaction_146_p116",
+        "source_profile": "V31BS_S00_offset_030"
+      },
+      {
+        "sentinel_id": "V31BS04_interaction_075",
+        "effect_cell": "V31BS_E01_interaction_146_p116",
+        "source_profile": "V31BS_S01_offset_075"
+      },
+      {
+        "sentinel_id": "V31BS05_interaction_115",
+        "effect_cell": "V31BS_E01_interaction_146_p116",
+        "source_profile": "V31BS_S02_offset_115"
+      }
+    ],
+    "validation_sentinels": [
+      {
+        "sentinel_id": "V31BV00_mild_005",
+        "effect_cell": "V31BV_E00_mild_138_p132",
+        "source_profile": "V31BV_S00_offset_005"
+      },
+      {
+        "sentinel_id": "V31BV01_mild_055",
+        "effect_cell": "V31BV_E00_mild_138_p132",
+        "source_profile": "V31BV_S01_offset_055"
+      },
+      {
+        "sentinel_id": "V31BV02_mild_100",
+        "effect_cell": "V31BV_E00_mild_138_p132",
+        "source_profile": "V31BV_S02_offset_100"
+      },
+      {
+        "sentinel_id": "V31BV03_strong_005",
+        "effect_cell": "V31BV_E01_strong_152_p124",
+        "source_profile": "V31BV_S00_offset_005"
+      },
+      {
+        "sentinel_id": "V31BV04_strong_055",
+        "effect_cell": "V31BV_E01_strong_152_p124",
+        "source_profile": "V31BV_S01_offset_055"
+      },
+      {
+        "sentinel_id": "V31BV05_strong_100",
+        "effect_cell": "V31BV_E01_strong_152_p124",
+        "source_profile": "V31BV_S02_offset_100"
+      }
+    ],
+    "truth_random_seed": 4180000001,
+    "truth_monte_carlo_n": 1000000,
+    "smoke": {
+      "random_seed": 4185000001,
+      "replications": 1,
+      "sentinel_limit": 1,
+      "selection_n_per_source": 600,
+      "estimation_n_per_source": 600,
+      "delete_groups": 9,
+      "multiplier_draws": 499,
+      "tau": 0.1,
+      "maximum_wall_minutes": 45
+    },
+    "tau_selection": {
+      "random_seed": 4190000001,
+      "replications": 8,
+      "sentinel_limit": 6,
+      "selection_n_per_source": 1500,
+      "estimation_n_per_source": 1500,
+      "multiplier_draws": 4999,
+      "maximum_wall_minutes": 90
+    },
+    "validation": {
+      "random_seed": 4200000001,
+      "replications": 8,
+      "sentinel_limit": 6,
+      "selection_n_per_source": 1500,
+      "estimation_n_per_source": 1500,
+      "delete_groups": 12,
+      "multiplier_draws": 4999,
+      "maximum_wall_minutes": 240
+    }
+  },
+  "tau_selection_rule": {
+    "maximum_overall_rmse_ratio_vs_target_only": 1.1,
+    "maximum_profile_rmse_ratio_vs_target_only": 1.2,
+    "maximum_overall_rmse_ratio_vs_binary": 1.1,
+    "maximum_absolute_profile_bias_increase_vs_target_only": 0.005,
+    "near_optimal_mse_multiplier": 1.05,
+    "tie_break": "largest_tau_in_near_optimal_feasible_set"
+  },
+  "validation_gates": {
+    "overall_coverage_lower": 0.88,
+    "overall_coverage_upper": 0.99,
+    "overall_sd_to_se_lower": 0.65,
+    "overall_sd_to_se_upper": 1.35,
+    "profile_sd_to_se_lower": 0.55,
+    "profile_sd_to_se_upper": 1.45,
+    "maximum_absolute_bias_to_mean_se": 0.35,
+    "minimum_refit_to_naive_se_ratio": 3.0,
+    "maximum_rmse_ratio_vs_target_only": 1.1,
+    "maximum_profile_rmse_ratio_vs_target_only": 1.2,
+    "maximum_rmse_ratio_vs_binary": 1.1,
+    "maximum_weight_jump_ratio_vs_binary": 0.75,
+    "maximum_calibration_loss_ratio_vs_binary": 1.0,
+    "maximum_formula_error": 1e-12,
+    "maximum_finite_v_to_normal_width_ratio": 1.2,
+    "minimum_confounder_recall": 1.0,
+    "maximum_harmful_exclusion": 0.0
+  },
+  "seed_stride": {
+    "sentinel": 1000000,
+    "replication": 10000
+  },
+  "seed_offsets": {
+    "selection_source": 101,
+    "selection_target": 211,
+    "estimation_source": 307,
+    "estimation_target": 401,
+    "selection_observation_source": 503,
+    "selection_observation_target": 601,
+    "role": 701,
+    "source_multiplier": 809,
+    "selection_fold": 907,
+    "estimation_fold": 1009,
+    "selection_q": 1103,
+    "estimation_q": 1201,
+    "behavior": 1301,
+    "target_delete_group": 1409,
+    "source_delete_group": 1511
+  },
+  "checkpointing": {
+    "enabled": true,
+    "format": "gzip_json_aggregate_only",
+    "atomic_per_task": true,
+    "resume_requires_config_and_code_hash_match": true,
+    "directory": "results/simulation/v31b_scb_development_v1/_checkpoints"
+  },
+  "execution": {
+    "workers": 4,
+    "long_run_visible_5h_limit_threshold_percent": 10,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "MPLCONFIGDIR": ".cache/matplotlib-v31b",
+      "TMPDIR": ".tmp"
+    }
+  },
+  "v31a_confirmation_used_for_tau_selection": false,
+  "coverage_success_claim_allowed": false,
+  "confirmation_open": false,
+  "clinical_effect_open": false,
+  "external_validation_open": false,
+  "policy_open": false
+}

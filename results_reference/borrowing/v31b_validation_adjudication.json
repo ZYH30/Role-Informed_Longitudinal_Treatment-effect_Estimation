@@ -1,0 +1,122 @@
+{
+  "clinical_effect_open": false,
+  "coverage_success_claim_allowed": false,
+  "external_validation_open": false,
+  "independent_confirmation_design_open": false,
+  "independent_confirmation_execution_open": false,
+  "integrity_checks": {
+    "candidate_independent_audit": true,
+    "candidate_integrity": true,
+    "candidate_resume_zero_recompute": true,
+    "candidate_task_and_refit_count": true,
+    "companion_independent_audit": true,
+    "companion_integrity": true,
+    "companion_resume_zero_recompute": true,
+    "companion_task_and_refit_count": true
+  },
+  "metrics": {
+    "binary_calibration_loss": 0.26077751947309175,
+    "binary_mean_absolute_refit_weight_jump": 0.06770833333333333,
+    "binary_overall": {
+      "absolute_bias_to_mean_se": 0.005463794224653324,
+      "bias": 8.203266223433894e-05,
+      "calibration_loss": 0.26077751947309175,
+      "error_sd": 0.011567466052421682,
+      "mean_refit_se": 0.015013863784290649,
+      "mean_refit_to_naive_se_ratio": 20.245702579052995,
+      "rmse": 0.01144663136422216,
+      "sd_to_mean_se": 0.7704523111848789,
+      "tasks": 48
+    },
+    "calibration_loss_ratio_vs_binary": 0.5975892188155586,
+    "maximum_profile_rmse_ratio_vs_target_only": 0.97185051470541,
+    "overall_rmse_ratio_vs_binary": 1.034896244371132,
+    "overall_rmse_ratio_vs_target_only": 0.8837904781057694,
+    "profile_rmse_ratios_vs_target_only": {
+      "V31BV_S00_offset_005": 0.9660070357987149,
+      "V31BV_S01_offset_055": 0.784313954253049,
+      "V31BV_S02_offset_100": 0.97185051470541
+    },
+    "scb_calibration_loss": 0.155837834146584,
+    "scb_mean_absolute_refit_weight_jump": 0.08758148045488318,
+    "scb_overall": {
+      "absolute_bias_to_mean_se": 0.02281660917752842,
+      "bias": -0.00031909440981615027,
+      "calibration_loss": 0.155837834146584,
+      "error_sd": 0.011967090654504622,
+      "finite_v_coverage": 0.9583333333333334,
+      "mean_refit_se": 0.013985181029020709,
+      "mean_refit_to_naive_se_ratio": 18.736345229384725,
+      "rmse": 0.01184607580953432,
+      "sd_to_mean_se": 0.8556979441075279,
+      "tasks": 48
+    },
+    "scb_profiles": {
+      "V31BV_S00_offset_005": {
+        "absolute_bias_to_mean_se": 0.02531568818951896,
+        "bias": 0.0002422964020335624,
+        "calibration_loss": 0.1028886129067136,
+        "error_sd": 0.008635217292868733,
+        "finite_v_coverage": 0.9375,
+        "mean_refit_se": 0.009570998039621787,
+        "mean_refit_to_naive_se_ratio": 14.288247856297167,
+        "rmse": 0.008364523246160323,
+        "sd_to_mean_se": 0.9022274643794584,
+        "tasks": 16
+      },
+      "V31BV_S01_offset_055": {
+        "absolute_bias_to_mean_se": 0.0009007337613190894,
+        "bias": -1.3489755976945749e-05,
+        "calibration_loss": 0.12758705613245977,
+        "error_sd": 0.013182485364689175,
+        "finite_v_coverage": 1.0,
+        "mean_refit_se": 0.014976407631474287,
+        "mean_refit_to_naive_se_ratio": 19.8681812580592,
+        "rmse": 0.012763893698216478,
+        "sd_to_mean_se": 0.8802167842296827,
+        "tasks": 16
+      },
+      "V31BV_S02_offset_100": {
+        "absolute_bias_to_mean_se": 0.06813422063277337,
+        "bias": -0.0011860898755050682,
+        "calibration_loss": 0.2099183295038835,
+        "error_sd": 0.014111914421055716,
+        "finite_v_coverage": 0.9375,
+        "mean_refit_se": 0.01740813741596605,
+        "mean_refit_to_naive_se_ratio": 21.3434385651723,
+        "rmse": 0.01371518518944516,
+        "sd_to_mean_se": 0.8106504494911001,
+        "tasks": 16
+      }
+    },
+    "target_only_overall": {
+      "absolute_bias_to_mean_se": 0.08727682005360349,
+      "bias": -0.0012144675182400525,
+      "calibration_loss": 0.031039210685387435,
+      "error_sd": 0.013489841024026733,
+      "mean_refit_se": 0.013915121076755013,
+      "mean_refit_to_naive_se_ratio": 17.63003077471625,
+      "rmse": 0.01340371513723937,
+      "sd_to_mean_se": 0.9694375600196031,
+      "tasks": 48
+    },
+    "weight_jump_ratio_vs_binary": 1.293511095949044
+  },
+  "policy_open": false,
+  "scientific_checks": {
+    "calibration_loss_vs_binary": true,
+    "overall_and_profile_bias": true,
+    "overall_coverage": true,
+    "overall_rmse_vs_binary": true,
+    "overall_rmse_vs_target_only": true,
+    "overall_sd_to_se": true,
+    "profile_rmse_vs_target_only": true,
+    "profile_sd_to_se": true,
+    "refit_to_naive_se": true,
+    "weight_jump_vs_binary": false
+  },
+  "selected_tau": 0.1,
+  "stage": "V3.1B_SCB_Whole_Pipeline_Validation_Adjudication",
+  "top_tier_methodological_candidate": false,
+  "validation_development_pass": false
+}

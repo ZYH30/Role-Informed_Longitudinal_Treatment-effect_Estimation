@@ -1,0 +1,87 @@
+{
+  "version": "1.0-frozen-before-pilot-results",
+  "frozen_at": "2026-09-08",
+  "contract": "V3_STAGE2D_RECURSIVE_RIESZ_PILOT_CONTRACT.md",
+  "stage2_config": "configs/v3_stage2_bias_variance_v1.json",
+  "stage1_config": "configs/v3_stage1_maxcal_rescue_v1.json",
+  "base_dgp_config": "configs/known_graph_dgp.json",
+  "role_benchmark_config": "configs/v2_dynamic_role_sota_benchmark_v1.json",
+  "role_threshold_config": "configs/dynamic_role_benchmark.json",
+  "oracle_roles_path": "results/simulation/known_graph_v1/oracle_roles.csv",
+  "truth_path": "results/simulation/v3_stage2_bias_variance_v1/development/v3_stage2_truth.csv",
+  "random_seed": 2726090801,
+  "discovery_seed_offset": 31000000,
+  "estimation_seed_offset": 53000000,
+  "fold_seed_offset": 75000000,
+  "replications": 12,
+  "smoke_replications": 1,
+  "n": 2000,
+  "crossfit_folds": 3,
+  "q_backend": {
+    "n_estimators": 30,
+    "learning_rate": 0.08,
+    "num_leaves": 15,
+    "min_child_samples": 80,
+    "max_bin": 31,
+    "reg_lambda": 1.0
+  },
+  "riesz_candidates": [
+    {
+      "method": "riesz_safe_linear_c0.5",
+      "feature_map": "v3_safe",
+      "degree": 1,
+      "ridge_constant": 0.5,
+      "projection": "none"
+    },
+    {
+      "method": "riesz_safe_quadratic_c1",
+      "feature_map": "v3_safe",
+      "degree": 2,
+      "ridge_constant": 1.0,
+      "projection": "none"
+    },
+    {
+      "method": "riesz_safe_cubic_c2",
+      "feature_map": "v3_safe",
+      "degree": 3,
+      "ridge_constant": 2.0,
+      "projection": "none"
+    },
+    {
+      "method": "riesz_outcome_cubic_c2",
+      "feature_map": "role_outcome",
+      "degree": 3,
+      "ridge_constant": 2.0,
+      "projection": "none"
+    },
+    {
+      "method": "riesz_outcome_cubic_c2_braked",
+      "feature_map": "role_outcome",
+      "degree": 3,
+      "ridge_constant": 2.0,
+      "projection": "positive_sqrt_n"
+    }
+  ],
+  "feasible_reference_envelope": [
+    "observed_full_history",
+    "longitudinal_double_selection",
+    "loal_algorithmic_adaptation",
+    "fused_loal_adaptation",
+    "v2_dynamic_role_safe_abstain",
+    "v3_safe_standard_g",
+    "dynamic_covariate_balancing"
+  ],
+  "viability": {
+    "minimum_mean_rmse_improvement": 0.05,
+    "minimum_cells_improved": 3,
+    "maximum_worst_cell_degradation": 0.1,
+    "maximum_mean_absolute_bias_increase_vs_loal": 0.005,
+    "maximum_negative_fraction": 0.15,
+    "maximum_mean_absolute_representer": 100.0
+  },
+  "integrity_thresholds": {
+    "maximum_q_identity_error": 1e-10,
+    "maximum_normal_equation_error": 1e-08
+  },
+  "output_dir": "results/simulation/v3_stage2d_recursive_riesz_pilot_v1"
+}

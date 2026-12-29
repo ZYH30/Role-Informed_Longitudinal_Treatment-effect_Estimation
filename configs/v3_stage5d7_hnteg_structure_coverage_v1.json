@@ -1,0 +1,165 @@
+{
+  "version": "v3-stage5d7.0-hnteg-structure-coverage-frozen-before-results",
+  "frozen_at": "2026-09-17",
+  "contract": "V3_STAGE5D7_HNTEG_STRUCTURE_COVERAGE_CONTRACT.md",
+  "feasibility_audit": "V3_STAGE5D7_HNTEG_STRUCTURE_COVERAGE_FEASIBILITY_AUDIT.md",
+  "parent_stage5d6_config": "configs/v3_stage5d6_hnteg_sentinel_coverage_v1.json",
+  "parent_stage5d6_gate": "results/simulation/v3_stage5d6_hnteg_sentinel_coverage_v1/formal/v3_stage5d6_gate.json",
+  "parent_stage5d6_audit": "results/simulation/v3_stage5d6_hnteg_sentinel_coverage_v1/posthoc_audit/independent_recalculation_formal.json",
+  "parent_stage5d6_manifest": "results/simulation/v3_stage5d6_hnteg_sentinel_coverage_v1/formal/run_manifest.json",
+  "parent_stage3b_gate": "results/simulation/v3_stage3b_q_structure_confirmation_v1/confirmation/v3_stage3b_gate.json",
+  "parent_stage3b_manifest": "results/simulation/v3_stage3b_q_structure_confirmation_v1/confirmation/run_manifest.json",
+  "parent_stage5d0_gate": "results/simulation/v3_stage5d0_history_q_structure_bridge_v1/pilot/v3_stage5d0_gate.json",
+  "parent_stage5d0_audit": "results/simulation/v3_stage5d0_history_q_structure_bridge_v1/posthoc_audit/independent_recalculation_pilot.json",
+  "parent_stage5d0_manifest": "results/simulation/v3_stage5d0_history_q_structure_bridge_v1/pilot/run_manifest.json",
+  "stage2_config": "configs/v3_stage2_bias_variance_v1.json",
+  "stage3_config": "configs/v3_stage3_q_structure_stress_v1.json",
+  "stage3_truth": "results/simulation/v3_stage3_q_structure_stress_v1/truth/v3_stage3_truth.csv",
+  "base_dgp_config": "configs/known_graph_dgp.json",
+  "structures": [
+    "time_specific_action",
+    "history_modified_action",
+    "nonlinear_transition"
+  ],
+  "architectures": [
+    "factorized_shared_action",
+    "history_additive_shared"
+  ],
+  "primary_method": "outer_honest_hnteg_selected_q",
+  "target": "fixed_delta_2_minus_delta_0.5",
+  "crossfit_folds": 3,
+  "factorized": {
+    "outcome_logistic_c": 10.0,
+    "outcome_max_iter": 2000,
+    "outcome_tolerance": 1e-08,
+    "quadrature_order": 12,
+    "batch_size": 256
+  },
+  "target_shift": {
+    "deltas": [
+      0.5,
+      2.0
+    ],
+    "practical_margin": 0.005,
+    "one_sided_z": 1.2815515655446004,
+    "behavior_logistic_c": 1.0,
+    "behavior_max_iter": 2000,
+    "behavior_tolerance": 1e-08,
+    "behavior_probability_floor": 0.02,
+    "score_weight_cap": 25.0,
+    "maximum_raw_weight_p99": 25.0,
+    "maximum_capped_weight_fraction": 0.02,
+    "numeric_tolerance": 1e-12
+  },
+  "blocks": {
+    "smoke": {
+      "random_seed": 2100000001,
+      "selection_n": 600,
+      "estimation_n": 600,
+      "replications": 1,
+      "delete_groups": 4,
+      "anchor_cell_only": true
+    },
+    "formal": {
+      "random_seed": 2120000001,
+      "selection_n": 2000,
+      "estimation_n": 2000,
+      "replications": 30,
+      "delete_groups": 12,
+      "anchor_cell_only": false
+    }
+  },
+  "seed_stride": {
+    "endpoint": 3000000,
+    "cell": 200000,
+    "replication": 5000
+  },
+  "seed_offsets": {
+    "selection_data": 101,
+    "estimation_data": 211,
+    "selection_fold": 307,
+    "estimation_fold": 401,
+    "selection_q_fit": 503,
+    "behavior_fit": 601,
+    "estimation_q_fit": 701,
+    "selection_delete_group": 809,
+    "estimation_delete_group": 907
+  },
+  "inference": {
+    "alpha": 0.05,
+    "normal_critical_value": 1.959963984540054,
+    "primary_method": "outer_honest_hnteg_selected_q_target_delete_group_finite_v",
+    "variance": "target_only_delete_group_refit",
+    "finite_v_rule": "student_t_target_groups_minus_one",
+    "center": "full_estimation_selected_q_point_estimate",
+    "selection_conditioning": "independent_outer_selection_fixed_in_estimation_refits",
+    "maximum_finite_v_to_normal_width_ratio": 1.125
+  },
+  "formal_gates": {
+    "coverage_lower": 0.9,
+    "coverage_upper": 0.975,
+    "structure_coverage_lower": 0.85,
+    "structure_coverage_upper": 0.992,
+    "architecture_coverage_lower": 0.85,
+    "architecture_coverage_upper": 0.992,
+    "minimum_cell_coverage": 0.7,
+    "minimum_structure_sd_to_se_ratio": 0.65,
+    "maximum_structure_sd_to_se_ratio": 1.35,
+    "maximum_structure_absolute_bias_to_mean_se": 0.35,
+    "minimum_mean_se_ratio_vs_naive": 3.0,
+    "minimum_structure_selection_stability": 0.9,
+    "minimum_architecture_stratum_for_gate": 30
+  },
+  "point_gates": {
+    "minimum_mean_rmse_improvement_vs_anchor": -0.1,
+    "maximum_worst_cell_degradation_vs_anchor": 0.25,
+    "maximum_mean_cell_absolute_bias_increase_vs_anchor": 0.001,
+    "maximum_mean_rmse_ratio_vs_candidate_oracle": 1.1,
+    "maximum_worst_cell_rmse_ratio_vs_candidate_oracle": 1.25
+  },
+  "bootstrap": {
+    "random_seed": 2140000001,
+    "draws": 20000,
+    "gate_used": false
+  },
+  "integrity_thresholds": {
+    "maximum_nonconvergence": 0,
+    "maximum_nonfinite": 0,
+    "maximum_duplicate_keys": 0,
+    "maximum_history_or_future_violations": 0,
+    "maximum_oracle_u_use": 0,
+    "maximum_truth_or_architecture_selection": 0,
+    "maximum_effect_evaluation_outcome_access": 0,
+    "maximum_selection_estimation_seed_overlap": 0,
+    "maximum_formula_error": 1e-12,
+    "maximum_endpoint_identity_error": 1e-12,
+    "maximum_candidate_identity_error": 1e-12
+  },
+  "checkpointing": {
+    "enabled": true,
+    "format": "gzip_json_aggregate_only",
+    "atomic_per_task": true,
+    "resume_requires_config_and_runner_hash_match": true,
+    "directory": "results/simulation/v3_stage5d7_hnteg_structure_coverage_v1/_checkpoints"
+  },
+  "execution": {
+    "workers": 4,
+    "maximum_formal_wall_minutes": 240,
+    "long_run_visible_5h_limit_threshold_percent": 10,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "MPLCONFIGDIR": ".cache/matplotlib-v3-stage5d7",
+      "TMPDIR": ".tmp"
+    }
+  },
+  "output_directory": "results/simulation/v3_stage5d7_hnteg_structure_coverage_v1",
+  "formal_launch_requires_runtime_authorization": true,
+  "v3_d10_full_pass": false,
+  "integrated_confirmation_open": false,
+  "clinical_effect_open": false,
+  "external_validation_open": false,
+  "policy_open": false
+}

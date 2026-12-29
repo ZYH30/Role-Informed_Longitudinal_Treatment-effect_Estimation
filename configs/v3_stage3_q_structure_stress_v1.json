@@ -1,0 +1,124 @@
+{
+  "version": "1.0-frozen-before-stage3-results",
+  "frozen_at": "2026-09-09",
+  "contract": "V3_STAGE3_Q_STRUCTURE_STRESS_CONTRACT.md",
+  "base_dgp_config": "configs/known_graph_dgp.json",
+  "stage2_config": "configs/v3_stage2_bias_variance_v1.json",
+  "truth_path": "results/simulation/v3_stage3_q_structure_stress_v1/truth/v3_stage3_truth.csv",
+  "blocks": {
+    "smoke": {
+      "random_seed": 3826092901,
+      "replications": 1,
+      "anchor_base_cell_only": true
+    },
+    "pilot": {
+      "random_seed": 3926093001,
+      "replications": 12,
+      "anchor_base_cell_only": false
+    }
+  },
+  "truth_random_seed": 3726092801,
+  "truth_n": 1000000,
+  "estimation_seed_offset": 53000000,
+  "fold_seed_offset": 75000000,
+  "crossfit_folds": 3,
+  "shallow_q_backend": {
+    "n_estimators": 30,
+    "learning_rate": 0.08,
+    "num_leaves": 15,
+    "min_child_samples": 80,
+    "max_bin": 31,
+    "reg_lambda": 1.0,
+    "q_bounds": [
+      0.001,
+      0.999
+    ]
+  },
+  "factorized": {
+    "outcome_logistic_c": 10.0,
+    "outcome_max_iter": 2000,
+    "outcome_tolerance": 1e-08,
+    "quadrature_order": 12,
+    "batch_size": 256
+  },
+  "structures": [
+    {
+      "name": "shared_reference",
+      "action_coefficients": [
+        -0.25,
+        -0.25,
+        -0.25
+      ],
+      "action_modifier_c": 0.0,
+      "action_modifier_l": 0.0,
+      "transition_tanh_l": 0.0,
+      "transition_tanh_scale": 1.25
+    },
+    {
+      "name": "time_specific_action",
+      "action_coefficients": [
+        -0.4,
+        -0.25,
+        -0.1
+      ],
+      "action_modifier_c": 0.0,
+      "action_modifier_l": 0.0,
+      "transition_tanh_l": 0.0,
+      "transition_tanh_scale": 1.25
+    },
+    {
+      "name": "history_modified_action",
+      "action_coefficients": [
+        -0.25,
+        -0.25,
+        -0.25
+      ],
+      "action_modifier_c": 0.1,
+      "action_modifier_l": 0.08,
+      "transition_tanh_l": 0.0,
+      "transition_tanh_scale": 1.25
+    },
+    {
+      "name": "nonlinear_transition",
+      "action_coefficients": [
+        -0.25,
+        -0.25,
+        -0.25
+      ],
+      "action_modifier_c": 0.0,
+      "action_modifier_l": 0.0,
+      "transition_tanh_l": 0.2,
+      "transition_tanh_scale": 1.25
+    }
+  ],
+  "methods": [
+    {
+      "method": "shallow_slearner",
+      "family": "simple_q_anchor"
+    },
+    {
+      "method": "factorized_time_specific",
+      "family": "factorized_diagnostic",
+      "shared_action_effect": false
+    },
+    {
+      "method": "factorized_shared_action",
+      "family": "frozen_primary",
+      "shared_action_effect": true
+    }
+  ],
+  "pilot_gate": {
+    "minimum_mean_rmse_improvement_vs_shallow": 0.1,
+    "minimum_cells_improved_vs_shallow": 3,
+    "maximum_worst_cell_degradation_vs_shallow": 0.1,
+    "maximum_mean_absolute_bias_ratio_vs_shallow": 1.0,
+    "minimum_mean_rmse_improvement_vs_time_specific": -0.1
+  },
+  "integrity_thresholds": {
+    "maximum_q_identity_error": 1e-10,
+    "maximum_probability_bound_violations": 0,
+    "maximum_history_only_violations": 0,
+    "maximum_fold_unassigned": 0
+  },
+  "output_dir": "results/simulation/v3_stage3_q_structure_stress_v1"
+}

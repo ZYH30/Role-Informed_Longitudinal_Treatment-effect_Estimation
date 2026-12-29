@@ -1,0 +1,28 @@
+{
+  "version": "1.1-frozen",
+  "frozen_at": "2026-08-28",
+  "known_graph_config": "configs/known_graph_dgp.json",
+  "truth_path": "results/simulation/known_graph_v1/known_graph_truth.csv",
+  "oracle_roles_path": "results/simulation/known_graph_v1/oracle_roles.csv",
+  "discovery_n": 4000,
+  "discovery_seed_offset": 50000000,
+  "role_bootstraps": 20,
+  "role_t_statistic": 2.58,
+  "role_present_probability": 0.8,
+  "role_absent_probability": 0.2,
+  "role_forced_probability": 0.5,
+  "panels": [
+    "oracle_roles",
+    "all_observed",
+    "confounder_omitted",
+    "instrument_enriched",
+    "collider_enriched",
+    "learned_forced",
+    "learned_abstain"
+  ],
+  "gates": {
+    "maximum_history_only_violations": 0,
+    "minimum_learned_abstain_macro_f1": 0.75,
+    "maximum_learned_absolute_bias_increase_vs_all_observed": 0.005
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "clinical_effect_open": false,
+  "external_validation_open": false,
+  "full_q_structure_bridge_open": false,
+  "integrated_confirmation_open": false,
+  "integrity_pass": true,
+  "interpretation_allowed": true,
+  "jrsahq_dual_sentinel_pass": false,
+  "latent_history": {
+    "cells_with_bias_improvement": 4,
+    "cells_with_shift_toward_truth": 4,
+    "checks": {
+      "absolute_bias": false,
+      "bias_reduction": false,
+      "cell_bias_degradation": true,
+      "cells_improved": true,
+      "full_history_rmse_guardrail": false,
+      "max_cell_absolute_bias": false,
+      "rmse_reduction": false,
+      "shift_direction": true
+    },
+    "maximum_cell_absolute_bias": 0.014813001898816744,
+    "maximum_cell_bias_degradation": -0.003244966972370455,
+    "mean_cell_absolute_bias_reduction_vs_anchor": 0.2747595996122215,
+    "pooled_rmse_ratio_vs_full_history": 1.4350609676022479,
+    "pooled_rmse_reduction_vs_anchor": 0.18280484730971525,
+    "primary_mean_cell_absolute_bias": 0.010417966524725243
+  },
+  "mode": "pilot",
+  "policy_open": false,
+  "shared_reference": {
+    "checks": {
+      "bias_guardrail": true,
+      "mean_rmse_guardrail": true,
+      "worst_cell_rmse_guardrail": true
+    },
+    "mean_cell_absolute_bias_increase_vs_anchor": -2.7937565086407585e-05,
+    "mean_relative_rmse_improvement_vs_anchor": 0.00024676082388330745,
+    "worst_cell_relative_rmse_improvement_vs_anchor": -0.032230096477995795
+  },
+  "stage": "V3_Stage_5D2_JRSAHQ_Dual_Sentinel",
+  "stage5d_inference_open": false,
+  "v3_d10_full_pass": false
+}

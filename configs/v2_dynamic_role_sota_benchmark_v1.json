@@ -1,0 +1,131 @@
+{
+  "version": "1.0-development-frozen",
+  "frozen_at": "2026-09-02",
+  "identification_track": "O_fully_observed",
+  "base_dgp_config": "configs/known_graph_dgp.json",
+  "oracle_roles_path": "results/simulation/known_graph_v1/oracle_roles.csv",
+  "loal_compatibility_audit": "V2_LOAL_COMPATIBILITY_AUDIT.md",
+  "official_loal_commit": "bb962cf5fc021272c13788a44c2314d2ab341de7",
+  "development_replications": 60,
+  "smoke_replications": 4,
+  "role_bootstraps": 20,
+  "random_seed": 2026090201,
+  "lambda_fractions": {
+    "count": 20,
+    "maximum": 1.0,
+    "minimum": 0.001
+  },
+  "selection_folds": 3,
+  "numerical_unpenalized_factor": 0.0,
+  "coefficient_zero_tolerance": 1e-08,
+  "adaptive_gamma": 2.5,
+  "adaptive_beta_floor": 0.025,
+  "adaptive_penalty_cap": 10000.0,
+  "probability_bounds": [
+    0.005,
+    0.995
+  ],
+  "methods": [
+    "observed_full_history",
+    "treatment_lasso",
+    "outcome_lasso",
+    "longitudinal_double_selection",
+    "loal_algorithmic_adaptation",
+    "v1_dynamic_role_forced",
+    "v1_dynamic_role_safe_abstain"
+  ],
+  "deferred_methods": {
+    "fused_loal": "Official archived dependency and three-time-point target interface are not yet validated; sensitivity-only.",
+    "v2_cost_sensitive_role": "Not opened after the pre-frozen three-major-version development limit was exhausted by source qualification v2.1-v2.3."
+  },
+  "cells": [
+    {
+      "cell_id": "R00_anchor",
+      "family": "anchor",
+      "n": 2000,
+      "confounding_strength": 1.0,
+      "nonlinearity": "mild_nonlinear",
+      "positivity_strength": 0.9
+    },
+    {
+      "cell_id": "R01_confounding_weak",
+      "family": "confounding",
+      "n": 2000,
+      "confounding_strength": 0.5,
+      "nonlinearity": "mild_nonlinear",
+      "positivity_strength": 0.9
+    },
+    {
+      "cell_id": "R02_confounding_strong",
+      "family": "confounding",
+      "n": 2000,
+      "confounding_strength": 1.5,
+      "nonlinearity": "mild_nonlinear",
+      "positivity_strength": 0.9
+    },
+    {
+      "cell_id": "R03_n_1000",
+      "family": "sample_size",
+      "n": 1000,
+      "confounding_strength": 1.0,
+      "nonlinearity": "mild_nonlinear",
+      "positivity_strength": 0.9
+    },
+    {
+      "cell_id": "R04_n_4000",
+      "family": "sample_size",
+      "n": 4000,
+      "confounding_strength": 1.0,
+      "nonlinearity": "mild_nonlinear",
+      "positivity_strength": 0.9
+    },
+    {
+      "cell_id": "R05_linear",
+      "family": "nonlinearity",
+      "n": 2000,
+      "confounding_strength": 1.0,
+      "nonlinearity": "linear",
+      "positivity_strength": 0.9
+    },
+    {
+      "cell_id": "R06_strong_nonlinear",
+      "family": "nonlinearity",
+      "n": 2000,
+      "confounding_strength": 1.0,
+      "nonlinearity": "strong_nonlinear",
+      "positivity_strength": 0.9
+    },
+    {
+      "cell_id": "R07_interaction_rich",
+      "family": "nonlinearity",
+      "n": 2000,
+      "confounding_strength": 1.0,
+      "nonlinearity": "interaction_rich",
+      "positivity_strength": 0.9
+    },
+    {
+      "cell_id": "R08_positivity_good",
+      "family": "positivity",
+      "n": 2000,
+      "confounding_strength": 1.0,
+      "nonlinearity": "mild_nonlinear",
+      "positivity_strength": 0.5
+    },
+    {
+      "cell_id": "R09_positivity_poor",
+      "family": "positivity",
+      "n": 2000,
+      "confounding_strength": 1.0,
+      "nonlinearity": "mild_nonlinear",
+      "positivity_strength": 1.5
+    }
+  ],
+  "gates": {
+    "d1_minimum_confounder_recall": 0.95,
+    "d1_maximum_harmful_exclusion_rate": 0.02,
+    "d2_minimum_macro_f1_absolute_gain": 0.03,
+    "d2_minimum_confounder_recall_gain_if_ceiling": 0.02,
+    "d2_minimum_her_reduction_if_ceiling": 0.02,
+    "maximum_history_only_violations": 0
+  }
+}

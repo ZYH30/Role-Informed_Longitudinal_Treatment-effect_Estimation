@@ -1,0 +1,44 @@
+{
+  "version": "1.0-frozen-before-value-results",
+  "frozen_at": "2026-09-01",
+  "protocol": "OBSERVATION_SOURCE_DRIFT_BENCHMARK_PROTOCOL.md",
+  "observation_benchmark_config": "configs/observation_source_drift_benchmark_v1.json",
+  "parent_smoke_gate": "results/simulation/observation_source_drift_v1/smoke/smoke_gate.json",
+  "output_directory": "results/simulation/observation_source_drift_v1/full",
+  "methods": [
+    "oracle_within",
+    "safe_proxy_within",
+    "proxy_only_within",
+    "confounder_dropped_within",
+    "safe_proxy_transport",
+    "proxy_only_transport"
+  ],
+  "estimators": [
+    "gcomp",
+    "ipw_ht",
+    "sdr"
+  ],
+  "crossfit_folds": 3,
+  "g_n_estimators": 40,
+  "g_learning_rate": 0.08,
+  "g_num_leaves": 15,
+  "g_min_child_samples": 80,
+  "g_max_bin": 31,
+  "g_prediction_bounds": [
+    0.005,
+    0.995
+  ],
+  "q_n_estimators": 30,
+  "q_learning_rate": 0.08,
+  "truth_chunk_size": 100000,
+  "balance_variables": [
+    "A{stage}",
+    "L{next_stage}",
+    "R{next_stage}",
+    "Lproxy{next_stage}"
+  ],
+  "outcome_columns_used_by_source_gate": [],
+  "clinical_effect_interpretation_gate_open": false,
+  "external_validation_gate_open": false,
+  "policy_gate_open": false
+}

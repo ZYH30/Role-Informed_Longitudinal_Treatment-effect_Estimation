@@ -1,0 +1,13 @@
+Quantity,Continuous / binary,Evidence identity
+Mean absolute weight change,1.293511095949044,Prespecified validation metric
+Mean squared weight change,0.8374860773618802,Post-hoc mechanism
+Root mean squared weight change,0.9151426541047468,Post-hoc mechanism
+Count of jumps > 0.50,1.1538461538461537,Post-hoc mechanism
+Count of jumps > 0.75,0.6153846153846154,Post-hoc mechanism
+Count of jumps > 0.90,0.2948717948717949,Post-hoc mechanism
+Count of jumps > 0.95,0.2564102564102564,Post-hoc mechanism
+Count of jumps > 0.99,0.16666666666666666,Post-hoc mechanism
+Source-delete variance,0.598116620785805,Post-hoc mechanism
+Target-delete variance,0.9264587032740256,Post-hoc mechanism
+Total refit variance,0.8163150264180364,Post-hoc mechanism
+Mean refit standard error,0.9314844752790234,Post-hoc mechanism

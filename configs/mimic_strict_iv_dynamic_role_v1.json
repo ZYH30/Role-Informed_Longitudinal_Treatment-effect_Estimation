@@ -1,0 +1,26 @@
+{
+  "extends": "mimic_dynamic_role.json",
+  "version": "strict-iv-v1.0-frozen",
+  "frozen_at": "2026-09-22",
+  "freeze_scope": "strict-IV role characterization after overall clinical anchor but before any strict-IV block signal or forward role transport",
+  "future_labels": {
+    "treatment": "a_insulin_iv"
+  },
+  "action_source_sensitivities": [
+    "a_insulin_iv"
+  ],
+  "discovery": {
+    "seed": 20260923
+  },
+  "block_signal_protocol": {
+    "targets": {
+      "treatment": {
+        "type": "binary",
+        "label": "a_insulin_iv",
+        "include_current_action_as_predictor": false
+      }
+    }
+  },
+  "strict_iv_effect_results_known_before_role_protocol": true,
+  "roles_may_not_reselect_or_modify_completed_effect": true
+}

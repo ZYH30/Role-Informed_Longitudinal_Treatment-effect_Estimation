@@ -1,0 +1,44 @@
+{
+  "audit_chain_pass": true,
+  "boundary_checks": {
+    "switch_se_spearman": true,
+    "top_bottom_switch_se": true
+  },
+  "boundary_driven_calibration_failure": false,
+  "clinical_effect_open": false,
+  "confirmation_design_open": true,
+  "confirmation_open": false,
+  "coverage_success_claim_allowed": false,
+  "external_validation_open": false,
+  "general_root_cause_analysis_required": false,
+  "inference_checks": {
+    "bias_to_se": true,
+    "overall_coverage": true,
+    "overall_sd_to_se": true,
+    "profile_sd_to_se": true,
+    "se_inflation": true
+  },
+  "metrics": {
+    "borrowing_switch_refit_se_spearman": 0.36832284557249395,
+    "bottom_switch_quartile_mean_refit_se": 0.008973985837190118,
+    "maximum_bias_to_se": 0.3104479653010143,
+    "maximum_profile_rmse_ratio_vs_target_only": 1.022453928316976,
+    "maximum_profile_sd_to_se": 1.0110006205061643,
+    "minimum_profile_sd_to_se": 0.7141255063686237,
+    "overall_coverage": 0.9791666666666666,
+    "overall_rmse_ratio_vs_target_only": 0.9597168293501072,
+    "overall_sd_to_se": 0.9521380522995009,
+    "refit_to_naive_se_ratio": 19.714622048893634,
+    "source_borrowing_rate": 0.375,
+    "top_switch_quartile_mean_refit_se": 0.01712331311844254,
+    "top_to_bottom_switch_quartile_refit_se_ratio": 1.9081056543993937
+  },
+  "policy_open": false,
+  "rmse_checks": {
+    "overall_rmse": true,
+    "profile_rmse": true
+  },
+  "stage": "V3.1A_Medium_Development_Final_Adjudication",
+  "v31a_medium_development_pass": true,
+  "v31b_safety_continuous_borrowing_open": false
+}

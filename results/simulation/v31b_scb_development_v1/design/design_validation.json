@@ -1,0 +1,63 @@
+{
+  "checks": {
+    "all_sentinel_references_valid": true,
+    "checkpoint_inside_project": true,
+    "contract_present": true,
+    "downstream_closed": true,
+    "new_effect_cells_do_not_reuse_v31a": true,
+    "new_offsets_do_not_reuse_v31a": true,
+    "old_confirmation_not_used_for_tau_selection": true,
+    "output_inside_project": true,
+    "rca_boundary_trigger": true,
+    "rca_present": true,
+    "refit_recomputes_weight": true,
+    "seed_blocks_disjoint": true,
+    "seeds_uint32": true,
+    "selection_task_budget": true,
+    "selection_validation_effects_disjoint": true,
+    "selection_validation_offsets_disjoint": true,
+    "sentinel_ids_unique": true,
+    "smoothstep_exact": true,
+    "support_thresholds_match_parent_gate": true,
+    "target_only_semantics_frozen": true,
+    "tau_grid_exact": true,
+    "two_by_three_selection_matrix": true,
+    "two_by_three_validation_matrix": true,
+    "validation_task_refit_budget": true
+  },
+  "design_validation_pass": true,
+  "facts": {
+    "old_effect_overlap": [],
+    "old_offset_overlap": [],
+    "seed_blocks": {
+      "smoke": [
+        4185000001,
+        4185101512
+      ],
+      "tau_selection": [
+        4190000001,
+        4195171512
+      ],
+      "validation": [
+        4200000001,
+        4205171512
+      ]
+    },
+    "selection_tasks": 48,
+    "validation_refits": 1152,
+    "validation_tasks": 48
+  },
+  "source_sha256": {
+    "ROOT_CAUSE_ANALYSIS_V3_1A_CONFIRMATION.md": "af6a4cf72a8209cb59f2e2013beb9172018b61e62221c79624589e59ed16c794",
+    "V3_1B_SAFETY_CONTINUOUS_BORROWING_CONTRACT.md": "efc0da0bfe154590c71325ac3fa734b5b89eeb0562553fb22598cba36c5c7bd6",
+    "configs/v31_outcome_only_auxiliary_development_v1.json": "89088e8d8578aae387df531d0cd4e1405eed2327601ee5d797a5fa8c79792f52",
+    "configs/v31a_confirmation_v1.json": "000b550e2be807125993e5b93a48c3cf196d9c000e1d85731b478297626a5ded",
+    "configs/v31b_scb_development_v1.json": "4a607d312721d6fccf0577354d42753bf1203dfe0803d37e7252984001dde1f0",
+    "configs/v3_stage4_source_qualification_v1.json": "1f24dd0c96c030c625762783e2ca81854dfae0782c9b4366c763f5651c1c1b5d",
+    "results/simulation/v31a_integrated_confirmation_v1/posthoc_analysis/v31a_confirmation_boundary_failure/root_cause_metrics.json": "e44a44b6f0bdd860caadda359f56000e908ec1b634d3f55ecb4406f4fa0d01f6",
+    "scripts/validate_v31b_scb_design.py": "b7f255067522f957d1d75a1bb89262d1fa04431f60821e93a830e79bbafe0bcb",
+    "src/estimation/v31b_safety_continuous_borrowing.py": "c7aec2213af50135dd6123d05b7a4c10c070c49666a1952d829297d01376bd5f"
+  },
+  "stage": "V3.1B_SCB_Development_Design_Validation",
+  "validated_at_utc": "2026-09-22T02:24:33.258488+00:00"
+}

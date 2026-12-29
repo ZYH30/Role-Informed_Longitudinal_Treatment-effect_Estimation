@@ -1,0 +1,50 @@
+{
+  "completed_at_utc": "2026-09-16T09:00:42.544847+00:00",
+  "elapsed_seconds": 371.2411005496979,
+  "estimation_refits": 96,
+  "mode": "reachability",
+  "output_sha256": {
+    "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/reachability/v3_stage5d5_behavior_diagnostics.csv": "5a13c32f255677016519de174723e3d6d112c24ec89bfec83e7eade2025b859b",
+    "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/reachability/v3_stage5d5_estimation_refits.csv": "be3c3b37b37a9b68a1e1f2386d8ab575db27635795ec70799be78bb9a55c8bce",
+    "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/reachability/v3_stage5d5_full_q_diagnostics.csv": "cccb90bd0689e0730d9b67c05e1459ccebbc13e2fc77b68d68b3d0c2f7a77750",
+    "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/reachability/v3_stage5d5_gate.json": "979e842d21e86ffe960b85a1060d23321b54c2313e007a6238f652ec518a917b",
+    "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/reachability/v3_stage5d5_inference.csv": "eabd0229c9302c8572f6f080ae3e55650b2b4d0a75f09d0738af512ac1600721",
+    "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/reachability/v3_stage5d5_inference_summary_descriptive.csv": "1eb87cf4693453666f69c65526c91089dad97573136862ed0f976ce297e7c45c",
+    "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/reachability/v3_stage5d5_integrity.json": "0871dcf41aa05be0f8ac5a2fe0c13fb949545a12f4f1bfb95434b06e11d17128",
+    "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/reachability/v3_stage5d5_selection_q_diagnostics.csv": "71cafc630718a9959995a7bf3027dbe4a73c58c459922e9f3267cea05d24a11d",
+    "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/reachability/v3_stage5d5_selection_stability.csv": "302324a1cc4cedf4362751a37a7a7770721f9c41b89674fc8afba6bf4a3f4660",
+    "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/reachability/v3_stage5d5_selection_stability_summary.csv": "32eb27f4105c39d63a89fb8ede9c8adcedcdc91911633345b0ee6f92ddb54c0c",
+    "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/reachability/v3_stage5d5_selectors.csv": "197426dab87f794a907ee68f10907d02bc47c6169e73188709235ff18fdf3851",
+    "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/reachability/v3_stage5d5_shift_diagnostics.csv": "565281c735107817e220c0ec26a1c5e9d0bc99aa6c85768c3b73e6c3b50b9dfb",
+    "results/simulation/v3_stage5d5_hnteg_inference_reachability_v1/reachability/v3_stage5d5_task_integrity.csv": "b805da4d4877e4f40d7ad191fec229b2b016b3f2107a09bbe088628c728ed139"
+  },
+  "package_versions": {
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "python": "3.13.5",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3"
+  },
+  "source_sha256": {
+    "V3_STAGE5D5_HNTEG_INFERENCE_REACHABILITY_CONTRACT.md": "730668408020b6e99727e1ae4007da0995389d6ca05422887c979c2a1406035e",
+    "V3_STAGE5D5_HNTEG_SELECTION_AWARE_INFERENCE_FEASIBILITY_AUDIT.md": "c154069e608c431b9f584a9153528e4d81ede92b23bd87c38d8efce0b26e0fa7",
+    "configs/v3_stage5d4_hnteg_dual_sentinel_v1.json": "91177d2f1079c5af02bb8251915b6bd223c2f788633bfa4804e85da5a7f69009",
+    "configs/v3_stage5d5_hnteg_inference_reachability_v1.json": "9f3b6f256d8b800e44343860ad44bc8888a2fe2208202345b12edb36102dc92f",
+    "results/simulation/v3_stage3_q_structure_stress_v1/truth/v3_stage3_truth.csv": "09df5f0b4200c50b2231deb09301d34bc551159a81cb4ea1e827d46ba7a6e70a",
+    "results/simulation/v3_stage5c_full_source_inference_stress_v1/truth/v3_stage5c_truth.csv": "8edbc75f091cccdad0a693e9b9816e91512245db237270858f7e438dda5405a9",
+    "scripts/run_v3_stage5d5_hnteg_inference_reachability.py": "96e4ea3e0cd8913a278b26a194e8375012ddc007fae4bc8fc7dfd3fa9024e3cc",
+    "src/estimation/v3_factorized_gformula.py": "f1a0e0d9e8491ebe006fc88bfe4f566127bc629a9fa1bd178da1d501e0489184",
+    "src/estimation/v3_finite_v_refit_inference.py": "f1bfb9c7840a82049d043df23db8a3368386f3a870f0f66ff0842fa11dcfe51b",
+    "src/estimation/v3_history_necessity_target_equivalence.py": "8d4665c8a20882cc1ac09972512c9b62e9da93863bd78d60dbc49a7aa875a3eb",
+    "src/estimation/v3_history_retentive_gformula.py": "f7387e9133b7e39955edde296a018f6f1955a780684e3a691a940ac1e6c14269",
+    "src/estimation/v3_history_retentive_sequential_score.py": "ec95dee7747e2b2c1979281e7aacbd7587f0e9b1cdd417e20a755b2d1e179280",
+    "src/estimation/v3_history_safe_orthogonal_q_aggregation.py": "4be517994f670b5edf7e156e768696d14b93167be1c61511f1107ddaa050c6b7",
+    "src/estimation/v3_hnteg_selected_refit_inference.py": "319182d43d02c557fd8058fc0a570d18e98c7864191825d39bcb53d77ae9120a",
+    "src/simulation/v3_q_robustness_dgp.py": "01399e0b232db2169cb08ed416645b08d7aa03184e2f47b607c48560583b20c4",
+    "src/simulation/v3_stage5b_factorial_source_dgp.py": "eb74162f1b69f21221572130bc4757c917882cf3cc6c1398e3f6da84d787aca8"
+  },
+  "stage": "V3_Stage_5D5_HNTEG_Inference_Reachability",
+  "started_at_utc": "2026-09-16T08:54:31.141573+00:00",
+  "tasks": 16,
+  "workers": 4
+}

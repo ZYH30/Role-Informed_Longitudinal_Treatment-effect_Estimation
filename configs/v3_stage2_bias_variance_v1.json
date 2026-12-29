@@ -1,0 +1,159 @@
+{
+  "version": "1.0-development-frozen-before-results",
+  "frozen_at": "2026-09-07",
+  "contract": "V3_STAGE2_BIAS_VARIANCE_CONTRACT.md",
+  "stage1_config": "configs/v3_stage1_maxcal_rescue_v1.json",
+  "base_dgp_config": "configs/known_graph_dgp.json",
+  "role_benchmark_config": "configs/v2_dynamic_role_sota_benchmark_v1.json",
+  "role_threshold_config": "configs/dynamic_role_benchmark.json",
+  "oracle_roles_path": "results/simulation/known_graph_v1/oracle_roles.csv",
+  "identification_track": "O_fully_observed",
+  "source_scenario": "S0_stable_single_source",
+  "fixed_policy": {
+    "intercept": -0.2,
+    "c": 0.2,
+    "current_l": 0.35,
+    "previous_a": 0.25,
+    "lower_bound": 0.1,
+    "upper_bound": 0.9
+  },
+  "deltas": [
+    0.5,
+    2.0
+  ],
+  "truth_monte_carlo_n": 1000000,
+  "development_replications": 60,
+  "smoke_replications": 3,
+  "random_seed": 1526090701,
+  "discovery_seed_offset": 51000000,
+  "estimation_seed_offset": 73000000,
+  "fold_seed_offset": 95000000,
+  "bootstrap_seed": 1526090791,
+  "bootstrap_draws": 5000,
+  "crossfit_folds": 3,
+  "g_prediction_bounds": [
+    0.005,
+    0.995
+  ],
+  "g_n_estimators": 40,
+  "g_learning_rate": 0.08,
+  "g_num_leaves": 15,
+  "g_min_child_samples": 80,
+  "g_max_bin": 31,
+  "q_n_estimators": 30,
+  "q_learning_rate": 0.08,
+  "stage1_role_bootstraps": 20,
+  "stage1_evidence_folds": 5,
+  "stage1_ridge_alpha": 1.0,
+  "stage1_maxcal_z": 3.090232306167813,
+  "ridge_c_grid": [
+    0.02,
+    0.1,
+    0.5,
+    2.0,
+    10.0
+  ],
+  "fused_loal_c": 0.5,
+  "direct_balance_candidates": [
+    {
+      "name": "balance_focused",
+      "ridge": 0.1,
+      "gamma": 100.0,
+      "dispersion": 0.002
+    },
+    {
+      "name": "dispersion_focused",
+      "ridge": 0.25,
+      "gamma": 25.0,
+      "dispersion": 0.01
+    }
+  ],
+  "hybrid_logit_weight": 0.5,
+  "target_risk": {
+    "maximum_relative_safe_moment_increase": 0.1,
+    "minimum_absolute_safe_moment_margin": 0.02,
+    "maximum_relative_bias_proxy_increase": 0.1,
+    "minimum_absolute_bias_proxy_margin": 0.002,
+    "maximum_relative_p99_increase": 0.1,
+    "absolute_p99_ceiling": 10.0,
+    "maximum_relative_max_weight_increase": 0.1,
+    "absolute_max_weight_ceiling": 300.0
+  },
+  "oracle_diagnostic_methods": [
+    "true_behavior_g",
+    "oracle_adjustment"
+  ],
+  "baseline_methods": [
+    "observed_full_history",
+    "longitudinal_double_selection",
+    "loal_algorithmic_adaptation",
+    "fused_loal_adaptation",
+    "v2_dynamic_role_safe_abstain",
+    "v3_safe_standard_g",
+    "dynamic_covariate_balancing"
+  ],
+  "route_methods": [
+    "v3_safe_stagewise_ridge",
+    "v3_safe_temporal_pool",
+    "v3_safe_direct_balance",
+    "v3_safe_hybrid"
+  ],
+  "proposed_method": "v3_safe_targeted_selector",
+  "primary_estimator": "sdr",
+  "cells": [
+    {
+      "cell_id": "B00_anchor",
+      "family": "anchor",
+      "n": 2000,
+      "confounding_strength": 1.0,
+      "nonlinearity": "mild_nonlinear",
+      "positivity_strength": 0.9
+    },
+    {
+      "cell_id": "B01_confounding_strong",
+      "family": "confounding",
+      "n": 2000,
+      "confounding_strength": 1.5,
+      "nonlinearity": "mild_nonlinear",
+      "positivity_strength": 0.9
+    },
+    {
+      "cell_id": "B02_strong_nonlinear",
+      "family": "nonlinearity",
+      "n": 2000,
+      "confounding_strength": 1.0,
+      "nonlinearity": "strong_nonlinear",
+      "positivity_strength": 0.9
+    },
+    {
+      "cell_id": "B03_positivity_poor",
+      "family": "positivity",
+      "n": 2000,
+      "confounding_strength": 1.0,
+      "nonlinearity": "mild_nonlinear",
+      "positivity_strength": 1.5
+    }
+  ],
+  "gates": {
+    "d5_minimum_mean_relative_rmse_improvement": 0.1,
+    "d5_bootstrap_lower_must_exceed": 0.0,
+    "maximum_cell_relative_rmse_degradation": 0.1,
+    "d6_maximum_mean_absolute_bias_ratio_vs_loal": 1.0,
+    "d6_maximum_cell_absolute_bias_increase_vs_loal": 0.005,
+    "d9_extreme_weight_maximum": 100.0,
+    "d9_extreme_weight_p99": 10.0,
+    "d9_maximum_mean_tail_increase_fraction": 0.1,
+    "maximum_true_g_sdr_absolute_bias": 0.01,
+    "maximum_target_probability_identity_error": 1e-12,
+    "maximum_history_only_violations": 0
+  },
+  "downstream_gate_defaults": {
+    "stage3_q_robustness_open": false,
+    "source_stage_open": false,
+    "whole_pipeline_inference_open": false,
+    "confirmation_open": false,
+    "clinical_effect_open": false,
+    "external_validation_open": false,
+    "policy_open": false
+  }
+}

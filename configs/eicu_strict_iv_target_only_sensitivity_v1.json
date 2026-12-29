@@ -1,0 +1,37 @@
+{
+  "version": "1.0-frozen-post-primary-pre-sensitivity",
+  "frozen_at": "2026-09-23",
+  "protocol": "EICU_STRICT_IV_TARGET_ONLY_SENSITIVITY_PROTOCOL.md",
+  "parent_config": "configs/eicu_strict_iv_target_only_v1.json",
+  "nuisance": "data/derived/eicu_strict_iv_external_v1/target_only_v1/crossfit_propensity.parquet",
+  "nuisance_sha256": "51fc9c45aa834bfa4eb76dfd32cadd244ad89e8bd92f6a57d6f8a2e48b4b367c",
+  "contributions": "data/derived/eicu_strict_iv_external_v1/target_only_v1/crossfit_contributions.parquet",
+  "contributions_sha256": "a8fcb9c5ecf9cd756242f0b332f3a3fb7d74c45f196d7eceec3ecc0f6052b69f",
+  "formal_contrasts": "results/eicu_external_validation/target_only_v1/contrasts.csv",
+  "formal_contrasts_sha256": "3e391f78ee9298c4116a8f42b144149b9cb20228e9200cfd45a1675cac5963e2",
+  "formal_fold_estimates": "results/eicu_external_validation/target_only_v1/fold_estimates.csv",
+  "formal_fold_estimates_sha256": "a1de1d76c890d9a7b83f34f4656171615e134404e53826815eb4bdce0ee7f01f",
+  "output_directory": "results/eicu_external_validation/target_only_sensitivity_v1",
+  "deltas": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "outcomes": [
+    "primary_outcome",
+    "recorded_death_by_24h",
+    "documented_hypoglycemia_lt54",
+    "unit_death_by_24h",
+    "hospital_death_by_24h"
+  ],
+  "pooled_estimators": [
+    "incremental_ipw_ht",
+    "incremental_ipw_hajek"
+  ],
+  "minimum_incremental_ess_fraction": 0.5,
+  "maximum_top_one_percent_weight_share": 0.1,
+  "no_q_refit": true,
+  "source_borrowing_enabled": false,
+  "clinical_effect_interpretation_gate_open": false,
+  "policy_gate_open": false
+}

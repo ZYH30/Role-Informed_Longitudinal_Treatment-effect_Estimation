@@ -1,0 +1,38 @@
+{
+  "aggregate_only": true,
+  "built_at_utc": "2026-09-21T03:55:51.973688+00:00",
+  "deltas": [
+    0.5,
+    2.0
+  ],
+  "elapsed_seconds": 11.607124090194702,
+  "hidden_u_written": false,
+  "output_sha256": {
+    "results/simulation/v31a_integrated_confirmation_v1/truth/integrated_truth.csv": "4225053294d9ab705ce9464ca067c82d34e28279600f26a410d3a719110106e4",
+    "results/simulation/v31a_integrated_confirmation_v1/truth/integrated_truth_integrity.json": "213218fc2ed115226421af84cf855c272d67e13908242b8b404f655197c027e7"
+  },
+  "patient_trajectories_written": false,
+  "python": "3.13.5",
+  "rows": 18,
+  "sentinels": [
+    "I31C00_joint_stable",
+    "I31C01_nonlinear_case_mix",
+    "I31C02_policy_positivity",
+    "I31C03_joint_rate_shift",
+    "I31C04_nonlinear_partial_overlap",
+    "I31C05_joint_latent_history"
+  ],
+  "source_sha256": {
+    "V3_1A_CONFIRMATION_CONTRACT.md": "fe83707a009442cf0313b3893bcbef68d065ff71597841d5bec41b4193f76fc4",
+    "configs/known_graph_dgp.json": "869ecdb44544eda377c8e7286929cfdd5aa558813dc0fbc783065943ce0a1f89",
+    "configs/v2_conditional_source_gate_v2_1.json": "323fd1047fa5f1349a0b4efa0eb153abf38ad8bcf78dd65e735c38b4681b1959",
+    "configs/v31a_confirmation_v1.json": "000b550e2be807125993e5b93a48c3cf196d9c000e1d85731b478297626a5ded",
+    "configs/v3_stage2_bias_variance_v1.json": "cf424464359b7804b2cdfe79fe4dbefba42892315219ed3fc256d804266771b9",
+    "configs/v3_stage4_source_qualification_v1.json": "1f24dd0c96c030c625762783e2ca81854dfae0782c9b4366c763f5651c1c1b5d",
+    "scripts/build_v3_confirmation_integrated_truth.py": "c89398be64c4ee346aa31a5f051b43d0d4be94f9a17a15809f7a0f86acda14a3",
+    "src/simulation/v3_stage5b_factorial_source_dgp.py": "eb74162f1b69f21221572130bc4757c917882cf3cc6c1398e3f6da84d787aca8"
+  },
+  "stage": "V3_Confirmation_Integrated_Truth",
+  "truth_monte_carlo_n": 1000000,
+  "truth_random_seed": 4010000001
+}

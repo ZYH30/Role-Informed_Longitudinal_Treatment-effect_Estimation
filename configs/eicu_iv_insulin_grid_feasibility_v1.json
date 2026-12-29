@@ -1,0 +1,93 @@
+{
+  "version": "1.0-frozen",
+  "frozen_at": "2026-08-31",
+  "parent_config": "configs/eicu_insulin_feasibility_v1.json",
+  "source_dictionary": "results/eicu_insulin_feasibility/source_dictionary_v1",
+  "billing_project": "mimic-research-504007",
+  "dataset": "physionet-data.eicu_crd",
+  "output_directory": "results/eicu_insulin_feasibility/iv_grid_v1",
+  "treatment_version": "charted_positive_continuous_iv_insulin",
+  "include_drugname_regex": "insulin",
+  "exclude_drugname_regex": "tpn|mg/hr|unknown",
+  "positive_rule": "parsed_drugrate_gt_zero_or_infusionrate_gt_zero",
+  "action_definitions": [
+    "event_in_window",
+    "locf_6h"
+  ],
+  "locf_max_minutes": 360,
+  "maximum_action_rate_difference_event_vs_locf": 0.05,
+  "interface_definition": {
+    "minimum_all_infusion_rows": 100,
+    "minimum_all_infusion_stays": 20
+  },
+  "grids": {
+    "240": {
+      "landmark": 240,
+      "decisions": [
+        240,
+        480,
+        720,
+        960,
+        1200
+      ]
+    },
+    "360": {
+      "landmark": 360,
+      "decisions": [
+        360,
+        720,
+        1080
+      ]
+    },
+    "720": {
+      "landmark": 720,
+      "decisions": [
+        720
+      ]
+    }
+  },
+  "horizon_minutes": 1440,
+  "valid_ranges": {
+    "glucose_mg_dl": [
+      10,
+      1000
+    ],
+    "creatinine_mg_dl": [
+      0.1,
+      30
+    ],
+    "potassium_mmol_l": [
+      1,
+      10
+    ],
+    "lactate_mmol_l": [
+      0.1,
+      40
+    ]
+  },
+  "history_windows_minutes": {
+    "recent": 360,
+    "laboratory": 1440
+  },
+  "thresholds": {
+    "minimum_primary_landmark_stays": 10000,
+    "minimum_stage_treated": 250,
+    "minimum_stage_untreated": 250,
+    "minimum_stage_action_rate": 0.05,
+    "maximum_stage_action_rate": 0.95,
+    "minimum_switching_stays": 1000,
+    "minimum_evaluable_hospitals": 20,
+    "hospital_minimum_stage_rows": 100,
+    "hospital_minimum_action_cell": 20,
+    "minimum_hour24_retention": 0.5,
+    "minimum_recent_glucose_coverage": 0.7,
+    "minimum_creatinine_coverage": 0.5,
+    "minimum_potassium_coverage": 0.5,
+    "minimum_vital_coverage": 0.7
+  },
+  "persist_patient_identifiers": false,
+  "outcome_columns_used": [],
+  "clinical_effect_gate_open": false,
+  "continuous_glycemia_gate_open": false,
+  "policy_gate_open": false
+}

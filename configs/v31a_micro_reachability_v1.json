@@ -1,0 +1,237 @@
+{
+  "version": "v3.1a.1-micro-inference-reachability-frozen-before-corrected-results",
+  "frozen_at": "2026-09-20",
+  "contract": "V3_1A_MICRO_REACHABILITY_ADDENDUM.md",
+  "candidate_name": "v31a_binary_gate_outcome_only_auxiliary_hnteg_fv",
+  "target": "fixed_delta_2_minus_delta_0.5",
+  "parent_config": "configs/v3_stage5c2d_full_source_cc_str_inference_v1.json",
+  "base_dgp_config": "configs/known_graph_dgp.json",
+  "role_threshold_config": "configs/dynamic_role_benchmark.json",
+  "oracle_roles_path": "results/simulation/known_graph_v1/oracle_roles.csv",
+  "stage1_config": "configs/v3_stage1_maxcal_rescue_v1.json",
+  "stage2_config": "configs/v3_stage2_bias_variance_v1.json",
+  "stage4_config": "configs/v3_stage4_source_qualification_v1.json",
+  "stage4b_config": "configs/v3_stage4b_iut_adjudication_v1.json",
+  "candidate": {
+    "role_method": "v3_protected_maxcal_joint_rescue",
+    "source_method": "hs_iut_omt_binary_pass_gate",
+    "auxiliary_method": "target_transition_target_basis_source_outcome_coefficients_only",
+    "architectures": [
+      "factorized_shared_action",
+      "history_additive_shared"
+    ],
+    "source_outcome_weight": 1.0,
+    "fail_uncertain_source_outcome_weight": 0.0,
+    "crossfit_folds": 3,
+    "deltas": [
+      0.5,
+      2.0
+    ],
+    "factorized": {
+      "outcome_logistic_c": 10.0,
+      "outcome_max_iter": 2000,
+      "outcome_tolerance": 1e-08,
+      "quadrature_order": 12,
+      "batch_size": 256
+    },
+    "hnteg": {
+      "practical_margin": 0.005,
+      "one_sided_z": 1.2815515655446004,
+      "behavior_logistic_c": 1.0,
+      "behavior_max_iter": 2000,
+      "behavior_tolerance": 1e-08,
+      "behavior_probability_floor": 0.02,
+      "score_weight_cap": 25.0,
+      "maximum_raw_weight_p99": 25.0,
+      "maximum_capped_weight_fraction": 0.02,
+      "numeric_tolerance": 1e-12
+    },
+    "inference": {
+      "alpha": 0.05,
+      "center": "full_estimation_selected_q_estimate",
+      "variance": "target_plus_source_whole_pipeline_delete_group_variance",
+      "finite_v_rule": "student_t_welch_satterthwaite_two_nonnegative_components",
+      "normal_critical_value": 1.959963984540054,
+      "maximum_finite_v_to_normal_width_ratio": 1.2
+    }
+  },
+  "effect_cells": [
+    {
+      "cell_id": "V31E00_strong_nonlinear_130",
+      "family": "strong_nonlinear_fresh",
+      "confounding_strength": 1.3,
+      "nonlinearity": "strong_nonlinear",
+      "positivity_strength": 1.2
+    },
+    {
+      "cell_id": "V31E01_interaction_rich_140",
+      "family": "interaction_rich_fresh",
+      "confounding_strength": 1.4,
+      "nonlinearity": "interaction_rich",
+      "positivity_strength": 1.2
+    }
+  ],
+  "source_profiles": [
+    {
+      "name": "V31S00_stable_offset_015",
+      "scenario_class": "stable_offset",
+      "source_mode": "none",
+      "drift_fraction": 0.0,
+      "target_c_mean": 0.15,
+      "target_u_mean": 0.0,
+      "treatment_policy_fraction": 0.0,
+      "latent_state_loading": 0.0,
+      "history_sufficiency_qualified": true,
+      "expected_measurement_shift": false,
+      "expected_branch": "none",
+      "expected_state": "PASS"
+    },
+    {
+      "name": "V31S01_case_mix_mid_045",
+      "scenario_class": "case_mix_mid",
+      "source_mode": "none",
+      "drift_fraction": 0.0,
+      "target_c_mean": 0.45,
+      "target_u_mean": 0.0,
+      "treatment_policy_fraction": 0.0,
+      "latent_state_loading": 0.0,
+      "history_sufficiency_qualified": true,
+      "expected_measurement_shift": false,
+      "expected_branch": "none",
+      "expected_state": "PASS"
+    },
+    {
+      "name": "V31S02_case_mix_high_105",
+      "scenario_class": "case_mix_high",
+      "source_mode": "none",
+      "drift_fraction": 0.0,
+      "target_c_mean": 1.05,
+      "target_u_mean": 0.0,
+      "treatment_policy_fraction": 0.0,
+      "latent_state_loading": 0.0,
+      "history_sufficiency_qualified": true,
+      "expected_measurement_shift": false,
+      "expected_branch": "none",
+      "expected_state": "PASS"
+    }
+  ],
+  "development": {
+    "sentinels": [
+      {
+        "sentinel_id": "V31A00_nl_offset",
+        "effect_cell": "V31E00_strong_nonlinear_130",
+        "source_profile": "V31S00_stable_offset_015"
+      },
+      {
+        "sentinel_id": "V31A01_nl_mid",
+        "effect_cell": "V31E00_strong_nonlinear_130",
+        "source_profile": "V31S01_case_mix_mid_045"
+      },
+      {
+        "sentinel_id": "V31A02_nl_high",
+        "effect_cell": "V31E00_strong_nonlinear_130",
+        "source_profile": "V31S02_case_mix_high_105"
+      },
+      {
+        "sentinel_id": "V31A03_ir_offset",
+        "effect_cell": "V31E01_interaction_rich_140",
+        "source_profile": "V31S00_stable_offset_015"
+      },
+      {
+        "sentinel_id": "V31A04_ir_mid",
+        "effect_cell": "V31E01_interaction_rich_140",
+        "source_profile": "V31S01_case_mix_mid_045"
+      },
+      {
+        "sentinel_id": "V31A05_ir_high",
+        "effect_cell": "V31E01_interaction_rich_140",
+        "source_profile": "V31S02_case_mix_high_105"
+      }
+    ],
+    "truth_random_seed": 3810000001,
+    "truth_monte_carlo_n": 1000000,
+    "smoke": {
+      "random_seed": 3820000001,
+      "replications": 1,
+      "sentinel_limit": 1,
+      "selection_n_per_source": 600,
+      "estimation_n_per_source": 600,
+      "delete_groups": 9,
+      "multiplier_draws": 499,
+      "maximum_wall_minutes": 45
+    },
+    "micro": {
+      "random_seed": 3840000001,
+      "replications": 2,
+      "sentinel_limit": 6,
+      "selection_n_per_source": 1200,
+      "estimation_n_per_source": 1200,
+      "delete_groups": 9,
+      "multiplier_draws": 1999,
+      "maximum_wall_minutes": 90
+    }
+  },
+  "development_gates": {
+    "overall_coverage_lower": 0.88,
+    "overall_coverage_upper": 0.99,
+    "pass_sd_to_se_lower": 0.65,
+    "pass_sd_to_se_upper": 1.35,
+    "profile_sd_to_se_lower": 0.55,
+    "profile_sd_to_se_upper": 1.45,
+    "maximum_absolute_bias_to_mean_se": 0.35,
+    "minimum_refit_to_naive_se_ratio": 3.0,
+    "maximum_rmse_ratio_vs_target_only": 1.1,
+    "maximum_profile_rmse_ratio_vs_target_only": 1.2,
+    "maximum_formula_error": 1e-12,
+    "minimum_confounder_recall": 1.0,
+    "maximum_harmful_exclusion": 0.0
+  },
+  "seed_offsets": {
+    "selection_source": 101,
+    "selection_target": 211,
+    "estimation_source": 307,
+    "estimation_target": 401,
+    "selection_observation_source": 503,
+    "selection_observation_target": 601,
+    "role": 701,
+    "source_multiplier": 809,
+    "selection_fold": 907,
+    "estimation_fold": 1009,
+    "selection_q": 1103,
+    "estimation_q": 1201,
+    "behavior": 1301,
+    "target_delete_group": 1409,
+    "source_delete_group": 1511
+  },
+  "seed_stride": {
+    "sentinel": 1000000,
+    "replication": 10000
+  },
+  "checkpointing": {
+    "enabled": true,
+    "format": "gzip_json_aggregate_only",
+    "atomic_per_task": true,
+    "resume_requires_config_and_runner_hash_match": true,
+    "directory": "results/simulation/v31a_micro_reachability_v1/_checkpoints"
+  },
+  "output_directory": "results/simulation/v31a_micro_reachability_v1",
+  "execution": {
+    "workers": 4,
+    "long_run_visible_5h_limit_threshold_percent": 10,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "MPLCONFIGDIR": ".cache/matplotlib-v31a-reachability",
+      "TMPDIR": ".tmp"
+    }
+  },
+  "triggered_only_by_mathematical_width_infeasibility": true,
+  "old_micro_permanently_failed": true,
+  "old_confirmation_reused_for_tuning": false,
+  "v31a_development_result_seen": true,
+  "clinical_effect_open": false,
+  "external_validation_open": false,
+  "policy_open": false
+}

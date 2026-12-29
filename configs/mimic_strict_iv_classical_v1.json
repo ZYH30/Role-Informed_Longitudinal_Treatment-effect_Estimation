@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "created_at": "2026-09-22",
+  "protocol": "MIMIC_STRICT_IV_CLINICAL_PROTOCOL.md",
+  "panel": "data/derived/insulin_longitudinal/mimic_insulin_panel_6h_48h.parquet",
+  "panel_sha256": "00a9542779750646e0976d6b23190b59e0c5fa15949c557fb9768274b5de242a",
+  "strict_iv_action_audit": "data/derived/insulin_longitudinal/iv_treatment_v1/mimic_iv_actions_6h_24h.parquet",
+  "strict_iv_action_audit_sha256": "537381eb13ccb48ea067626fabbaa766a681b729eba88af3193cf0503cdc2273",
+  "cohort": "cohort_glycemic_management",
+  "action_column": "a_insulin_iv",
+  "decision_indices": [
+    0,
+    1,
+    2
+  ],
+  "decision_hours": [
+    6,
+    12,
+    18
+  ],
+  "analysis_end_hour": 24,
+  "feature_panel": "clinical_temporal",
+  "deltas": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "folds": 3,
+  "seed": 20260922,
+  "n_estimators_g": 40,
+  "n_estimators_q": 40,
+  "learning_rate": 0.1,
+  "num_leaves": 31,
+  "min_child_samples": 180,
+  "max_bin": 63,
+  "force_col_wise": true,
+  "n_jobs": 8,
+  "preliminary_gates": {
+    "minimum_incremental_terminal_ess_fraction": 0.5,
+    "maximum_treatment_crossfit_logloss": 0.5,
+    "maximum_treatment_crossfit_brier": 0.17,
+    "maximum_natural_course_absolute_drift": 0.02,
+    "maximum_primary_contrast_estimator_range": 0.02
+  },
+  "interpret_gates_as_diagnostics_not_automatic_scientific_veto": true
+}

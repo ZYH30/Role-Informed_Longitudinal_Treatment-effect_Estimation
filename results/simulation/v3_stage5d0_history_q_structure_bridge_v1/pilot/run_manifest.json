@@ -1,0 +1,44 @@
+{
+  "stage": "V3_Stage_5D0_pilot",
+  "mode": "pilot",
+  "started_at_utc": "2026-09-16T01:26:55.287991+00:00",
+  "completed_at_utc": "2026-09-16T01:46:18.150463+00:00",
+  "elapsed_seconds": 1162.8624770641327,
+  "workers": 4,
+  "tasks": 192,
+  "replications_per_stress_cell": 12,
+  "bootstrap_seed": 1042610091,
+  "bootstrap_draws": 20000,
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "lightgbm": "4.6.0"
+  },
+  "source_sha256": {
+    "V3_STAGE5D0_HISTORY_Q_STRUCTURE_BRIDGE_CONTRACT.md": "579e46659714c39f3c9908581b1ae7da4e2e1eed242801de1d14ec193a82a4a1",
+    "configs/v3_stage5d0_history_q_structure_bridge_v1.json": "12f407a09567fe53db006695b7cb51569befa7e9f9e0703c28ae28d14e8d187d",
+    "scripts/run_v3_stage5d0_history_q_structure_bridge.py": "cb9c6a89ff2d79358ef46f0b4c86d7ac6624b04bf4026ce828841bf98ac4ca53",
+    "configs/v3_stage3_q_structure_stress_v1.json": "e75c06fdffab04a3dcee8542ada51b6fa24ae478e73c1d90261879be379d083b",
+    "configs/v3_stage5c2d_full_source_cc_str_inference_v1.json": "a6330f21c7b41ca57432cab8a21f2c7f7e84a15408de11ac0c9c7b75ec64884f",
+    "results/simulation/v3_stage3_q_structure_stress_v1/truth/v3_stage3_truth.csv": "09df5f0b4200c50b2231deb09301d34bc551159a81cb4ea1e827d46ba7a6e70a",
+    "scripts/run_v3_stage3_q_structure_stress.py": "35f878c08a42156ced1774f16990c242127df2e0fa3faae760981d01dcf4a058",
+    "src/simulation/v3_q_robustness_dgp.py": "01399e0b232db2169cb08ed416645b08d7aa03184e2f47b607c48560583b20c4",
+    "src/estimation/v3_history_retentive_gformula.py": "f7387e9133b7e39955edde296a018f6f1955a780684e3a691a940ac1e6c14269"
+  },
+  "output_sha256": {
+    "v3_stage5d0_estimates_by_replication.csv": "90eb662c3cc9014756aeb95577c2523db58aedeb0290f536e8210d0e3aecacd9",
+    "v3_stage5d0_performance_by_cell.csv": "33bb999cc37b2b9b7c1a86dfcae8388f1e1fee3824973695f2e656b95a853469",
+    "v3_stage5d0_comparison_by_cell.csv": "fd8baacad7ed929ed55de93771b896529b15dc47833ac2d894004dd86d127844",
+    "v3_stage5d0_structure_summary.csv": "5518459d78242c09260bb252eaae0a13a22f1a3699b52a1f5130fcb785be3f10",
+    "v3_stage5d0_bootstrap_summary.csv": "81f0027be116fbb2caf5c3adc80c34160be9c5c97bfd21f1da45b53cca4e53c2",
+    "v3_stage5d0_fit_diagnostics.csv": "bc4551c17b3156d0a35961210efabb48b0f81088f8486d46fb651e6cbc1695e1",
+    "v3_stage5d0_fold_support.csv": "7fc0880297c85072897d027fe0349fb9bb1e9c418e6bab240364f3f380dcaa71",
+    "v3_stage5d0_integrity_by_replication.csv": "988f590e8203a0cf58c9b7627f5302472bc3b214923a41d0da1c9a164be66556",
+    "v3_stage5d0_truth.csv": "4ca5363181f8080bc5db1f8ae39d31670d68ad3efdc695dd5fb49321df8aa5f9",
+    "v3_stage5d0_integrity.json": "44a95eb3267621df047fc4ef7448bc0b66f0441408d7fe45c07b3eac94fde352",
+    "v3_stage5d0_gate.json": "a05ab81929786385c5f71e31a318c954f43d601fd681cd67a1401aa9a2a54e06"
+  }
+}

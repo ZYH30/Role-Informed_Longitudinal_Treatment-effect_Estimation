@@ -1,0 +1,37 @@
+{
+  "version": "2.2-incremental-source-predictability-development-frozen-before-results",
+  "frozen_at": "2026-09-02",
+  "protocol": "V2_CONDITIONAL_SOURCE_QUALIFICATION_V2_2_PROTOCOL.md",
+  "root_cause_analysis": "ROOT_CAUSE_ANALYSIS.md",
+  "parent_v2_1_config": "configs/v2_conditional_source_gate_v2_1.json",
+  "output_directory": "results/simulation/v2_conditional_source_gate_v2_2",
+  "random_seed": 2026090222,
+  "operating": {
+    "n_per_source": 2000,
+    "replications": 100,
+    "smoke_n_per_source": 800,
+    "smoke_replications": 4
+  },
+  "conditional_model": {
+    "polynomial_degree": 2,
+    "logistic_c": 0.5,
+    "max_logistic_iterations": 500,
+    "crossfit_folds": 2,
+    "probability_clip": 1e-06,
+    "minimum_rows_per_source_fold": 100,
+    "overlap_lower": 0.05,
+    "overlap_upper": 0.95,
+    "minimum_overlap_fraction": 0.8
+  },
+  "conditional_gate": {
+    "minimum_log_loss_gain": 0.001,
+    "failure_z": 2.4,
+    "uncertain_z": 1.64
+  },
+  "outcome_columns_used_by_source_gate": [],
+  "v2_confirmation_gate_open": false,
+  "observed_identification_gate_open": false,
+  "clinical_effect_interpretation_gate_open": false,
+  "external_validation_gate_open": false,
+  "policy_gate_open": false
+}

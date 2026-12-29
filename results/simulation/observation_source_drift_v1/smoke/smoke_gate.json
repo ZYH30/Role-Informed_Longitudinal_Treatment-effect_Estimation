@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "complete_role_decision_keys": true,
+    "complete_scenario_replications": true,
+    "drift_detected_in_every_smoke_replication": true,
+    "finite_probabilities": true,
+    "history_only": true,
+    "safe_fallback_retained": true,
+    "source_triggered_channels_abstain": true,
+    "stable_has_no_smoke_false_alarm": true,
+    "unique_simulation_keys": true
+  },
+  "clinical_effect_interpretation_gate_open": false,
+  "external_validation_gate_open": false,
+  "full_value_benchmark_gate_open": true,
+  "observation_source_drift_smoke_gate_pass": true,
+  "policy_gate_open": false,
+  "smoke_detection_counts": {
+    "replications_per_scenario": 4,
+    "source_drift_detections": 4,
+    "stable_false_alarms": 0
+  },
+  "version": "1.0-smoke"
+}

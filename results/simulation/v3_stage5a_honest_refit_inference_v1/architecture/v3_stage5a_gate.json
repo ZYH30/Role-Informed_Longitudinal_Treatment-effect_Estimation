@@ -1,0 +1,39 @@
+{
+  "architecture_reachability_pass": true,
+  "checks": {
+    "cell_coverage": true,
+    "coverage_gain": true,
+    "integrity": true,
+    "pooled_coverage": true,
+    "rate_source_fail": true,
+    "role_core": true,
+    "sd_se_lower": true,
+    "sd_se_upper": true,
+    "se_inflation_mechanism": true,
+    "stable_source_pass": true,
+    "unsafe_source_pass": true
+  },
+  "clinical_effect_open": false,
+  "external_validation_open": false,
+  "integrated_confirmation_open": false,
+  "integrity_pass": true,
+  "metrics": {
+    "maximum_effect_cell_sd_se_ratio": 1.1811079756713778,
+    "mean_refit_to_naive_se_ratio": 13.572175909145415,
+    "minimum_effect_cell_coverage": 0.85,
+    "minimum_effect_cell_sd_se_ratio": 0.8114857076024385,
+    "pooled_coverage_gain": 0.7999999999999999,
+    "pooled_naive_coverage": 0.1125,
+    "pooled_refit_coverage": 0.9125,
+    "rate_moderate_fail_rate": 1.0,
+    "rate_moderate_unsafe_pass_rate": 0.0,
+    "role_core_complete_rate": 1.0,
+    "stable_pass_rate": 0.975
+  },
+  "mode": "architecture",
+  "policy_open": false,
+  "scientific_interpretation_allowed": true,
+  "stage": "V3_Stage_5A_Honest_Refit_Inference",
+  "stage5b_independent_development_open": true,
+  "v3_d7_pass": false
+}

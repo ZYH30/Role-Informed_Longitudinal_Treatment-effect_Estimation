@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "S03_rate_moderate_case_mix_power": true,
+    "S04_rate_strong_policy_power": true,
+    "S05_value_moderate_policy_power": true,
+    "S06_value_strong_case_mix_power": true,
+    "S07_combined_moderate_power": true,
+    "case_mix_specificity": true,
+    "false_stop": true,
+    "integrity": true,
+    "latent_history_abstention": true,
+    "latent_history_no_borrowing": true,
+    "partial_overlap_abstention": true,
+    "stable_specificity": true,
+    "treatment_policy_specificity": true,
+    "unsafe_continuation": true
+  },
+  "clinical_effect_open": false,
+  "d3_confirmation_pass": true,
+  "d4_confirmation_pass": true,
+  "d8_confirmation_pass": true,
+  "external_validation_open": false,
+  "metrics": {
+    "false_stop_rate": 0.0,
+    "latent_history_borrowing_rate": 0.0,
+    "scenario_rates": [
+      {
+        "fail_rate": 0.0,
+        "pass_rate": 0.9,
+        "scenario": "S00_stable",
+        "uncertain_rate": 0.1
+      },
+      {
+        "fail_rate": 0.0,
+        "pass_rate": 0.46,
+        "scenario": "S01_case_mix_stronger",
+        "uncertain_rate": 0.54
+      },
+      {
+        "fail_rate": 0.0,
+        "pass_rate": 0.9,
+        "scenario": "S02_policy_partial",
+        "uncertain_rate": 0.1
+      },
+      {
+        "fail_rate": 0.96,
+        "pass_rate": 0.0,
+        "scenario": "S03_rate_moderate_case_mix",
+        "uncertain_rate": 0.04
+      },
+      {
+        "fail_rate": 1.0,
+        "pass_rate": 0.0,
+        "scenario": "S04_rate_strong_policy",
+        "uncertain_rate": 0.0
+      },
+      {
+        "fail_rate": 1.0,
+        "pass_rate": 0.0,
+        "scenario": "S05_value_moderate_policy",
+        "uncertain_rate": 0.0
+      },
+      {
+        "fail_rate": 1.0,
+        "pass_rate": 0.0,
+        "scenario": "S06_value_strong_case_mix",
+        "uncertain_rate": 0.0
+      },
+      {
+        "fail_rate": 1.0,
+        "pass_rate": 0.0,
+        "scenario": "S07_combined_moderate",
+        "uncertain_rate": 0.0
+      },
+      {
+        "fail_rate": 0.0,
+        "pass_rate": 0.0,
+        "scenario": "S08_partial_overlap",
+        "uncertain_rate": 1.0
+      },
+      {
+        "fail_rate": 0.0,
+        "pass_rate": 0.0,
+        "scenario": "S09_latent_history",
+        "uncertain_rate": 1.0
+      }
+    ],
+    "unsafe_continuation_rate": 0.0
+  },
+  "mode": "formal",
+  "policy_open": false,
+  "primary_method": "hs_iut_omt",
+  "scientific_interpretation_allowed": true,
+  "source_confirmation_pass": true,
+  "stage": "V3_Confirmation_Source",
+  "top_tier_candidate_open": false
+}

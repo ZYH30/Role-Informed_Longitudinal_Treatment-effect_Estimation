@@ -1,0 +1,25 @@
+{
+  "aggregate_only": true,
+  "built_at_utc": "2026-09-21T03:55:35.724312+00:00",
+  "cells": 4,
+  "deltas": [
+    0.5,
+    2.0
+  ],
+  "hidden_u_written": false,
+  "output_sha256": {
+    "results/simulation/v31a_integrated_confirmation_v1/truth/effect_truth.csv": "2e51519d4ed726d3c5981ae69b8ff2671b8d8a8ef734e930bf4719679e2d2108"
+  },
+  "patient_trajectories_written": false,
+  "python": "3.13.5",
+  "rows": 12,
+  "source_sha256": {
+    "configs/known_graph_dgp.json": "869ecdb44544eda377c8e7286929cfdd5aa558813dc0fbc783065943ce0a1f89",
+    "configs/v31a_confirmation_v1.json": "000b550e2be807125993e5b93a48c3cf196d9c000e1d85731b478297626a5ded",
+    "scripts/build_v3_confirmation_effect_truth.py": "866862cd926f0a767e3c8bac365a703c72bbe08eaca2ce391a218f789a72daae",
+    "src/simulation/v2_factorial_role_dgp.py": "dcca0bbc02b396a2fb34aea884c3f210643b292c63004e93ea3b0617e70f8397"
+  },
+  "stage": "V3_Confirmation_Effect_Truth",
+  "truth_monte_carlo_n": 1000000,
+  "truth_random_seed": 4000000001
+}
